@@ -856,7 +856,7 @@ label:has(.packsel){display:none!important}
   const AMBIENT_C = 0;                // counter value before the fire and after it is out. Switch to 21 for room temperature (owner undecided).
   const HOT_ABOVE_C = 100;            // counter turns red above this
   // Timeline of media/scrub-hiw.mp4, seconds (from the video's timestamps)
-  const HIW = { doorOpen: 2.3, activation: 5.7, fireOut: 7.5 };  // seconds on media/scrub-hiw.mp4 (9.23s test-quality clip)
+  const HIW = { doorOpen: 2.3, activation: 5.7, fireOut: 7.5 };  // seconds on media/scrub-hiw.mp4 (10.40s test-quality clip)
   const TRADES = { USD: [], GBP: [] };  // fill in once trade pricing is approved
   /* =================== */
 
@@ -1008,10 +1008,10 @@ label:has(.packsel){display:none!important}
     document.documentElement.classList.add('scrub');
     track.classList.add('scrub');
     const temp = $('#temp'), meter = $('#meter'), arts = $$('.stage-text article'), dots = $$('.dots span');
-    let dur = 9.23, ready = false, want = 0, raf = 0;
+    let dur = 10.40, ready = false, want = 0, raf = 0;
     const lo = new IntersectionObserver(es => { const src = sv.querySelector('source'); if (es[0].isIntersecting && !src.src) { src.src = src.dataset.src; sv.load(); lo.disconnect(); } }, {rootMargin:'800px'});
     lo.observe(track);
-    sv.addEventListener('loadedmetadata', () => { dur = sv.duration || 9.23; ready = true; update(); });
+    sv.addEventListener('loadedmetadata', () => { dur = sv.duration || 10.40; ready = true; update(); });
     const lerp = (a,b,t) => a+(b-a)*Math.max(0,Math.min(1,t));
     const update = () => {
       raf = 0;
