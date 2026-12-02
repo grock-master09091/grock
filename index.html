@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Spark | Automatic fire suppression for your electrical panel</title>
+<meta name="description" content="Protect the one place you never look. An automatic fire extinguisher that sits inside your electrical panel. No power. No wiring. No app. Join the waitlist.">
+<meta name="theme-color" content="#131315">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff" href="fonts/anton.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/fira-400.woff" crossorigin>
+<link rel="preload" as="image" href="media/hero-poster.jpg">
+<style>
+.calc{margin-top:28px;padding:22px;border:1px solid rgba(17,17,19,.35);border-radius:16px;color:#111113}.calc .field,.calc .small{color:#111113;opacity:1}.calc h3{margin:0 0 14px}.calc-out{display:flex;flex-wrap:wrap;gap:10px 28px;margin:14px 0 8px}.calc-out span{display:flex;flex-direction:column;font-size:14px;opacity:.85}.calc-out b{font-size:28px;opacity:1}
+/* Self-hosted, Latin-subset fonts (SIL OFL, licences in /fonts). Anton is single-weight: the face covers 100-900 so no faux bold. */
+@font-face{font-family:"Anton";src:url(fonts/anton.woff) format("woff");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-400.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Fira Sans";src:url(fonts/fira-600.woff) format("woff");font-weight:500 900;font-display:swap}
+/* DESIGN PLAN (v2)
+   Idea: the night inside the panel. Anton (tall, condensed, like a breaker legend scaled up) for display,
+   Fira Sans (engineered, technical) for reading. The memorable moment is the scroll-driven how-it-works film:
+   the clip scrubs forward as you scroll, with a temperature counter driven by ACTIVATION_C.
+   Colour: soot #131315 ground, graphite #1c1c1f surfaces, ink #f5f3ef, spark #ff5a36 (one accent),
+   aerosol #eceae4 for the bright "daylight" sections (device, shop), steel #8e8b85 for quiet rules.
+   Layout: hero splits the headline around the framed side-by-side film; everything else left-aligned on a 1280 grid. */
+:root{
+  color-scheme:dark;
+  --soot:#131315;--graphite:#1c1c1f;--graphite2:#242428;--line:#303036;
+  --ink:#f5f3ef;--mute:#aaa69f;--spark:#ff5a36;--spark-hi:#ff7656;--spark-text:#c2381a;
+  --aerosol:#eceae4;--aerosol2:#e1ded7;--a-ink:#18181a;--a-mute:#55524d;--a-line:#cfcbc3;--steel:#8e8b85;
+  --pad:max(5vw,20px);--max:1280px;
+  --display:"Anton","Impact","Arial Narrow",sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--soot);color:var(--ink);font:400 17px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3,h4{margin:0;font-family:var(--display);font-weight:400;line-height:.98;letter-spacing:.002em;text-wrap:balance}
+h2{font-size:clamp(44px,6.6vw,96px)}
+h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.sec{padding-block:clamp(72px,10vw,150px)}
+.lede{font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:var(--mute);max-width:56ch}
+.small{font-size:14px;line-height:1.5;color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip:focus{position:fixed!important;left:12px;top:12px;width:auto;height:auto;clip:auto;z-index:100;background:var(--spark);color:#140804;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:600}
+:focus-visible{outline:3px solid var(--spark);outline-offset:3px;border-radius:4px}
+.light :focus-visible,.pro :focus-visible{outline-color:var(--a-ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1.5px solid transparent;font:600 17px/1 "Fira Sans",sans-serif;text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn-fire{background:var(--spark);color:#140804}
+.btn-fire:hover{background:var(--spark-hi)}
+.btn-line{border-color:#55545a;color:var(--ink);background:transparent}
+.btn-line:hover{border-color:var(--ink)}
+.btn-dark{background:var(--a-ink);color:var(--aerosol)}
+.btn-dark:hover{background:#2c2c30}
+.btn-sm{min-height:40px;padding:0 18px;font-size:15px}
+.preorder{font-size:14px;line-height:1.45;color:var(--mute);max-width:46ch}
+.preorder b{color:var(--ink);font-weight:600}
+.light .preorder,.light .preorder b{color:var(--a-mute)}
+.light .preorder b{color:var(--a-ink)}
+.tag-sim.r{left:auto;right:12px}
+.tag-sim{position:absolute;z-index:2;left:12px;top:12px;font:500 12px/1 "Fira Sans",sans-serif;color:#fff;background:rgba(10,10,12,.62);backdrop-filter:blur(6px);padding:7px 10px;border-radius:999px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--soot) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.brand{display:block;flex:none}
+.brand img,.brand svg{height:34px;width:auto;display:block}
+.nav-links{display:flex;gap:24px;margin-left:12px}
+.nav-links a{font-size:15px;color:var(--mute);text-decoration:none;padding:6px 0}
+.nav-links a:hover{color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:12px;margin-left:auto}
+.cur{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.cur button{font:600 13px/1 "Fira Sans",sans-serif;color:var(--mute);background:none;border:0;border-radius:999px;padding:8px 10px;cursor:pointer;min-height:32px}
+.cur button[aria-pressed="true"]{background:var(--ink);color:var(--soot)}
+.menubtn{display:none}
+@media (max-width:1060px){.nav-links{display:none}.nav .btn-sm{display:none}
+  .menubtn{display:inline-flex;align-items:center;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font:600 15px "Fira Sans",sans-serif;cursor:pointer}
+  .nav-links.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:64px;margin:0;background:var(--soot);border-bottom:1px solid var(--line);padding:8px var(--pad) 16px}
+  .nav-links.open a{padding:14px 0;font-size:19px;color:var(--ink);border-bottom:1px solid var(--line)}
+}
+@media (max-width:420px){.brand img,.brand svg{height:28px}.nav .wrap{gap:10px}.cur button{padding:8px 8px}.menubtn{padding:0 11px}}
+
+/* hero */
+.hero{position:relative;padding:clamp(28px,4vw,48px) 0 clamp(48px,6vw,80px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 58%,rgba(255,90,54,.16),transparent 70%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:clamp(20px,2.2vw,36px);min-height:calc(100svh - 64px - 80px);max-height:960px}
+.hero h1{display:contents}
+.hero .l1,.hero .l2{font-size:clamp(56px,5.3vw,104px);line-height:.93;letter-spacing:-.01em;display:block}
+.hero .l1{grid-column:1;grid-row:1;text-align:right;align-self:start;padding-top:2vh}
+.hero .l2{grid-column:3;grid-row:2;align-self:end;color:var(--spark)}
+.hero-film{grid-column:2;grid-row:1/4;position:relative;height:min(calc(100svh - 150px),860px);min-height:520px;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 120px -20px rgba(255,90,54,.28)}
+.hero-film video,.hero-film img{width:100%;height:100%;object-fit:cover}
+.hero-film .hero-fallback{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hero-film video{position:relative;z-index:1;background:transparent}
+.hero-film.no-video video,.hero-film.no-video .pause{display:none}
+.hero-film .pause{position:absolute;z-index:2;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(10,10,12,.62);backdrop-filter:blur(6px);color:#fff;cursor:pointer;display:grid;place-items:center}
+.hero-film .cap{position:absolute;z-index:2;left:14px;right:70px;bottom:16px;font-size:13px;line-height:1.35;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.hero-side{grid-column:1;grid-row:2/4;align-self:end;justify-self:end;text-align:right;max-width:30ch}
+.hero-side p{font-size:clamp(17px,1.3vw,19px);color:var(--mute)}
+.hero-act{grid-column:3;grid-row:3;align-self:end;display:grid;gap:16px;padding-top:28px}
+.hero-act .ctas{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:1000px){
+  .hero-grid{display:block;min-height:0;max-height:none}
+  .hero h1{display:block;margin-bottom:24px}
+  .hero .l1,.hero .l2{text-align:left;font-size:clamp(52px,14.5vw,110px);padding:0}
+  .hero-film{height:auto;min-height:0;width:100%;aspect-ratio:4/5;max-height:72svh;border-radius:22px;margin-inline:auto}
+  .hero-film video,.hero-film img{object-position:50% 62%}
+  .hero-side{text-align:left;margin-top:24px;max-width:46ch}
+  .hero-act{padding-top:20px}
+}
+
+/* pillars + audience (v3) */
+.pillars{border-top:1px solid var(--line)}
+.pillar-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.pillar .k{display:block;font:600 15px/1 "Fira Sans",sans-serif;color:var(--spark);margin-bottom:16px}
+.pillar h3{font-family:var(--display);font-weight:400;font-size:clamp(28px,2.8vw,40px);line-height:1.02}
+.pillar p{margin-top:12px;color:var(--mute);max-width:34ch}
+.aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:clamp(40px,5vw,72px)}
+.aud div{border-top:1px solid var(--line);padding-top:16px}
+.aud b{display:block;font:600 14px/1.2 "Fira Sans",sans-serif;color:var(--spark);margin-bottom:8px}
+.aud p{font-size:clamp(18px,1.6vw,22px);line-height:1.3}
+.pillars .addon{margin-top:clamp(32px,4vw,56px);color:var(--mute)}
+.hero-side .for-nights{margin-top:14px;color:var(--ink);font-weight:600}
+@media (max-width:760px){.pillar-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* facts */
+.facts{border-top:1px solid var(--line)}
+.fact-lead{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.9vw,58px);line-height:1.04;max-width:22ch;text-wrap:balance}
+.fact-lead strong{font-weight:900;color:var(--spark)}
+.fact-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(48px,6vw,88px)}
+.fact .n{font-family:var(--display);font-weight:800;font-size:clamp(56px,6vw,92px);line-height:.9;letter-spacing:-.01em}
+.fact p{margin-top:14px;color:var(--mute);max-width:34ch}
+.src{display:inline-block;margin-top:10px;font-size:14px;color:var(--mute);text-underline-offset:3px}
+.src:hover{color:var(--ink)}
+@media (max-width:760px){.fact-row{grid-template-columns:minmax(0,1fr)}}
+
+/* how: scroll scrub */
+.how-head{padding-top:clamp(72px,10vw,140px)}
+.how-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px;padding-bottom:clamp(72px,10vw,140px)}
+.how-steps figure{margin:0;position:relative}
+.how-steps img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px}
+.step-n{font:600 15px/1 "Fira Sans",sans-serif;color:var(--spark);display:block;margin:20px 0 8px}
+.how-steps p{color:var(--mute);margin-top:10px;max-width:36ch}
+.how-stage{display:none}
+.scrub .how-steps{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);padding:0;margin:0}
+.scrub .how-track{height:340vh;position:relative}
+.scrub .how-stage{display:grid;position:sticky;top:64px;height:calc(100svh - 64px);grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px);padding-inline:var(--pad);max-width:1440px;margin-inline:auto;overflow:hidden}
+.stage-film{position:relative;height:min(calc(100svh - 130px),820px);aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.stage-film video{width:100%;height:100%;object-fit:cover}
+.stage-temp{justify-self:start}
+.temp{font-family:var(--display);font-weight:900;font-size:clamp(96px,13vw,220px);line-height:.82;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#fff;transition:color .35s}
+.temp.hot{color:#ff3b30}
+.meter{margin-top:22px;width:min(240px,100%);height:6px;border-radius:3px;background:var(--graphite2);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--spark);border-radius:3px}
+.stage-text{position:relative;justify-self:end;width:100%;max-width:380px;min-height:280px}
+.stage-text article{position:absolute;left:0;right:0;top:30px;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s}
+.stage-text article.on{opacity:1;transform:none}
+.stage-text h3{font-size:clamp(30px,3vw,44px);font-weight:800;line-height:.95}
+.stage-text p{color:var(--mute);margin-top:14px}
+.dots{display:flex;gap:8px;margin-bottom:22px}
+.dots span{width:28px;height:4px;border-radius:2px;background:var(--line);transition:background .3s}
+.dots span.on{background:var(--spark)}
+@media (max-width:900px){
+  .scrub .how-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;align-items:stretch;gap:16px;padding-block:14px}
+  .stage-film{grid-column:1;grid-row:1;height:100%;max-height:none;width:auto;aspect-ratio:auto;min-height:0;border-radius:20px}
+  .scrub .stage-film::after{content:"";position:absolute;inset:auto 0 0 0;height:44%;background:linear-gradient(to top,rgba(0,0,0,.72),rgba(0,0,0,0));pointer-events:none;z-index:1}
+  .stage-temp{grid-column:1;grid-row:1;align-self:end;justify-self:start;position:relative;z-index:2;padding:0 0 18px 14px;pointer-events:none;max-width:calc(100% - 20px)}
+  .stage-temp .temp{font-size:clamp(64px,20vw,110px);text-shadow:0 2px 18px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.6)}
+  .stage-temp .meter{display:none}
+  .stage-text{grid-column:1;grid-row:2;min-height:168px;max-width:none;justify-self:stretch}
+  .stage-text article{top:22px}
+  .stage-text h3{font-size:28px}
+  .stage-text p{font-size:15.5px;margin-top:8px}
+  .dots{margin-bottom:0}
+}
+@media (max-width:760px){.how-steps{grid-template-columns:minmax(0,1fr)}.how-steps img{aspect-ratio:4/3}}
+
+/* light sections */
+.light{background:var(--aerosol);color:var(--a-ink)}
+.light .lede,.light .small{color:var(--a-mute)}
+.light .btn-line{border-color:#a7a39b;color:var(--a-ink)}
+.light .btn-line:hover{border-color:var(--a-ink)}
+
+/* device */
+.device-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.device-film{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:1;background:#1a1a1c}
+.device-film video,.device-film img{width:100%;height:100%;object-fit:cover}
+.device-film.photo-soon{display:grid;place-items:center;border:1px solid #2e2e32;background:
+  radial-gradient(ellipse at 50% 45%,#26262b 0%,#1a1a1c 70%)}
+.device-film.photo-soon p{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,40px);
+  color:#8e8b85;letter-spacing:.01em;text-align:center;padding:28px;max-width:14ch;line-height:1.05}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:40px 0 0;border-top:1px solid var(--a-line)}
+.specs div{padding:22px 0;border-bottom:1px solid var(--a-line)}
+.specs div:nth-child(odd){padding-right:20px}
+.specs dt{font-family:var(--display);font-weight:800;font-size:clamp(40px,4vw,60px);line-height:.95}
+.specs dd{margin:8px 0 0;color:var(--a-mute);font-size:16px;max-width:36ch}
+.device-notes{margin-top:22px}
+@media (max-width:900px){.device-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* install strip */
+.install-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(32px,6vw,96px);align-items:center}
+.install-film{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;background:#000;max-width:520px;justify-self:end;width:100%}
+.install-film video,.install-film img{width:100%;height:100%;object-fit:cover}
+.parts{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.parts li{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,13ch) minmax(0,1fr);gap:20px}
+.parts b{font-weight:600}
+.parts span{color:var(--mute)}
+@media (max-width:900px){.install-grid{grid-template-columns:minmax(0,1fr)}.install-film{justify-self:start;max-width:none}}
+@media (max-width:520px){.parts li{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+/* watch */
+.reels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:48px;max-width:900px}
+.reel{margin:0}
+.reel .frame{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:9/16}
+.reel video{width:100%;height:100%;object-fit:cover}
+.reel figcaption{margin-top:16px}
+.reel figcaption p{color:var(--mute);margin-top:6px}
+.watch-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap}
+.honest{border-left:3px solid var(--spark);padding:4px 0 4px 16px;max-width:44ch;color:var(--mute);font-size:16px}
+.honest b{color:var(--ink);font-weight:600}
+@media (max-width:620px){.reels{grid-template-columns:minmax(0,1fr);max-width:420px}}
+
+/* compare */
+.cmp-wrap{overflow-x:auto;margin-top:48px;-webkit-overflow-scrolling:touch}
+.cmp{width:100%;border-collapse:collapse;min-width:620px;font-size:17px}
+.cmp th,.cmp td{padding:18px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+.cmp thead th{font-family:var(--display);font-weight:700;font-size:20px;color:var(--mute);padding-bottom:14px}
+.cmp thead th.us{color:var(--spark)}
+.cmp tbody th{font-weight:400;color:var(--mute);width:34%}
+.cmp td.us,.cmp th.us{background:rgba(255,90,54,.08)}
+.cmp .y{color:var(--ink);font-weight:600}
+.cmp .y::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--spark);margin-right:10px;vertical-align:1px}
+.cmp .n{color:#77746e}
+.cmp-note{margin-top:22px}
+
+/* shop */
+.shop-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.shop-market{font:600 13px/1 "Fira Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--spark-text);margin:0 0 10px}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:48px}
+.pack{position:relative;background:#f7f6f2;border:1px solid var(--a-line);border-radius:24px;padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column}
+.pack.hot{background:var(--a-ink);color:var(--aerosol);border-color:var(--a-ink)}
+.pack.hot .per,.pack.hot .pack-sub,.pack.hot .preorder{color:#b5b1a9}
+.pack.hot .preorder b{color:var(--aerosol)}
+.pack.hot :focus-visible{outline-color:var(--spark)}
+.badge{position:absolute;top:22px;right:22px;font-size:13px;font-weight:600;background:var(--spark);color:#140804;border-radius:999px;padding:6px 11px}
+.pack h3{font-size:clamp(30px,2.8vw,40px);font-weight:800}
+.pack-sub{color:var(--a-mute);margin-top:6px;font-size:16px}
+.pack svg{width:100%;height:auto;margin:26px 0 22px;display:block}
+.price{font-family:var(--display);font-weight:800;font-size:clamp(54px,5vw,72px);line-height:.9;letter-spacing:-.01em}
+.per{color:var(--a-mute);font-size:15px;margin-top:8px}
+.pack .btn{margin-top:24px;width:100%}
+.pack .preorder{margin-top:12px;font-size:13px}
+.waitlist{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--a-line)}
+.waitlist h3{font-size:clamp(28px,2.6vw,38px);font-weight:800}
+.wl-form{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px}
+.field{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.light .field{color:var(--a-mute)}
+input,select,textarea{font:16px "Fira Sans",sans-serif;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--graphite);color:var(--ink);padding:0 16px;width:100%}
+.light input,.light select{background:#fff;border-color:#bfbab1;color:var(--a-ink)}
+input::placeholder{color:#8a867f}
+.formout{min-height:1.5em;margin-top:10px;font-size:15px}
+@media (max-width:900px){.packs{grid-template-columns:minmax(0,1fr)}.waitlist{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){.wl-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wl-form label:first-child{grid-column:1/-1}}
+@media (max-width:560px){.wl-form{grid-template-columns:minmax(0,1fr)}}
+
+/* waitlist dialog (slides in from the right) */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;z-index:61;top:0;right:0;height:100%;width:min(440px,100%);background:var(--graphite);border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
+.drawer-head h2{font-size:34px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:22px;cursor:pointer}
+.drawer-body{flex:1;overflow-y:auto;padding:24px;display:grid;gap:16px;align-content:start}
+.pick{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.pick:empty{display:none}
+.pick b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1}
+.notice{background:rgba(255,90,54,.12);border:1px solid rgba(255,90,54,.35);border-radius:14px;padding:14px 16px;font-size:15px}
+.notice a{color:var(--spark)}
+
+/* landlords */
+.ll-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:start}
+.cycle{background:var(--graphite);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px)}
+.cycle ol{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.cycle li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.cycle li:last-child{border-bottom:0}
+.cycle .k{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--spark);color:var(--spark);display:grid;place-items:center;font-weight:700}
+.cycle b{display:block;font-weight:600}
+.cycle span{color:var(--mute);font-size:16px}
+.ll-legal{margin-top:24px}
+.ll-legal a{color:var(--spark)}
+@media (max-width:900px){.ll-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* pro */
+.pro{background:var(--spark);color:#160904}
+.pro .lede{color:#3a1408}
+.pro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(32px,6vw,96px);align-items:start}
+.pro h2{max-width:12ch}
+.trade{width:100%;border-collapse:collapse;margin-top:36px;font-size:17px}
+.trade th,.trade td{text-align:left;padding:16px 8px 16px 0;border-bottom:1.5px solid rgba(22,9,4,.22)}
+.trade thead th{font-size:14px;font-weight:600;color:#3a1408}
+.trade .r{text-align:right;padding-right:0}
+.trade td.big{font-family:var(--display);font-weight:800;font-size:30px}
+.perks{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}
+.perks li{padding-left:22px;position:relative}
+.perks li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:#160904}
+.pro-film{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:#000;margin-top:36px;max-width:360px}
+.pro-film video,.pro-film img{width:100%;height:100%;object-fit:cover}
+.proform{background:var(--soot);color:var(--ink);border-radius:28px;padding:clamp(24px,3vw,40px);display:grid;gap:16px}
+.proform h3{font-size:clamp(30px,3vw,40px);font-weight:800}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.proform .btn{width:100%}
+@media (max-width:900px){.pro-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px)}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;padding:22px 0;font-size:clamp(19px,1.6vw,22px);font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:14px;height:14px;border-right:2px solid var(--spark);border-bottom:2px solid var(--spark);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+details p{color:var(--mute);padding:0 0 24px;max-width:62ch}
+details a{color:var(--spark)}
+@media (max-width:900px){.faq-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* final */
+.final{position:relative;overflow:hidden;min-height:min(86svh,820px);display:grid;align-items:end}
+.final video,.final .final-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
+.final::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--soot) 0%,rgba(19,19,21,.25) 40%,var(--soot) 100%)}
+.final .wrap{position:relative;z-index:1;width:100%}
+.final h2{font-size:clamp(52px,8vw,128px);max-width:11ch}
+.final .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.final .preorder{margin-top:16px}
+.final .tag-sim{left:auto;right:var(--pad);top:24px}
+
+/* legal + footer */
+.legal{border-top:1px solid var(--line)}
+.legal-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
+.legal h3{font-size:20px;font-weight:700}
+.legal p{color:var(--mute);font-size:14px;margin-top:8px}
+footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute);font-size:15px}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+.foot h4{font:600 15px "Fira Sans",sans-serif;color:var(--ink);margin-bottom:10px}
+.foot a{display:block;text-decoration:none;padding:4px 0}
+.foot a:hover{color:var(--ink)}
+.foot img,.foot svg{height:40px;width:auto;display:block}
+.fine{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+@media (max-width:1000px){.legal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.legal-grid{grid-template-columns:minmax(0,1fr)}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}}
+
+/* market switch: US = patch kit, UK = DIN device */
+body.m-us [data-market="uk"],body.m-uk [data-market="us"]{display:none!important}
+.patch-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:center}
+.patch-art{border-radius:28px;background:#1a1a1c;aspect-ratio:1;display:grid;place-items:center;padding:clamp(20px,4vw,48px)}
+.patch-art svg{width:100%;height:auto;max-width:460px}
+.patch-steps{list-style:none;padding:0;margin:36px 0 0;border-top:1px solid var(--a-line)}
+.patch-steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--a-line)}
+.patch-steps .k{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--spark-text);color:var(--spark-text);display:grid;place-items:center;font-weight:700}
+.patch-steps b{display:block;font-weight:600}
+.patch-steps span{color:var(--a-mute);font-size:16px}
+@media (max-width:900px){.patch-grid{grid-template-columns:minmax(0,1fr)}}
+label:has(.packsel){display:none!important}
+</style>
+</head>
+<body>
+<a class="sr skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Last Spark, back to top"><svg class="logo" width="72" height="34" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7239.82 3421.37" fill="none" role="img" aria-labelledby="lsLogoTitle">
+  <title id="lsLogoTitle">Last Spark</title>
+  <g fill="#F4F3EF">
+    <path transform="translate(950.26 1510.00)" d="M84 0V-1490H443V-293H1064V0Z"/>
+    <path transform="translate(2059.26 1510.00)" d="M405 0H18L522 -1490H1000L1503 0H1117L767 -1115H755ZM355 -587H1164V-313H355Z"/>
+    <path transform="translate(3600.26 1510.00)" d="M663 20Q476 20 337 -36.5Q198 -93 120.5 -207.5Q43 -322 41 -496H385Q390 -425 424.5 -376.5Q459 -328 518.5 -303Q578 -278 658 -278Q731 -278 782.5 -298Q834 -318 862 -353Q890 -388 890 -434Q890 -476 864 -505.5Q838 -535 785.5 -557.5Q733 -580 651 -598L494 -634Q302 -678 191 -777.5Q80 -877 80 -1048Q80 -1186 155 -1290Q230 -1394 361.5 -1452Q493 -1510 663 -1510Q836 -1510 964 -1451.5Q1092 -1393 1162 -1287.5Q1232 -1182 1234 -1043H888Q882 -1123 824.5 -1167.5Q767 -1212 662 -1212Q592 -1212 545.5 -1194Q499 -1176 475.5 -1144Q452 -1112 452 -1072Q452 -1028 478 -997Q504 -966 553.5 -945Q603 -924 670 -909L797 -880Q907 -856 992 -816Q1077 -776 1135.5 -721Q1194 -666 1224 -594Q1254 -522 1254 -433Q1254 -291 1183.5 -189.5Q1113 -88 981 -34Q849 20 663 20Z"/>
+    <path transform="translate(4849.26 1510.00)" d="M36 -1197V-1490H1294V-1197H842V0H488V-1197Z"/>
+  </g>
+  <g fill="#FF5A36">
+    <path transform="translate(-41.00 3401.37)" d="M663 20Q476 20 337 -36.5Q198 -93 120.5 -207.5Q43 -322 41 -496H385Q390 -425 424.5 -376.5Q459 -328 518.5 -303Q578 -278 658 -278Q731 -278 782.5 -298Q834 -318 862 -353Q890 -388 890 -434Q890 -476 864 -505.5Q838 -535 785.5 -557.5Q733 -580 651 -598L494 -634Q302 -678 191 -777.5Q80 -877 80 -1048Q80 -1186 155 -1290Q230 -1394 361.5 -1452Q493 -1510 663 -1510Q836 -1510 964 -1451.5Q1092 -1393 1162 -1287.5Q1232 -1182 1234 -1043H888Q882 -1123 824.5 -1167.5Q767 -1212 662 -1212Q592 -1212 545.5 -1194Q499 -1176 475.5 -1144Q452 -1112 452 -1072Q452 -1028 478 -997Q504 -966 553.5 -945Q603 -924 670 -909L797 -880Q907 -856 992 -816Q1077 -776 1135.5 -721Q1194 -666 1224 -594Q1254 -522 1254 -433Q1254 -291 1183.5 -189.5Q1113 -88 981 -34Q849 20 663 20Z"/>
+    <path transform="translate(1271.78 3401.37)" d="M84 0V-1490H698Q866 -1490 988 -1425Q1110 -1360 1176.5 -1243.5Q1243 -1127 1243 -973Q1243 -819 1175.5 -704Q1108 -589 983 -525.5Q858 -462 688 -462H308V-746H621Q702 -746 757.5 -774.5Q813 -803 841.5 -854Q870 -905 870 -973Q870 -1043 841.5 -1093.5Q813 -1144 757.5 -1171.5Q702 -1199 620 -1199H443V0Z"/>
+    <path transform="translate(2382.75 3401.37)" d="M405 0H18L522 -1490H1000L1503 0H1117L767 -1115H755ZM355 -587H1164V-313H355Z"/>
+    <path transform="translate(3943.53 3401.37)" d="M84 0V-1490H698Q866 -1490 988 -1429.5Q1110 -1369 1176.5 -1257.5Q1243 -1146 1243 -994Q1243 -839 1175.5 -731Q1108 -623 983 -566.5Q858 -510 688 -510H299V-794H621Q702 -794 757.5 -815Q813 -836 841.5 -880.5Q870 -925 870 -994Q870 -1063 841.5 -1108.5Q813 -1154 757.5 -1176.5Q702 -1199 620 -1199H443V0ZM900 0 537 -681H922L1294 0Z"/>
+    <path transform="translate(5296.30 3401.37)" d="M84 0V-1490H443V-860H463L955 -1490H1380L852 -824L1389 0H958L588 -585L443 -404V0Z"/>
+  </g>
+  <path fill="#733729" d="M7012.40,2311.93 Q7078.34,2470.28 7239.82,2536.22 Q7078.34,2602.16 7012.40,2760.52 Q6946.46,2602.16 6784.99,2536.22 Q6946.46,2470.28 7012.40,2311.93 Z"/>
+</svg></a>
+    <nav class="nav-links" id="navlinks" aria-label="Main">
+      <a href="#how" data-market="uk">How it works</a>
+      <a href="#patch" data-market="us">How it works</a>
+      <a href="#films">Films</a>
+      <a href="#shop">Shop</a>
+      <a href="#landlords" data-market="uk">Landlords</a>
+      <a href="#pro">For electricians</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <div class="cur" role="group" aria-label="Country">
+        <button type="button" data-cur="USD" aria-pressed="true" aria-label="United States">US</button>
+        <button type="button" data-cur="GBP" aria-pressed="false" aria-label="United Kingdom">UK</button>
+      </div>
+      <button type="button" class="btn btn-fire btn-sm" data-reserve="">Join the waitlist</button>
+      <button type="button" class="menubtn" id="menubtn" aria-controls="navlinks" aria-expanded="false">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <h1 id="hero-title"><span class="l1">Protect the one place</span> <span class="l2">you never look.</span></h1>
+    <div class="hero-film">
+      <span class="tag-sim">AI simulation</span>
+      <img class="hero-fallback" src="media/hero-poster.jpg" alt="" width="720" height="1200">
+      <video id="herovid" muted loop playsinline preload="metadata" poster="media/hero-poster.jpg" aria-label="AI simulation: the Last Spark device fitted on the DIN rail inside a grey electrical panel.">
+        <source src="media/hero-test.mp4" type="video/mp4">
+      </video>
+      <p class="cap" data-market="uk">Left: no protection. Right: Last Spark.</p>
+      <p class="cap" data-market="us">Left: no protection. Right: protected panel. Shows our UK model.</p>
+      <button type="button" class="pause" id="heropause" aria-label="Pause video"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button>
+    </div>
+    <div class="hero-side">
+      <p>An automatic fire extinguisher that sits inside your electrical panel. No power. No wiring. No app.</p>
+      <p class="for-nights">For the nights everyone’s asleep.</p>
+    </div>
+    <div class="hero-act">
+      <div class="ctas">
+        <button type="button" class="btn btn-fire" data-reserve="">Join the waitlist</button>
+        <a class="btn btn-line" href="#pro">For electricians</a>
+      </div>
+      <p class="preorder"><b>No payment now.</b> We'll email you first when pre-orders open.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PILLARS + AUDIENCES (Shaul's framework v2, approved by Roei) -->
+<section class="sec pillars" id="pillars" aria-labelledby="pillars-title">
+  <div class="wrap">
+    <h2 id="pillars-title" class="sr">Why Last Spark</h2>
+    <div class="pillar-grid">
+      <div class="pillar"><span class="k">1</span><h3>Works on its own.</h3><p>No power, no wiring, no app.</p></div>
+      <div class="pillar"><span class="k">2</span><h3>Sits inside your electrical panel, right where it matters.</h3><p>Fitted by your electrician.</p></div>
+      <div class="pillar" data-market="uk"><span class="k">3</span><h3>$39.90 for peace of mind at home, even when no one’s there.</h3><p>One DIN-rail module. No payment now.</p></div>
+      <div class="pillar" data-market="us"><span class="k">3</span><h3>Peace of mind at home, even when no one’s there.</h3><p>US patch: Price TBC.</p></div>
+    </div>
+    <div class="aud">
+      <div><b>Parents and homeowners</b><p>For the nights everyone’s asleep.</p></div>
+      <div data-market="uk"><b>UK landlords</b><p>One less thing to worry about between tenants.</p></div>
+      <div><b>Electricians (Pro)</b><p>Give your customers something they’ll thank you for.</p></div>
+    </div>
+    <p class="addon">Adds to your smoke alarm, doesn’t replace it.</p>
+  </div>
+</section>
+
+<!-- FACTS -->
+<section class="sec facts" id="facts" aria-labelledby="facts-title">
+  <div class="wrap">
+    <h2 id="facts-title" class="sr">Why electrical panels matter</h2>
+    <p class="fact-lead">An estimated <strong class="num">32,620</strong> U.S. home fires a year involve electrical distribution and lighting equipment (<a href="https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/NFPA-Research/Electrical/osElectricalDistLighting.pdf" rel="noopener" target="_blank" style="text-underline-offset:6px">NFPA</a>).</p>
+    <a class="src" href="https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/NFPA-Research/Electrical/osElectricalDistLighting.pdf" rel="noopener" target="_blank">Source: NFPA, Home Fires Caused by Electrical Distribution and Lighting Equipment (Feb 2022), 2015–2019 annual average</a>
+    <div class="fact-row">
+      <div class="fact"><div class="n num">430</div><p>An estimated average of 430 civilian deaths a year (<a href="https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/NFPA-Research/Electrical/osElectricalDistLighting.pdf" rel="noopener" target="_blank">NFPA</a>).</p><a class="src" href="https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/NFPA-Research/Electrical/osElectricalDistLighting.pdf" rel="noopener" target="_blank">Source: NFPA, Home Fires Caused by Electrical Distribution and Lighting Equipment (Feb 2022), 2015–2019 annual average</a></div>
+      <div class="fact"><div class="n num">$1.3B</div><p>An estimated $1.3 billion in direct property damage a year (<a href="https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/NFPA-Research/Electrical/osElectricalDistLighting.pdf" rel="noopener" target="_blank">NFPA</a>).</p><a class="src" href="https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/NFPA-Research/Electrical/osElectricalDistLighting.pdf" rel="noopener" target="_blank">Source: NFPA, Home Fires Caused by Electrical Distribution and Lighting Equipment (Feb 2022), 2015–2019 annual average</a></div>
+      <div class="fact"><div class="n num">1,505</div><p>Fires London Fire Brigade attended from 2014 to 2022 (2022 part-year) where the ignition source was a fuse board or consumer unit. London only.</p><a class="src" href="https://www.london-fire.gov.uk/media/7174/foi-response-69391.pdf" rel="noopener" target="_blank">London Fire Brigade, FOI response 6939.1, Nov 2022</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- US PRODUCT: peel-and-stick patch kit (US panels have no DIN rail) -->
+<section class="sec light" id="patch" data-market="us" aria-labelledby="patch-title">
+  <div class="wrap patch-grid">
+    <div class="patch-art">
+      <svg viewBox="0 0 400 400" role="img" aria-labelledby="patch-svg-t">
+        <title id="patch-svg-t">An open breaker panel with a red Last Spark patch stuck inside the box, above the breakers</title>
+        <rect x="70" y="40" width="200" height="320" rx="10" fill="#2a2a2e" stroke="#4a4a50" stroke-width="3"/>
+        <rect x="150" y="80" width="40" height="250" rx="4" fill="#3a3a40"/>
+        <g fill="#cfcbc3">
+          <rect x="100" y="90" width="46" height="18" rx="3"/><rect x="194" y="90" width="46" height="18" rx="3"/>
+          <rect x="100" y="118" width="46" height="18" rx="3"/><rect x="194" y="118" width="46" height="18" rx="3"/>
+          <rect x="100" y="146" width="46" height="18" rx="3"/><rect x="194" y="146" width="46" height="18" rx="3"/>
+          <rect x="100" y="174" width="46" height="18" rx="3"/><rect x="194" y="174" width="46" height="18" rx="3"/>
+          <rect x="100" y="202" width="46" height="18" rx="3"/><rect x="194" y="202" width="46" height="18" rx="3"/>
+          <rect x="100" y="230" width="46" height="18" rx="3"/><rect x="194" y="230" width="46" height="18" rx="3"/>
+        </g>
+        <path d="M270 40 L360 70 L360 330 L270 360 Z" fill="#232327" stroke="#4a4a50" stroke-width="3"/>
+        <rect x="140" y="52" width="60" height="22" rx="4" fill="#ff5a36"/>
+        <text x="170" y="34" fill="#f5f3ef" font-family="Fira Sans, sans-serif" font-size="13" text-anchor="middle">patch</text>
+      </svg>
+    </div>
+    <div>
+      <h2 id="patch-title">Fitted inside your panel, by your electrician.</h2>
+      <p class="lede" style="margin-top:20px">US breaker panels have no DIN rail. So in the US, Last Spark comes as a heat-activated patch that sticks inside the panel box, behind the inner cover and above the breakers. Not on the outer door: that sits outside the wiring. Your electrician fits it.</p>
+      <dl class="specs">
+        <div><dt><span data-activation-c>170°C</span></dt><dd>Activation temperature</dd></div>
+        <div><dt>[TBC]</dt><dd>Coverage and panel size: to be confirmed from the supplier's spec</dd></div>
+        <div><dt>0 W</dt><dd>No power, no wiring, no batteries, no app</dd></div>
+        <div><dt>[TBC]</dt><dd>Service life: to be confirmed from the supplier's spec. Write the fitting date on the label</dd></div>
+      </dl>
+      <ol class="patch-steps">
+        <li><span class="k">1</span><div><b>Your electrician fits it inside the panel.</b><span>The patch sticks inside the panel box, behind the inner cover and above the breakers.</span></div></li>
+        <li><span class="k">2</span><div><b>It needs no power, wiring or app.</b><span>Microcapsules of a clean extinguishing agent are sealed in the patch.</span></div></li>
+        <li><span class="k">3</span><div><b>It stays there, ready for the worst night.</b><span>Designed to release its extinguishing agent inside the closed panel when heat builds up.</span></div></li>
+      </ol>
+      <p class="small device-notes">Specifications follow the manufacturer's data. We confirm them against the first batch's lab test report before we ship. Works only in a closed enclosure, as an extra layer on top of breakers and smoke alarms.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS: scroll-scrubbed on capable devices, static three steps otherwise -->
+<section id="how" data-market="uk" aria-labelledby="how-title">
+  <div class="wrap how-head">
+    <h2 id="how-title">How it works, in three steps.</h2>
+    <p class="lede" style="margin-top:20px">Heat can build up inside a closed metal box. Last Spark sits in there, ready, and needs no power to do its job.</p>
+  </div>
+  <div class="how-track" id="howtrack">
+    <div class="how-stage" aria-hidden="true">
+      <div class="stage-temp">
+        <div class="temp" id="temp">0°</div>
+        <div class="meter"><i id="meter"></i></div>
+      </div>
+      <div class="stage-film">
+        <span class="tag-sim">AI simulation</span>
+        <video id="scrubvid" muted playsinline preload="auto" poster="media/scrub-hiw.jpg"><source data-src="media/scrub-hiw.mp4" type="video/mp4"></video>
+      </div>
+      <div class="stage-text">
+        <div class="dots"><span class="on"></span><span></span><span></span></div>
+        <article class="on"><h3>Your electrician fits it inside the panel.</h3><p>Clipped onto the DIN rail next to your breakers.</p></article>
+        <article><h3>It needs no power, wiring or app.</h3><p>No batteries either. When the device or its blue thermal leads reach their activation point (<span data-activation-c>170°C</span>), it triggers by itself. Nobody has to be awake.</p></article>
+        <article><h3>It stays there, ready for the worst night.</h3><p>Designed to release its extinguishing agent inside the closed panel when heat builds up.</p></article>
+      </div>
+    </div>
+    <ol class="wrap how-steps" style="list-style:none">
+      <li><figure><span class="tag-sim">AI simulation</span><img src="media/step-1.jpg" alt="An electrician's gloved hands clipping the red Last Spark device onto a DIN rail beside white breakers (AI simulation)" width="432" height="720" loading="lazy"></figure><span class="step-n">Step 1</span><h3>Your electrician fits it inside the panel.</h3><p>Clipped onto the DIN rail next to your breakers.</p></li>
+      <li><figure><span class="tag-sim">AI simulation</span><img src="media/step-2.jpg" alt="The narrow red Last Spark device fitted on the DIN rail beside white breakers, with a blue lead rising from its top and another hanging freely below (AI simulation)" width="432" height="720" loading="lazy"></figure><span class="step-n">Step 2</span><h3>It needs no power, wiring or app.</h3><p>No batteries either. When the device or its blue thermal leads reach their activation point (<span data-activation-c>170°C</span>), it triggers by itself. Nobody has to be awake.</p></li>
+      <li><figure><span class="tag-sim">AI simulation</span><img src="media/step-3.jpg" alt="A wider view of the grey steel enclosure with its door half open and the narrow red Last Spark device on the DIN rail beside the breakers (AI simulation)" width="432" height="720" loading="lazy"></figure><span class="step-n">Step 3</span><h3>It stays there, ready for the worst night.</h3><p>Designed to release its extinguishing agent inside the closed panel when heat builds up.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- DEVICE -->
+<section class="sec light" id="device" data-market="uk" aria-labelledby="device-title">
+  <div class="wrap device-grid">
+    <div class="device-film photo-soon" role="img" aria-label="Product photo coming soon">
+      <p>Product photo coming soon</p>
+    </div>
+    <div>
+      <h2 id="device-title">Small enough to sit beside your breakers.</h2>
+      <p class="lede" style="margin-top:20px">One red module. Dimensions [TBC]. It needs free space on the DIN rail in the consumer unit. It does nothing at all until the one night it has to.</p>
+      <dl class="specs">
+        <div><dt>[TBC]</dt><dd>Dimensions [TBC]. Needs free space on the rail in the consumer unit</dd></div>
+        <div><dt>35 mm</dt><dd>Clips onto any standard DIN rail</dd></div>
+        <div><dt><span data-activation-c>170°C</span></dt><dd>Activation temperature. Triggers by itself, at the device or along its leads</dd></div>
+        <div><dt>0 W</dt><dd>No power, no wiring, no batteries, no app</dd></div>
+        <div><dt>[TBC]</dt><dd>Service life: to be confirmed from the supplier's spec, no maintenance</dd></div>
+      </dl>
+      <p class="small device-notes">Activation temperature is <span data-activation-c>170°C</span>. Service life follows the manufacturer's specification. We confirm both against the first batch's lab test report [TBC] before we ship.</p>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALL / WHAT'S INSIDE -->
+<section class="sec" id="inside" data-market="uk" aria-labelledby="inside-title">
+  <div class="wrap install-grid">
+    <div>
+      <h2 id="inside-title">Fitted by your electrician.</h2>
+      <p class="lede" style="margin-top:20px">Anything inside your panel should be installed by a qualified electrician. Ask yours to add it at your next visit.</p>
+      <ul class="parts">
+        <li><b>Hot aerosol generator</b><span>A solid compound that turns into a fine fire-suppressing aerosol when triggered.</span></li>
+        <li><b>Thermal trigger</b><span>Heat at the device or along its blue thermal leads sets it off. No electronics, no power.</span></li>
+        <li><b>Sized for closed boxes</b><span>Home consumer units and breaker panels. Works only in a closed enclosure.</span></li>
+        <li><b>An extra layer</b><span>Adds to your smoke alarm, doesn’t replace it. It never replaces breakers, RCDs or a proper inspection either.</span></li>
+      </ul>
+    </div>
+    <div class="install-film">
+      <span class="tag-sim">AI simulation</span>
+      <video class="loop" muted loop playsinline preload="none" poster="media/install.jpg" aria-label="An electrician's hands clipping the red device onto the DIN rail in a panel"><source src="media/install.mp4" type="video/mp4"></video>
+    </div>
+  </div>
+</section>
+
+<!-- FILMS -->
+<section class="sec" id="films" aria-labelledby="films-title" style="background:var(--graphite)">
+  <div class="wrap">
+    <div class="watch-head">
+      <div>
+        <h2 id="films-title">See how it works.</h2>
+        <p class="lede" style="margin-top:20px">Same fault, two panels. And the reason any of this matters. Tap to play with sound.</p>
+      </div>
+      <p class="honest"><b>These films are AI simulations</b> made to show how the device works. They are not recordings of real tests. We'll add real lab footage once our first batch has been through lab testing.<span data-market="us"> The films show our UK model. The US kit is a heat-activated patch.</span></p>
+    </div>
+    <div class="reels">
+      <figure class="reel">
+        <div class="frame"><span class="tag-sim r">AI simulation</span><video controls playsinline preload="none" poster="media/reel-test.jpg" aria-label="The side-by-side test, AI simulation"><source src="media/reel-test.mp4" type="video/mp4"></video></div>
+        <figcaption><h3>The side-by-side test</h3><p>One panel has Last Spark. One doesn't. Look at the panel on the right.</p></figcaption>
+      </figure>
+      <figure class="reel">
+        <div class="frame"><span class="tag-sim r">AI simulation</span><video controls playsinline preload="none" poster="media/reel-family.jpg" aria-label="Protection you never notice, AI simulation"><source src="media/reel-family.mp4" type="video/mp4"></video></div>
+        <figcaption><h3>Protection you never notice</h3><p>Until the night you need it.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="sec" id="compare" aria-labelledby="cmp-title">
+  <div class="wrap">
+    <h2 id="cmp-title">Adds a layer. Replaces nothing.</h2>
+    <p class="lede" style="margin-top:20px">Breakers cut power. Smoke alarms wake people up. Neither can do anything about a fire that's already burning inside the box.</p>
+    <div class="cmp-wrap" role="region" aria-labelledby="cmp-title" tabindex="0">
+      <table class="cmp">
+        <thead><tr><td></td><th scope="col">Breaker / RCD</th><th scope="col">Smoke alarm</th><th scope="col" class="us">Last Spark</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cuts power on an electrical fault</th><td class="y">Yes</td><td class="n">No</td><td class="us n">No</td></tr>
+          <tr><th scope="row">Warns people in the house</th><td class="n">No</td><td class="y">Yes</td><td class="us n">No</td></tr>
+          <tr><th scope="row">Releases its agent inside the closed panel when heat builds up.</th><td class="n">No</td><td class="n">No</td><td class="us y">Yes</td></tr>
+          <tr><th scope="row">Works with nobody home</th><td>Partly</td><td class="n">No</td><td class="us y">Yes</td></tr>
+          <tr><th scope="row">Needs power or batteries</th><td>Mains</td><td>Battery or mains</td><td class="us y">None</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small cmp-note">Adds to your smoke alarm, doesn’t replace it. Keep your breakers, RCDs and smoke alarms, and keep testing them. Last Spark works alongside them.</p>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="sec light" id="shop" aria-labelledby="shop-title">
+  <div class="wrap">
+    <div class="shop-head">
+      <div>
+        <p class="shop-market" data-market="us">United States</p>
+        <p class="shop-market" data-market="uk">United Kingdom</p>
+        <h2 id="shop-title">Reserve your spot.</h2>
+        <p class="lede" style="margin-top:20px" data-market="us">Join the waitlist and you'll hear before anyone else when pre-orders open.</p>
+        <p class="lede" style="margin-top:20px" data-market="uk">Join the waitlist and you'll hear before anyone else when pre-orders open.</p>
+      </div>
+      <p class="preorder"><b>No payment now.</b> We'll email you first when pre-orders open.</p>
+    </div>
+    <!-- SHOPIFY (later, when pre-orders open): each .pack button has data-reserve="id" and opens the waitlist
+         dialog. To sell, replace that button with the Shopify Buy Button embed for the matching product
+         (or ui.createComponent('product', {id})) and drop the dialog. Prices live in PRODUCTS in the script. -->
+    <div class="packs" id="packs" style="grid-template-columns:minmax(0,420px)"></div>
+    <p class="small" style="margin-top:18px" id="gbpnote" hidden>GBP price to be confirmed.</p>
+
+    <div class="waitlist" id="waitlist">
+      <div>
+        <h3>Join the waitlist.</h3>
+        <p class="small" style="margin-top:10px">No payment now. We'll email you first when pre-orders open, and nothing else.</p>
+      </div>
+      <form id="wlform" novalidate>
+        <div class="wl-form">
+          <label class="field"><span class="sr">Email address</span><input type="email" id="wl-mail" placeholder="you@example.com" autocomplete="email" required></label>
+          <label class="field"><span class="sr">Country</span><select id="wl-country"><option>United States</option><option>United Kingdom</option><option>Other</option></select></label>
+          <label class="field"><span class="sr">Product you're interested in</span><select id="wl-pack" class="packsel"></select></label>
+          <button class="btn btn-dark" type="submit">Join the waitlist</button>
+        </div>
+        <p class="formout" id="wlout" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- LANDLORDS -->
+<section class="sec" id="landlords" data-market="uk" aria-labelledby="ll-title">
+  <div class="wrap ll-grid">
+    <div>
+      <h2 id="ll-title">One less thing to worry about between tenants.</h2>
+      <p class="lede" style="margin-top:20px">In England, private landlords must have the electrical installation, consumer unit included, inspected and tested at least every five years. Add Last Spark while the electrician already has the panel open.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:32px"><a class="btn btn-fire" href="#pro">Talk to us about trade</a><a class="btn btn-line" href="#shop">Reserve your spot</a></div>
+      <p class="small ll-legal">Last Spark is extra protection. It does not replace an EICR or any legal requirement. Read the <a href="https://www.gov.uk/government/publications/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance" rel="noopener" target="_blank">GOV.UK guidance for landlords</a>.</p>
+    </div>
+    <div class="cycle">
+      <ol>
+        <li><span class="k">1</span><div><b>Book the inspection (EICR)</b><span>Due at least every five years, and at the start of each new tenancy.</span></div></li>
+        <li><span class="k">2</span><div><b>Electrician fits Last Spark</b><span>While the panel is already open.</span></div></li>
+        <li><span class="k">3</span><div><b>Tenants see it's there</b><span>A "Protected by Last Spark" sticker goes on every panel door.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- PRO -->
+<section class="sec pro" id="pro" aria-labelledby="pro-title">
+  <div class="wrap pro-grid">
+    <div>
+      <h2 id="pro-title">Last Spark Pro, for electricians.</h2>
+      <p class="lede" style="margin-top:20px">Give your customers something they'll thank you for. Customer leaflets and "Protected by Last Spark" door stickers for every job.</p>
+      <p style="margin-top:24px;font-weight:600">Trade pricing will be announced before launch.</p>
+      <table class="trade" hidden>
+        <thead><tr><th scope="col">Pack</th><th scope="col" class="r">Units</th><th scope="col" class="r">Price</th><th scope="col" class="r">Per unit</th></tr></thead>
+        <tbody id="tradebody"></tbody>
+      </table>
+      <ul class="perks">
+        <li>Leaflets and door stickers for every job</li>
+        <li data-market="uk">First access to the first batch's lab test report once verified</li>
+        <li data-market="us">First access to the first batch's lab test report once verified</li>
+      </ul>
+      <div class="calc" aria-labelledby="calc-title" hidden>
+        <h3 id="calc-title">What it adds to your month</h3>
+        <div class="two">
+          <label class="field">Units you fit per month<input id="c-units" type="number" min="0" max="1000" step="1" value="20" inputmode="numeric"></label>
+          <label class="field">Your price per fitted unit<input id="c-sell" type="number" min="0" step="1" value="49" inputmode="decimal"></label>
+        </div>
+        <p class="calc-out" aria-live="polite"><span>Trade cost per unit <b id="c-cost"></b></span><span>Extra profit per month <b id="c-month"></b></span><span>Per year <b id="c-year"></b></span></p>
+        <p class="small">Uses the largest trade pack's price per unit. Your fitting price is your call; the default is only an example. Labour time not included.</p>
+      </div>
+      <div class="pro-film" data-market="uk">
+        <span class="tag-sim">AI simulation</span>
+        <video class="loop" muted loop playsinline preload="none" poster="media/install.jpg" aria-label="Hands fitting the device onto a DIN rail"><source src="media/install.mp4" type="video/mp4"></video>
+      </div>
+    </div>
+    <form class="proform" id="proform" novalidate>
+      <h3>Apply for trade pricing</h3>
+      <p class="small">We review applications before launch and reply by email.</p>
+      <div class="two">
+        <label class="field">Full name<input id="f-name" required autocomplete="name"></label>
+        <label class="field">Company<input id="f-co" autocomplete="organization"></label>
+      </div>
+      <div class="two">
+        <label class="field">Country<select id="f-country"><option>United States</option><option>United Kingdom</option><option>Other</option></select></label>
+        <label class="field">Licence or registration no.<input id="f-lic" required></label>
+      </div>
+      <div class="two">
+        <label class="field">Email<input id="f-mail" type="email" required autocomplete="email"></label>
+        <label class="field">Panels you work on per month<select id="f-vol"><option>Under 10</option><option>10–50</option><option>50+</option></select></label>
+      </div>
+      <button class="btn btn-fire" type="submit">Send application</button>
+      <p class="formout" id="proout" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <h2 id="faq-title">Questions people ask.</h2>
+    <div>
+      <details data-market="uk"><summary>Do I need an electrician to fit it?</summary><p>Yes. Anything inside the panel should be installed by a qualified electrician. It clips onto the DIN rail.</p></details>
+      <details data-market="us"><summary>Do I need an electrician to fit it?</summary><p>Panel patches go inside the breaker panel, and opening the cover can expose live parts, so we recommend a qualified electrician fits them.</p></details>
+      <details data-market="uk"><summary>How long does it last?</summary><p>Service life is to be confirmed from the supplier's spec [TBC]. We confirm the exact figure against the test report before launch.</p></details>
+      <details data-market="us"><summary>How long does it last?</summary><p>Service life is to be confirmed from the supplier's spec [TBC]. Write the fitting date on the label and replace them after the rated life, or after they have activated.</p></details>
+      <details data-market="uk"><summary>Will it fit my consumer unit?</summary><p>It needs free space on the DIN rail. Dimensions [TBC]. Check that your consumer unit has free space on the rail before you join the waitlist, or ask your electrician.</p></details>
+      <details><summary>Will it damage my electrics?</summary><p>It's designed for electrical enclosures. After any activation, have an electrician inspect the panel before turning the power back on.</p></details>
+      <details data-market="uk"><summary>Is it certified?</summary><p>[TBC] pending supplier documentation. [TBC: pending owner decision] We only sell units backed by a fire test report from an accredited lab. We'll list the lab and report number here once it's verified.</p></details>
+      <details data-market="us"><summary>Is it certified? Is it UL listed?</summary><p>[TBC] pending supplier documentation. [TBC: pending owner decision] We only sell patches backed by a fire test report from an accredited lab, and we'll list the lab and report number here before we ship.</p></details>
+      <details><summary>Are the fires in your videos real?</summary><p>No. Every film on this page is an AI simulation, made to show how the device works. None of them is a recording of a real test. We'll add footage of real lab tests once our first batch has been through lab testing.</p></details>
+      <details><summary>Can I order now? Will I be charged? What about refunds?</summary><p>Not yet. Right now you're joining a waitlist, and no payment is taken. Before we open pre-orders we still need the first batch's test report verified and shipping and payment approvals in place. We're aiming for <span data-ship>Early 2027</span> and will confirm in the email we send you. Joining commits you to nothing, so there's nothing to refund. Once you place an order, our <a href="#returns">returns policy</a> applies.</p></details>
+      <details><summary>Where do you ship?</summary><p>The USA and the UK first. In the US you get the patch kit. In the UK you get the DIN-rail device. Shipping details [TBC].</p></details>
+      <details><summary>Does it replace my smoke alarm or breakers?</summary><p>No. Adds to your smoke alarm, doesn’t replace it. Keep your smoke alarms, breakers and RCDs, and keep testing them. Last Spark adds protection inside the box, where they can't reach.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final" aria-labelledby="final-title">
+  <img class="final-poster" src="media/family.jpg" alt="" loading="lazy">
+  <video class="loop" muted loop playsinline preload="none" poster="media/family.jpg" aria-hidden="true"><source src="media/family.mp4" type="video/mp4"></video>
+  <span class="tag-sim">AI simulation</span>
+  <div class="wrap sec">
+    <h2 id="final-title">For the nights everyone’s asleep.</h2>
+    <div class="ctas"><button type="button" class="btn btn-fire" data-reserve="">Join the waitlist</button><a class="btn btn-line" href="#pro">For electricians</a></div>
+    <p class="preorder"><b>No payment now.</b> We'll email you first when pre-orders open.</p>
+  </div>
+</section>
+
+<!-- POLICIES: placeholder text until final policies are written -->
+<section class="sec legal" id="policies" aria-labelledby="pol-title">
+  <div class="wrap">
+    <h2 id="pol-title" style="font-size:clamp(36px,4vw,56px);margin-bottom:36px">Policies</h2>
+    <div class="legal-grid">
+      <div id="shipping"><h3>Shipping</h3><p>Shipping details [TBC]. Full shipping policy to be published before launch.</p></div>
+      <div id="returns"><h3>Returns</h3><p>Placeholder. Full returns policy to be published before launch.</p></div>
+      <div id="privacy"><h3>Privacy</h3><p>Placeholder. Full privacy policy to be published before launch.</p></div>
+      <div id="terms"><h3>Terms</h3><p>Placeholder. Full terms, including waitlist and pre-order terms, to be published before launch.</p></div>
+      <div id="safety"><h3>Safety notice</h3><p>Install by a qualified electrician only. Does not replace breakers, RCDs, smoke alarms, inspections or any legal requirement. After any discharge, have the panel inspected before restoring power.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><svg class="logo" width="85" height="40" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 7239.82 3421.37" fill="none" role="img" aria-labelledby="lsLogoTitleFoot">
+  <title id="lsLogoTitleFoot">Last Spark</title>
+  <g fill="#F4F3EF">
+    <path transform="translate(950.26 1510.00)" d="M84 0V-1490H443V-293H1064V0Z"/>
+    <path transform="translate(2059.26 1510.00)" d="M405 0H18L522 -1490H1000L1503 0H1117L767 -1115H755ZM355 -587H1164V-313H355Z"/>
+    <path transform="translate(3600.26 1510.00)" d="M663 20Q476 20 337 -36.5Q198 -93 120.5 -207.5Q43 -322 41 -496H385Q390 -425 424.5 -376.5Q459 -328 518.5 -303Q578 -278 658 -278Q731 -278 782.5 -298Q834 -318 862 -353Q890 -388 890 -434Q890 -476 864 -505.5Q838 -535 785.5 -557.5Q733 -580 651 -598L494 -634Q302 -678 191 -777.5Q80 -877 80 -1048Q80 -1186 155 -1290Q230 -1394 361.5 -1452Q493 -1510 663 -1510Q836 -1510 964 -1451.5Q1092 -1393 1162 -1287.5Q1232 -1182 1234 -1043H888Q882 -1123 824.5 -1167.5Q767 -1212 662 -1212Q592 -1212 545.5 -1194Q499 -1176 475.5 -1144Q452 -1112 452 -1072Q452 -1028 478 -997Q504 -966 553.5 -945Q603 -924 670 -909L797 -880Q907 -856 992 -816Q1077 -776 1135.5 -721Q1194 -666 1224 -594Q1254 -522 1254 -433Q1254 -291 1183.5 -189.5Q1113 -88 981 -34Q849 20 663 20Z"/>
+    <path transform="translate(4849.26 1510.00)" d="M36 -1197V-1490H1294V-1197H842V0H488V-1197Z"/>
+  </g>
+  <g fill="#FF5A36">
+    <path transform="translate(-41.00 3401.37)" d="M663 20Q476 20 337 -36.5Q198 -93 120.5 -207.5Q43 -322 41 -496H385Q390 -425 424.5 -376.5Q459 -328 518.5 -303Q578 -278 658 -278Q731 -278 782.5 -298Q834 -318 862 -353Q890 -388 890 -434Q890 -476 864 -505.5Q838 -535 785.5 -557.5Q733 -580 651 -598L494 -634Q302 -678 191 -777.5Q80 -877 80 -1048Q80 -1186 155 -1290Q230 -1394 361.5 -1452Q493 -1510 663 -1510Q836 -1510 964 -1451.5Q1092 -1393 1162 -1287.5Q1232 -1182 1234 -1043H888Q882 -1123 824.5 -1167.5Q767 -1212 662 -1212Q592 -1212 545.5 -1194Q499 -1176 475.5 -1144Q452 -1112 452 -1072Q452 -1028 478 -997Q504 -966 553.5 -945Q603 -924 670 -909L797 -880Q907 -856 992 -816Q1077 -776 1135.5 -721Q1194 -666 1224 -594Q1254 -522 1254 -433Q1254 -291 1183.5 -189.5Q1113 -88 981 -34Q849 20 663 20Z"/>
+    <path transform="translate(1271.78 3401.37)" d="M84 0V-1490H698Q866 -1490 988 -1425Q1110 -1360 1176.5 -1243.5Q1243 -1127 1243 -973Q1243 -819 1175.5 -704Q1108 -589 983 -525.5Q858 -462 688 -462H308V-746H621Q702 -746 757.5 -774.5Q813 -803 841.5 -854Q870 -905 870 -973Q870 -1043 841.5 -1093.5Q813 -1144 757.5 -1171.5Q702 -1199 620 -1199H443V0Z"/>
+    <path transform="translate(2382.75 3401.37)" d="M405 0H18L522 -1490H1000L1503 0H1117L767 -1115H755ZM355 -587H1164V-313H355Z"/>
+    <path transform="translate(3943.53 3401.37)" d="M84 0V-1490H698Q866 -1490 988 -1429.5Q1110 -1369 1176.5 -1257.5Q1243 -1146 1243 -994Q1243 -839 1175.5 -731Q1108 -623 983 -566.5Q858 -510 688 -510H299V-794H621Q702 -794 757.5 -815Q813 -836 841.5 -880.5Q870 -925 870 -994Q870 -1063 841.5 -1108.5Q813 -1154 757.5 -1176.5Q702 -1199 620 -1199H443V0ZM900 0 537 -681H922L1294 0Z"/>
+    <path transform="translate(5296.30 3401.37)" d="M84 0V-1490H443V-860H463L955 -1490H1380L852 -824L1389 0H958L588 -585L443 -404V0Z"/>
+  </g>
+  <path fill="#733729" d="M7012.40,2311.93 Q7078.34,2470.28 7239.82,2536.22 Q7078.34,2602.16 7012.40,2760.52 Q6946.46,2602.16 6784.99,2536.22 Q6946.46,2470.28 7012.40,2311.93 Z"/>
+</svg><p style="margin-top:14px;max-width:34ch">Automatic fire suppression for the inside of your electrical panel.</p></div>
+      <div><h4>Product</h4><a href="#how">How it works</a><a href="#films">Films</a><a href="#shop">Shop</a><a href="#faq">FAQ</a></div>
+      <div><h4>Policies</h4><a href="#shipping">Shipping</a><a href="#returns">Returns</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#safety">Safety notice</a></div>
+      <div><h4>Contact</h4><p>[Contact email: to be added]</p><p class="small" style="margin-top:6px">Placeholder until launch.</p><a href="#pro" style="margin-top:8px">Last Spark Pro</a><a href="#landlords">Landlords</a></div>
+    </div>
+    <div class="fine"><span>© <span id="yr">2026</span> Last Spark</span><span>All videos on this site are AI simulations or product renders, not recordings of real tests.</span></div>
+  </div>
+</footer>
+
+<!-- WAITLIST DIALOG: opened by every [data-reserve] button. Front-end only until FORMS_LIVE. -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+  <div class="drawer-head"><h2 id="drawer-title">Reserve my spot</h2><button type="button" class="x" id="dlgclose" aria-label="Close">×</button></div>
+  <form class="drawer-body" id="dlgform" novalidate>
+    <p class="notice"><b>No payment now.</b> We'll email you first when pre-orders open.</p>
+    <div id="dlgpick" class="pick"></div>
+    <label class="field">Email<input type="email" id="d-mail" autocomplete="email" required placeholder="you@example.com"></label>
+    <label class="field">WhatsApp number (optional)<input type="tel" id="d-wa" autocomplete="tel" placeholder="+1 555 000 0000"></label>
+    <label class="field">Country<select id="d-country"><option>United States</option><option>United Kingdom</option><option>Other</option></select></label>
+    <label class="field">Product you're interested in<select id="d-pack" class="packsel"></select></label>
+    <button class="btn btn-fire" type="submit">Join the waitlist</button>
+    <p class="formout" id="dlgout" aria-live="polite"></p>
+    <p class="small">We'll only use your email (and WhatsApp, if you add it) to tell you about Last Spark launching. Unsubscribe any time.</p>
+  </form>
+</aside>
+
+<script>
+(() => {
+  /* ===== EDIT ME ===== */
+  const SHIP_DATE = 'Early 2027';     // target shown in the FAQ ("We're aiming for ...")
+  const FORMS_LIVE = false;           // set true once forms are wired to a real endpoint (see FORMS comments)
+  // SHOPIFY: map each id to a Shopify product/variant id when pre-orders open.
+  // US = microcapsule patch kits (panel patches + outlet patches). UK = DIN-rail device.
+  const CATALOG = {
+    USD: [
+      {id:'us-unit', name:'Last Spark', units:1, price:null, sub:'One unit'}  // US patch price not approved
+    ],
+    GBP: [
+      {id:'uk-unit', name:'Last Spark', units:1, price:39.90, currency:'USD', sub:'One unit'}  // approved unit price is USD; GBP TBC
+    ]
+  };
+  const TRADE_LIVE = false;           // trade pricing not approved yet: table and calculator stay hidden
+  const ACTIVATION_C = 170;           // confirmed activation temperature, °C. Scroll counter, stop point and meter all read this.
+  const AMBIENT_C = 0;                // counter value before the fire and after it is out. Switch to 21 for room temperature (owner undecided).
+  const HOT_ABOVE_C = 100;            // counter turns red above this
+  // Timeline of media/scrub-hiw.mp4, seconds (from the video's timestamps)
+  const HIW = { doorOpen: 2.3, activation: 5.7, fireOut: 7.5 };  // seconds on media/scrub-hiw.mp4 (9.23s test-quality clip)
+  const TRADES = { USD: [], GBP: [] };  // fill in once trade pricing is approved
+  /* =================== */
+
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('[data-ship]').forEach(el => el.textContent = SHIP_DATE);
+  $$('[data-activation-c]').forEach(el => el.textContent = ACTIVATION_C + '°C');
+  $('#yr').textContent = new Date().getFullYear();
+  const store = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+
+  // currency
+  let cur = store.get('ls-cur') || ((navigator.language||'').toLowerCase()==='en-gb' ? 'GBP' : 'USD');
+  const fmtCur = (n, c) => new Intl.NumberFormat(c==='GBP'?'en-GB':'en-US',{style:'currency',currency:c,minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n);
+  const fmt = n => fmtCur(n, cur);
+  const price = p => p.price;
+  const priceTxt = p => p.price==null ? 'Price TBC' : fmtCur(p.price, p.currency || cur);
+  const products = () => CATALOG[cur];
+  const units = p => p.units || p.panel; // per-unit price is per device (UK) or per panel patch (US)
+  const patches = p => { // SVG of panel patches (big squares) and outlet patches (small)
+    const big = Math.min(p.panel,10), small = Math.min(p.outlet,8), bw = big>6 ? 20 : 26, sw = 12, gap = big>6 ? 5 : 6;
+    const total = big*bw + Math.max(0,big-1)*gap + (small ? 14 + small*sw + (small-1)*4 : 0), x0 = (300-total)/2;
+    let m = '';
+    for (let i=0;i<big;i++){const x=x0+i*(bw+gap);m+=`<rect x="${x}" y="${50-bw/2}" width="${bw}" height="${bw}" rx="4" fill="#ff5a36"/>`;}
+    const sx = x0 + big*bw + Math.max(0,big-1)*gap + 14;
+    for (let i=0;i<small;i++){const x=sx+i*(sw+4);m+=`<rect x="${x}" y="44" width="${sw}" height="${sw}" rx="2" fill="#ff5a36" opacity=".7"/>`;}
+    return `<svg viewBox="0 0 300 100" aria-hidden="true"><rect x="0" y="22" width="300" height="56" rx="8" fill="currentColor" opacity=".08"/>${m}</svg>`;
+  };
+
+  const rail = n => { // SVG of n modules on a DIN rail
+    const cols = Math.min(n,10), w = 300, mw = 22, gap = 6, total = cols*mw+(cols-1)*gap, x0 = (w-total)/2;
+    let m = '';
+    for (let i=0;i<cols;i++){const x=x0+i*(mw+gap);m+=`<rect x="${x}" y="22" width="${mw}" height="56" rx="4" fill="#ff5a36"/><rect x="${x+4}" y="30" width="${mw-8}" height="14" rx="2" fill="#1a1a1c" opacity=".85"/>`;}
+    return `<svg viewBox="0 0 300 100" aria-hidden="true"><rect x="0" y="44" width="300" height="12" rx="2" fill="currentColor" opacity=".18"/>${m}</svg>`;
+  };
+
+  const perLine = p => {
+    if (cur==='USD') return 'Panel patch kit';
+    if (p.currency && p.currency!==cur) return 'DIN-rail module. GBP price to be confirmed';
+    return `${p.units} device${p.units>1?'s':''}${p.units>1?`, ${fmtCur(+(price(p)/p.units).toFixed(2), p.currency || cur)} each`:''}`;
+  };
+  const renderPacks = () => {
+    $('#packs').innerHTML = products().map(p => `
+      <article class="pack${p.hot?' hot':''}" aria-labelledby="pk-${p.id}">
+        ${p.hot?'<span class="badge">Most popular</span>':''}
+        <h3 id="pk-${p.id}">${p.name}</h3>
+        <p class="pack-sub">${p.sub}</p>
+        ${cur==='USD' ? patches({panel:1,outlet:0}) : rail(p.units)}
+        <div class="price num">${priceTxt(p)}</div>
+        <p class="per">${perLine(p)}</p>
+        <button class="btn ${p.hot?'btn-fire':'btn-dark'}" type="button" data-reserve="${p.id}">Reserve my spot<span class="sr">: ${p.name}</span></button>
+        <p class="preorder"><b>No payment now.</b> We'll email you first when pre-orders open.</p>
+      </article>`).join('');
+    if (TRADE_LIVE) $('#tradebody').innerHTML = TRADES[cur].map(t => `<tr><td class="big">${t.name}</td><td class="r num">${t.units}</td><td class="r num">${fmt(price(t))}</td><td class="r num">${fmt(+(price(t)/t.units).toFixed(2))}</td></tr>`).join('');
+    $('#gbpnote').hidden = cur!=='GBP';
+    $$('.packsel').forEach(s => { const v = s.value; s.innerHTML = '<option value="">Not sure yet</option>' + products().map(p=>`<option value="${p.id}">${p.name}</option>`).join(''); if ([...s.options].some(o=>o.value===v)) s.value = v; });
+    const country = cur==='GBP' ? 'United Kingdom' : 'United States';
+    ['#wl-country','#d-country','#f-country'].forEach(id => { const s = $(id); if (s && !s.dataset.touched) s.value = country; });
+  };
+  ['#wl-country','#d-country','#f-country'].forEach(id => $(id).addEventListener('change', e => e.target.dataset.touched = '1'));
+
+  const calc = () => { if (!TRADE_LIVE) return; const box = TRADES[cur][1]; const unit = price(box)/box.units; const n = Math.max(0, +$('#c-units').value||0); const sell = Math.max(0, +$('#c-sell').value||0); const m = n*(sell-unit);
+    $('#c-cost').textContent = fmt(+unit.toFixed(2)); $('#c-month').textContent = fmt(Math.round(m)); $('#c-year').textContent = fmt(Math.round(m*12)); };
+  ['#c-units','#c-sell'].forEach(id => $(id).addEventListener('input', calc));
+  const setCur = c => { cur = CATALOG[c] ? c : 'USD'; store.set('ls-cur',cur); document.body.classList.toggle('m-us', cur==='USD'); document.body.classList.toggle('m-uk', cur==='GBP'); $$('[data-cur]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.cur===cur)); renderPacks(); calc(); };
+  $$('[data-cur]').forEach(b => b.addEventListener('click', () => setCur(b.dataset.cur)));
+
+  // waitlist dialog (SHOPIFY: when pre-orders open, pack buttons become Buy Buttons instead)
+  let lastFocus = null;
+  const drawer = $('#drawer'), scrim = $('#scrim');
+  const showPick = id => { const p = products().find(x=>x.id===id); $('#dlgpick').innerHTML = p ? `<b>${p.name}</b><span>${p.sub}, ${priceTxt(p)} at launch</span>` : ''; };
+  const openDlg = id => {
+    lastFocus = document.activeElement;
+    $('#d-pack').value = id || ''; showPick(id); $('#dlgout').textContent = '';
+    drawer.classList.add('on'); scrim.classList.add('on'); drawer.setAttribute('aria-hidden','false');
+    setTimeout(()=>$('#d-mail').focus(), 60);
+  };
+  const closeDlg = () => { drawer.classList.remove('on'); scrim.classList.remove('on'); drawer.setAttribute('aria-hidden','true'); lastFocus && lastFocus.focus(); };
+  $('#d-pack').addEventListener('change', e => showPick(e.target.value));
+  $('#dlgclose').addEventListener('click', closeDlg);
+  scrim.addEventListener('click', closeDlg);
+  document.addEventListener('keydown', e => {
+    if (!drawer.classList.contains('on')) return;
+    if (e.key==='Escape') closeDlg();
+    if (e.key==='Tab') { const f=[...drawer.querySelectorAll('button,input,select,a[href]')]; const a=f[0], z=f[f.length-1];
+      if (e.shiftKey && document.activeElement===a){e.preventDefault();z.focus();} else if(!e.shiftKey && document.activeElement===z){e.preventDefault();a.focus();} }
+  });
+  document.addEventListener('click', e => { const r = e.target.closest('[data-reserve]'); if (r) openDlg(r.dataset.reserve); });
+
+  // forms (front-end only)
+  const okMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  const thanks = "You're on the list. No payment taken. We'll email you first when pre-orders open.";
+  const preview = 'The waitlist opens at launch. This preview does not send anything yet.';
+  const waitlist = (mailSel, outSel, data) => {
+    const v = $(mailSel).value.trim(), out = $(outSel);
+    if (!okMail(v)) { out.textContent = 'Enter an email address like name@example.com.'; $(mailSel).focus(); return; }
+    // FORMS: POST {email, country, pack} (data) to your email provider here, then set FORMS_LIVE = true.
+    out.textContent = FORMS_LIVE ? thanks : preview;
+  };
+  $('#dlgform').addEventListener('submit', e => { e.preventDefault(); waitlist('#d-mail','#dlgout',{country:$('#d-country').value,pack:$('#d-pack').value,whatsapp:$('#d-wa').value.trim()}); });
+  $('#wlform').addEventListener('submit', e => { e.preventDefault(); waitlist('#wl-mail','#wlout',{country:$('#wl-country').value,pack:$('#wl-pack').value}); });
+  $('#proform').addEventListener('submit', e => {
+    e.preventDefault();
+    const miss = [['#f-name','your name'],['#f-lic','your licence or registration number'],['#f-mail','your email']].filter(([s])=>!$(s).value.trim());
+    const out = $('#proout');
+    if (miss.length) { out.textContent = 'Add ' + miss.map(m=>m[1]).join(', ') + ' to apply.'; $(miss[0][0]).focus(); return; }
+    if (!okMail($('#f-mail').value.trim())) { out.textContent = 'Enter an email address like name@example.com.'; $('#f-mail').focus(); return; }
+    // FORMS: POST the application to your CRM here, then set FORMS_LIVE = true.
+    out.textContent = FORMS_LIVE ? 'Application sent. We reply by email.' : 'Applications open at launch. This preview does not send anything yet.';
+  });
+
+  // mobile menu
+  const mb = $('#menubtn'), nl = $('#navlinks');
+  mb.addEventListener('click', () => { const o = nl.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; });
+  nl.addEventListener('click', e => { if (e.target.closest('a')) { nl.classList.remove('open'); mb.setAttribute('aria-expanded', false); mb.textContent='Menu'; } });
+
+  // hero video: autoplay unless reduced motion; user can pause.
+  // If the source is missing, keep the poster/fallback image (never a black square).
+  const hv = $('#herovid'), hp = $('#heropause'), heroFilm = hv && hv.closest('.hero-film');
+  const pauseIcon = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>';
+  const playIcon = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M4 2.5v11l9.5-5.5z"/></svg>';
+  let heroUserPaused = reduce, heroReady = false;
+  const markHeroNoVideo = () => { if (heroFilm) heroFilm.classList.add('no-video'); heroReady = false; };
+  const syncHero = () => { if (!hp) return; hp.innerHTML = hv.paused ? playIcon : pauseIcon; hp.setAttribute('aria-label', hv.paused ? 'Play video' : 'Pause video'); };
+  if (hv) {
+    const heroSrc = hv.querySelector('source');
+    hv.addEventListener('error', markHeroNoVideo);
+    if (heroSrc) heroSrc.addEventListener('error', markHeroNoVideo);
+    hv.addEventListener('loadeddata', () => { heroReady = true; if (heroFilm) heroFilm.classList.remove('no-video'); if (!reduce && !heroUserPaused) hv.play().catch(markHeroNoVideo); });
+    hp.addEventListener('click', () => { if (!heroReady) return; if (hv.paused) { heroUserPaused=false; hv.play().catch(markHeroNoVideo); } else { heroUserPaused=true; hv.pause(); } });
+    hv.addEventListener('play', syncHero); hv.addEventListener('pause', syncHero);
+  }
+  syncHero();
+
+  // ambient loops: only play while visible, never under reduced motion
+  const loops = $$('video.loop');
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      const v = en.target;
+      if (en.isIntersecting) { if (v.preload==='none') v.preload='auto'; v.play().catch(()=>{}); } else v.pause();
+    }), {rootMargin:'100px'});
+    loops.forEach(v => io.observe(v));
+    const ho = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { if(!heroUserPaused && heroReady) hv.play().catch(markHeroNoVideo); } else hv.pause(); }));
+    ho.observe(hv);
+  }
+
+  // scroll-driven "how it works"
+  const track = $('#howtrack'), sv = $('#scrubvid');
+  if (!reduce && track && sv && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('scrub');
+    track.classList.add('scrub');
+    const temp = $('#temp'), meter = $('#meter'), arts = $$('.stage-text article'), dots = $$('.dots span');
+    let dur = 9.23, ready = false, want = 0, raf = 0;
+    const lo = new IntersectionObserver(es => { const src = sv.querySelector('source'); if (es[0].isIntersecting && !src.src) { src.src = src.dataset.src; sv.load(); lo.disconnect(); } }, {rootMargin:'800px'});
+    lo.observe(track);
+    sv.addEventListener('loadedmetadata', () => { dur = sv.duration || 9.23; ready = true; update(); });
+    const lerp = (a,b,t) => a+(b-a)*Math.max(0,Math.min(1,t));
+    const update = () => {
+      raf = 0;
+      const r = track.getBoundingClientRect(), span = r.height - innerHeight;
+      const p = Math.max(0, Math.min(1, -r.top / span));
+      // scroll progress -> video time, linear; the last frames hold at the end of the track
+      want = lerp(0, dur - .05, p / .94);
+      if (ready && Math.abs(sv.currentTime - want) > .03) sv.currentTime = want;
+      const step = want < HIW.doorOpen ? 0 : want < HIW.activation ? 1 : 2;
+      arts.forEach((a,i)=>a.classList.toggle('on', i===step));
+      dots.forEach((d,i)=>d.classList.toggle('on', i<=step));
+      // counter follows the video clock, not the scroll position
+      let t;
+      if (want < HIW.doorOpen) t = AMBIENT_C;                                   // door not fully open
+      else if (want < HIW.activation) { const u = (want - HIW.doorOpen) / (HIW.activation - HIW.doorOpen); t = lerp(AMBIENT_C, ACTIVATION_C, u*u*u); } // ease-in, climbs as the fire grows
+      else if (want < HIW.fireOut) t = ACTIVATION_C;                            // holds while the fire is put out
+      else t = AMBIENT_C;                                                       // fire out
+      t = Math.round(t);
+      temp.textContent = t + '°';
+      temp.classList.toggle('hot', t > HOT_ABOVE_C);
+      meter.style.width = Math.max(0, Math.min(100, (t-AMBIENT_C)/Math.max(1, ACTIVATION_C-AMBIENT_C)*100)) + '%';
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, {passive:true});
+    addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(update); });
+    update();
+  }
+
+  setCur(cur);
+})();
+</script>
+</body>
+</html>
