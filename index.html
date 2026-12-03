@@ -244,7 +244,6 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 /* compare */
 .cmp-wrap{overflow-x:auto;margin-top:48px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .cmp{width:100%;border-collapse:collapse;min-width:620px;font-size:17px}
-@media (max-width:620px){.cmp{min-width:520px;font-size:15px}.cmp th,.cmp td{padding:14px 10px}}
 .cmp th,.cmp td{padding:18px 16px;text-align:start;border-bottom:1px solid var(--line);vertical-align:middle}
 .cmp thead th{font-family:var(--display);font-weight:700;font-size:20px;color:var(--mute);padding-bottom:14px}
 .cmp thead th.ls{color:var(--spark)}
@@ -254,6 +253,21 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 .cmp .y::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--spark);margin-inline-end:10px;vertical-align:1px}
 .cmp .n{color:#77746e}
 .cmp-note{margin-top:22px}
+@media (max-width:768px){
+  .cmp-wrap{overflow:visible}
+  .cmp{display:block;width:100%;min-width:0;border-collapse:separate;font-size:16px}
+  .cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .cmp tbody{display:grid;gap:14px}
+  .cmp tbody tr{display:block;border:1px solid var(--line);border-radius:20px;background:color-mix(in srgb,var(--graphite) 80%,transparent);overflow:hidden}
+  .cmp tbody th,.cmp tbody td{display:block;width:auto;border:0;background:none}
+  .cmp tbody th{color:var(--ink);font-weight:700;font-size:18px;line-height:1.3;padding:16px 16px 12px}
+  .cmp tbody td{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:12px 16px;text-align:start}
+  .cmp tbody td::before{content:attr(data-col);color:var(--mute);font-weight:400;margin-inline-end:auto;padding-inline-end:12px;max-width:62%;text-align:start}
+  .cmp tbody td.ls{background:rgba(255,90,54,.08)}
+  /* Move the Yes dot onto the value so ::before can hold the column label */
+  .cmp tbody td.y::before{content:attr(data-col);width:auto;height:auto;border-radius:0;background:none;margin:0;margin-inline-end:auto;padding-inline-end:12px;vertical-align:baseline;max-width:62%}
+  .cmp tbody td.y span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--spark);margin-inline-end:10px;vertical-align:1px}
+}
 
 /* shop */
 .shop-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
@@ -581,10 +595,30 @@ label:has(.packsel){display:none!important}
       <table class="cmp">
         <thead><tr><td></td><th data-i18n="cmpBreaker" scope="col">Breaker / RCD</th><th data-i18n="cmpSmoke" scope="col">Smoke alarm</th><th scope="col" class="ls">Last Spark</th></tr></thead>
         <tbody>
-          <tr><th data-i18n="cmpR1" scope="row">Cuts power on an electrical fault</th><td data-i18n="yes" class="y">Yes</td><td data-i18n="no" class="n">No</td><td data-i18n="no" class="ls n">No</td></tr>
-          <tr><th data-i18n="cmpR2" scope="row">Warns people in the house</th><td data-i18n="no" class="n">No</td><td data-i18n="yes" class="y">Yes</td><td data-i18n="no" class="ls n">No</td></tr>
-          <tr><th data-i18n="cmpR3" scope="row">Releases its agent inside the closed panel when heat builds up.</th><td data-i18n="no" class="n">No</td><td data-i18n="no" class="n">No</td><td data-i18n="yes" class="ls y">Yes</td></tr>
-          <tr><th data-i18n="cmpR4" scope="row">Works with nobody home</th><td data-i18n="partly">Partly</td><td data-i18n="no" class="n">No</td><td data-i18n="yes" class="ls y">Yes</td></tr>
+          <tr>
+            <th data-i18n="cmpR1" scope="row">Cuts power on an electrical fault</th>
+            <td data-i18n-attr="data-col:cmpBreaker" data-col="Breaker / RCD" class="y"><span data-i18n="yes">Yes</span></td>
+            <td data-i18n-attr="data-col:cmpSmoke" data-col="Smoke alarm" class="n"><span data-i18n="no">No</span></td>
+            <td data-col="Last Spark" class="ls n"><span data-i18n="no">No</span></td>
+          </tr>
+          <tr>
+            <th data-i18n="cmpR2" scope="row">Warns people in the house</th>
+            <td data-i18n-attr="data-col:cmpBreaker" data-col="Breaker / RCD" class="n"><span data-i18n="no">No</span></td>
+            <td data-i18n-attr="data-col:cmpSmoke" data-col="Smoke alarm" class="y"><span data-i18n="yes">Yes</span></td>
+            <td data-col="Last Spark" class="ls n"><span data-i18n="no">No</span></td>
+          </tr>
+          <tr>
+            <th data-i18n="cmpR3" scope="row">Releases its agent inside the closed panel when heat builds up.</th>
+            <td data-i18n-attr="data-col:cmpBreaker" data-col="Breaker / RCD" class="n"><span data-i18n="no">No</span></td>
+            <td data-i18n-attr="data-col:cmpSmoke" data-col="Smoke alarm" class="n"><span data-i18n="no">No</span></td>
+            <td data-col="Last Spark" class="ls y"><span data-i18n="yes">Yes</span></td>
+          </tr>
+          <tr>
+            <th data-i18n="cmpR4" scope="row">Works with nobody home</th>
+            <td data-i18n-attr="data-col:cmpBreaker" data-col="Breaker / RCD"><span data-i18n="partly">Partly</span></td>
+            <td data-i18n-attr="data-col:cmpSmoke" data-col="Smoke alarm" class="n"><span data-i18n="no">No</span></td>
+            <td data-col="Last Spark" class="ls y"><span data-i18n="yes">Yes</span></td>
+          </tr>
         </tbody>
       </table>
     </div>
