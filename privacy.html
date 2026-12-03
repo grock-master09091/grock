@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-i18n-title="pv_title" data-i18n-desc="pv_desc">
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){try{var L={he:1,ar:1,es:1,fr:1,de:1,pt:1,it:1},q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],l=L[q]?q:localStorage.getItem('ls-lang');if(L[l]){var d=document.documentElement;d.lang=l;d.dir=(l==='he'||l==='ar')?'rtl':'ltr'}}catch(e){}})();</script>
 <title>Privacy policy | Last Spark</title>
 <meta name="description" content="How Last Spark uses the email you leave on our waitlist. Launch updates only. We do not sell your data.">
 <meta name="theme-color" content="#131315">
@@ -61,7 +62,7 @@ h2{font:700 22px/1.2 "Fira Sans",sans-serif;letter-spacing:0;margin:36px 0 10px}
 .policy .lede{font-size:clamp(18px,1.5vw,21px);line-height:1.5;color:var(--mute);max-width:56ch;margin-top:20px}
 .policy article{max-width:66ch;margin-top:36px}
 .policy p+p{margin-top:12px}
-.policy ul{margin:10px 0 0;padding:0 0 0 1.15em;color:var(--ink)}
+.policy ul{margin:10px 0 0;padding:0;padding-inline-start:1.15em;color:var(--ink)}
 .policy li{margin:6px 0}
 .policy a{color:var(--spark-text);text-decoration:underline}
 .todo{display:inline;background:rgba(255,90,54,.14);border:1px solid rgba(255,90,54,.35);border-radius:6px;padding:0 6px;font:600 14px/1.6 "Fira Sans",sans-serif;color:#ffb09a}
@@ -77,19 +78,20 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute
 </style>
 </head>
 <body>
-<a class="sr skip" href="#main">Skip to content</a>
+<a data-i18n="skip" class="sr skip" href="#main">Skip to content</a>
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="index.html#top" aria-label="Last Spark, back to home"><img class="logo" src="media/logo.svg" width="72" height="34" alt="Last Spark"></a>
-    <nav class="nav-links" id="navlinks" aria-label="Primary">
-      <a href="index.html#how">How it works</a>
-      <a href="index.html#films">Films</a>
-      <a href="index.html#shop">Waitlist</a>
-      <a href="index.html#faq">FAQ</a>
-      <a href="privacy.html" aria-current="page">Privacy</a>
+    <a data-i18n-attr="aria-label:brandHome" class="brand" href="index.html#top" aria-label="Last Spark, back to home"><img class="logo" src="media/logo.svg" width="72" height="34" alt="Last Spark"></a>
+    <nav data-i18n-attr="aria-label:navPrimary" class="nav-links" id="navlinks" aria-label="Primary">
+      <a data-i18n="nav_how" href="index.html#how">How it works</a>
+      <a data-i18n="nav_films" href="index.html#films">Films</a>
+      <a data-i18n="nav_wait" href="index.html#shop">Waitlist</a>
+      <a data-i18n="nav_faq" href="index.html#faq">FAQ</a>
+      <a data-i18n="privacyShort" href="privacy.html" aria-current="page">Privacy</a>
     </nav>
     <div class="nav-right">
-      <a class="btn btn-fire btn-sm" href="index.html#waitlist">Join the waitlist</a>
+      <div class="lang" id="lang"></div>
+      <a data-i18n="join" class="btn btn-fire btn-sm" href="index.html#waitlist">Join the waitlist</a>
       <button type="button" class="menubtn" id="menubtn" aria-controls="navlinks" aria-expanded="false">Menu</button>
     </div>
   </div>
@@ -97,67 +99,68 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute
 
 <main id="main" class="policy">
   <div class="wrap">
-    <h1>Privacy policy</h1>
-    <p class="lede">This page explains how we use the details you leave on the Last Spark waitlist. It is written in plain language. We only use your details to email you about the launch.</p>
-    <p class="updated">Last updated: 3 December 2026.</p>
+    <h1 data-i18n="pv_h1">Privacy policy</h1>
+    <p data-i18n="pv_lede" class="lede">This page explains how we use the details you leave on the Last Spark waitlist. It is written in plain language. We only use your details to email you about the launch.</p>
+    <p class="lang-note small" data-i18n="pv_binding">This page is a translation. If anything differs, the English version is the binding version.</p>
+    <p data-i18n="pv_updated" class="updated">Last updated: 3 December 2026.</p>
 
     <article>
-      <h2>Who we are</h2>
-      <p>Last Spark is the product this waitlist is for. The legal name, registered address and contact email of the organisation that will run the waitlist are not published yet:</p>
+      <h2 data-i18n="pv_h_who">Who we are</h2>
+      <p data-i18n="pv_who1">Last Spark is the product this waitlist is for. The legal name, registered address and contact email of the organisation that will run the waitlist are not published yet:</p>
       <ul>
-        <li>Company name: <span class="todo">[TODO: company name]</span></li>
-        <li>Address: <span class="todo">[TODO: registered address]</span></li>
-        <li>Contact email: <span class="todo">[TODO: contact email]</span></li>
+        <li data-i18n-html="pv_li_co">Company name: <span class="todo">[TODO: company name]</span></li>
+        <li data-i18n-html="pv_li_addr">Address: <span class="todo">[TODO: registered address]</span></li>
+        <li data-i18n-html="pv_li_mail">Contact email: <span class="todo">[TODO: contact email]</span></li>
       </ul>
-      <p>Until those details are added, you can still use the waitlist form on this website. We will update this page when they are confirmed.</p>
+      <p data-i18n="pv_who2">Until those details are added, you can still use the waitlist form on this website. We will update this page when they are confirmed.</p>
 
-      <h2>What we collect</h2>
-      <p>When you join the waitlist we collect:</p>
+      <h2 data-i18n="pv_h_collect">What we collect</h2>
+      <p data-i18n="pv_collect1">When you join the waitlist we collect:</p>
       <ul>
-        <li>your email address (required)</li>
-        <li>your country, if you choose to add it (optional)</li>
-        <li>the time you gave consent (a timestamp)</li>
+        <li data-i18n="pv_c1">your email address (required)</li>
+        <li data-i18n="pv_c2">your country, if you choose to add it (optional)</li>
+        <li data-i18n="pv_c3">the time you gave consent (a timestamp)</li>
       </ul>
-      <p>We do not ask for a payment card, a postal address or a phone number on this form. Joining the waitlist does not create an order and does not involve shipping.</p>
+      <p data-i18n="pv_collect2">We do not ask for a payment card, a postal address or a phone number on this form. Joining the waitlist does not create an order and does not involve shipping.</p>
 
-      <h2>Why we collect it</h2>
-      <p>We use this information for launch updates only. That means emails about Last Spark becoming available, and nothing else. We will not use your email for unrelated marketing.</p>
+      <h2 data-i18n="pv_h_why">Why we collect it</h2>
+      <p data-i18n="pv_why">We use this information for launch updates only. That means emails about Last Spark becoming available, and nothing else. We will not use your email for unrelated marketing.</p>
 
-      <h2>Legal basis (UK and EU)</h2>
-      <p>If UK or EU data protection law applies, our legal basis for sending you these emails is your consent. You give that consent by ticking the box on the form, which is unticked unless you choose it. You can withdraw consent at any time by unsubscribing, and it will be as easy to withdraw as it was to give.</p>
+      <h2 data-i18n="pv_h_legal">Legal basis (UK and EU)</h2>
+      <p data-i18n="pv_legal">If UK or EU data protection law applies, our legal basis for sending you these emails is your consent. You give that consent by ticking the box on the form, which is unticked unless you choose it. You can withdraw consent at any time by unsubscribing, and it will be as easy to withdraw as it was to give.</p>
 
-      <h2>People in the United States</h2>
-      <p>If you are in the United States, the same limits apply: we use your details only for launch updates, and we do not sell your personal information. You can ask us what we hold, ask us to delete it, or unsubscribe at any time, using the contact email below once it is published, or the unsubscribe link in any email we send.</p>
+      <h2 data-i18n="pv_h_us">People in the United States</h2>
+      <p data-i18n="pv_us">If you are in the United States, the same limits apply: we use your details only for launch updates, and we do not sell your personal information. You can ask us what we hold, ask us to delete it, or unsubscribe at any time, using the contact email below once it is published, or the unsubscribe link in any email we send.</p>
 
-      <h2>Who else sees your details</h2>
-      <p>We use a third-party form and email service to collect the waitlist form and to send the emails. The provider has not been chosen yet: <span class="todo">[TODO: name of the form and email service, once chosen]</span>. When a provider is named here, they will process your details only on our instructions, to run the waitlist and send launch emails.</p>
-      <p>We do not sell your data. We do not share it with anyone else except this processor, or if the law requires us to.</p>
+      <h2 data-i18n="pv_h_else">Who else sees your details</h2>
+      <p data-i18n-html="pv_else1">We use a third-party form and email service to collect the waitlist form and to send the emails. The provider has not been chosen yet: <span class="todo">[TODO: name of the form and email service, once chosen]</span>. When a provider is named here, they will process your details only on our instructions, to run the waitlist and send launch emails.</p>
+      <p data-i18n="pv_else2">We do not sell your data. We do not share it with anyone else except this processor, or if the law requires us to.</p>
 
-      <h2>How long we keep it</h2>
-      <p>We keep your email, optional country and consent timestamp for as long as you stay on the waitlist, and for a short period afterwards if we still need a record of your consent or of an unsubscribe request. If you ask us to delete your data, or you unsubscribe and ask us to erase your details, we will delete them unless we must keep a limited record to show we respected that request.</p>
+      <h2 data-i18n="pv_h_keep">How long we keep it</h2>
+      <p data-i18n="pv_keep">We keep your email, optional country and consent timestamp for as long as you stay on the waitlist, and for a short period afterwards if we still need a record of your consent or of an unsubscribe request. If you ask us to delete your data, or you unsubscribe and ask us to erase your details, we will delete them unless we must keep a limited record to show we respected that request.</p>
 
-      <h2>Your rights</h2>
-      <p>You can ask us to:</p>
+      <h2 data-i18n="pv_h_rights">Your rights</h2>
+      <p data-i18n="pv_rights1">You can ask us to:</p>
       <ul>
-        <li>tell you what personal data we hold about you (access)</li>
-        <li>correct it if it is wrong</li>
-        <li>delete it</li>
-        <li>stop emailing you, or withdraw your consent</li>
+        <li data-i18n="pv_r1">tell you what personal data we hold about you (access)</li>
+        <li data-i18n="pv_r2">correct it if it is wrong</li>
+        <li data-i18n="pv_r3">delete it</li>
+        <li data-i18n="pv_r4">stop emailing you, or withdraw your consent</li>
       </ul>
-      <p>To do that, use the unsubscribe link in any waitlist email, or write to <span class="todo">[TODO: contact email]</span>. We will respond as soon as we reasonably can, and within any time limit that applies in your country.</p>
-      <p>If you are in the UK or the EU, you also have the right to complain to a data protection authority. In the UK that is the Information Commissioner’s Office (ICO).</p>
+      <p data-i18n-html="pv_rights2">To do that, use the unsubscribe link in any waitlist email, or write to <span class="todo">[TODO: contact email]</span>. We will respond as soon as we reasonably can, and within any time limit that applies in your country.</p>
+      <p data-i18n="pv_rights3">If you are in the UK or the EU, you also have the right to complain to a data protection authority. In the UK that is the Information Commissioner’s Office (ICO).</p>
 
-      <h2>How to unsubscribe</h2>
-      <p>Every launch email will include an unsubscribe link. You can also ask us to take you off the list by writing to <span class="todo">[TODO: contact email]</span>.</p>
+      <h2 data-i18n="pv_h_unsub">How to unsubscribe</h2>
+      <p data-i18n-html="pv_unsub">Every launch email will include an unsubscribe link. You can also ask us to take you off the list by writing to <span class="todo">[TODO: contact email]</span>.</p>
 
-      <h2>Cookies</h2>
-      <p>This website does not set cookies. If you choose the United States or United Kingdom toggle on the main site, that preference may be stored in your browser’s local storage so we can show the right product copy. That is not a cookie, it stays on your device, and the site works without it.</p>
+      <h2 data-i18n="pv_h_cookies">Cookies</h2>
+      <p data-i18n="pv_cookies">This website does not set cookies. If you choose the United States or United Kingdom toggle on the main site, or pick a language, that preference may be stored in your browser’s local storage so we can show the right product copy and language. That is not a cookie, it stays on your device, and the site works without it.</p>
 
-      <h2>Changes</h2>
-      <p>If this policy changes, we will update this page and the date above. If the change is significant, we will say so here.</p>
+      <h2 data-i18n="pv_h_changes">Changes</h2>
+      <p data-i18n="pv_changes">If this policy changes, we will update this page and the date above. If the change is significant, we will say so here.</p>
 
-      <h2>Contact</h2>
-      <p>Questions about this policy, or about your waitlist data, can be sent to <span class="todo">[TODO: contact email]</span>, once that address is published, at <span class="todo">[TODO: company name]</span>, <span class="todo">[TODO: registered address]</span>.</p>
+      <h2 data-i18n="footContact">Contact</h2>
+      <p data-i18n-html="pv_contact">Questions about this policy, or about your waitlist data, can be sent to <span class="todo">[TODO: contact email]</span>, once that address is published, at <span class="todo">[TODO: company name]</span>, <span class="todo">[TODO: registered address]</span>.</p>
     </article>
   </div>
 </main>
@@ -167,26 +170,28 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute
     <div class="foot">
       <div>
         <a href="index.html#top"><img src="media/logo.svg" width="85" height="40" alt="Last Spark"></a>
-        <p style="margin-top:14px;max-width:34ch">Automatic fire suppression for the inside of your electrical panel.</p>
+        <p data-i18n="footTag" style="margin-top:14px;max-width:34ch">Automatic fire suppression for the inside of your electrical panel.</p>
       </div>
       <div>
-        <h4>Product</h4>
-        <a href="index.html#how">How it works</a>
-        <a href="index.html#films">Films</a>
-        <a href="index.html#shop">Waitlist</a>
-        <a href="index.html#faq">FAQ</a>
+        <h4 data-i18n="footProduct">Product</h4>
+        <a data-i18n="nav_how" href="index.html#how">How it works</a>
+        <a data-i18n="nav_films" href="index.html#films">Films</a>
+        <a data-i18n="nav_wait" href="index.html#shop">Waitlist</a>
+        <a data-i18n="nav_faq" href="index.html#faq">FAQ</a>
       </div>
       <div>
-        <h4>Policies</h4>
-        <a href="privacy.html">Privacy</a>
-        <a href="index.html#shipping">Shipping</a>
-        <a href="index.html#terms">Terms</a>
-        <a href="index.html#safety">Safety notice</a>
+        <h4 data-i18n="polH">Policies</h4>
+        <a data-i18n="privacyShort" href="privacy.html">Privacy</a>
+        <a data-i18n="shipping" href="index.html#shipping">Shipping</a>
+        <a data-i18n="terms" href="index.html#terms">Terms</a>
+        <a data-i18n="safety" href="index.html#safety">Safety notice</a>
       </div>
     </div>
-    <div class="fine"><span>© <span id="yr">2026</span> Last Spark</span><span>This page does not use cookies.</span></div>
+    <div class="fine"><span>© <span id="yr">2026</span> Last Spark</span><span data-i18n="pv_fine">This page does not use cookies.</span></div>
   </div>
 </footer>
+<script src="i18n.js"></script>
+<script src="i18n-privacy.js"></script>
 <script>
 (() => {
   const y = document.getElementById('yr');
@@ -196,7 +201,7 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute
     mb.addEventListener('click', () => {
       const o = nl.classList.toggle('open');
       mb.setAttribute('aria-expanded', o);
-      mb.textContent = o ? 'Close' : 'Menu';
+      const L = window.LS_I18N; mb.textContent = L ? L.t(o ? 'close' : 'menu', o ? 'Close' : 'Menu') : (o ? 'Close' : 'Menu');
     });
   }
 })();
