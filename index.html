@@ -97,7 +97,7 @@ h3{font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15}
 /* hero */
 .hero{position:relative;padding:clamp(28px,4vw,48px) 0 clamp(48px,6vw,80px);overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 58%,rgba(255,90,54,.16),transparent 70%);pointer-events:none}
-.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:clamp(20px,2.2vw,36px);min-height:calc(100svh - 64px - 80px);max-height:960px}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:clamp(20px,2.2vw,36px);min-height:calc(100svh - 64px - 80px);max-height:960px;padding-inline:clamp(20px,5vw,48px)}
 .hero h1{display:contents}
 .hero .l1,.hero .l2{font-size:clamp(36px,4.4vw,56px);line-height:.98;letter-spacing:-.01em;display:block}
 .hero .l1{grid-column:1;grid-row:1;text-align:end;align-self:start;padding-top:2vh}
@@ -440,7 +440,6 @@ label:has(.packsel){display:none!important}
 .see-track.is-single .see-card{scroll-snap-align:center}
 .see-frame{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 18px 48px rgba(0,0,0,.4);border:1px solid var(--line)}
 .see-frame video{width:100%;height:100%;object-fit:cover;display:block}
-.see-card figcaption{margin-top:12px;font:400 15px/1.4 "Fira Sans",system-ui,sans-serif;color:var(--mute);text-wrap:pretty}
 @media (min-width:761px){
   .see-card{flex-basis:320px}
 }
@@ -927,9 +926,12 @@ label:has(.packsel){display:none!important}
   const REEL_SRC = '';                 // Owner-approved How-section clip is media/reel-1.mp4. Set REEL_SRC='media/reel-1.mp4' to show it. Leave empty to render nothing (no request, no 404).
   const REEL_POSTER = '';              // Optional poster, e.g. 'media/reel-1.jpg'. Unused while REEL_SRC is empty.
   const REELS_GALLERY_LIVE = false;    // true: show the footer reels gallery when REELS has entries. Leave false to keep it hidden (no video request).
-  // Approved gallery clips only. title is the on-screen caption; name is the owner's label.
+  // Approved gallery clips only. name is an internal owner label, not shown on the page.
+  // requiresCheckout: clips that end with Shop now are omitted unless CHECKOUT_LIVE is true.
   const REELS = [
-    { src: 'media/reels/reel-01.mp4', poster: 'media/reels/reel-01.jpg', title: 'Reel 1', name: 'Reel 1: fire starts, rises to 170°, white smoke' }
+    { src: 'media/reels/reel-01.mp4', poster: 'media/reels/reel-01.jpg', name: 'Reel 1: fire starts, rises to 170°, white smoke', requiresCheckout: true },
+    { src: 'media/reels/reel-02.mp4', poster: 'media/reels/reel-02.jpg', name: 'Reel 2: one panel, hundreds of people, releases at 170°' },
+    { src: 'media/reels/reel-03.mp4', poster: 'media/reels/reel-03.jpg', name: 'Reel 3: the fire you never see, something small and red', requiresCheckout: true }
   ];
   const CHECKOUT_LIVE = false;         // true: Shop now on every CTA, linking to CHECKOUT_URL. Leave false to keep Early access / waitlist.
   const CHECKOUT_URL = '';             // WordPress.com / WooCommerce checkout or product URL. Required when CHECKOUT_LIVE is true.
@@ -1350,36 +1352,39 @@ label:has(.packsel){display:none!important}
     renderReelsGallery();
   });
 
-  const reelTitle = (item, i) => t('reel' + (i + 1) + 'T', item.title || '');
+  const visibleReels = () => REELS.filter(item => !item.requiresCheckout || CHECKOUT_LIVE);
+  const reelLabel = () => t('seeVid', 'Last Spark video');
   const renderReelsGallery = () => {
     const section = $('#see');
     const track = $('#seetrack');
     const nav = $('#seenav');
     if (!section || !track) return;
-    const show = REELS_GALLERY_LIVE && REELS.length > 0;
+    const items = visibleReels();
+    const show = REELS_GALLERY_LIVE && items.length > 0;
     section.hidden = !show;
     if (nav) {
-      nav.hidden = !show || REELS.length < 2;
-      nav.classList.toggle('is-on', show && REELS.length > 1);
+      nav.hidden = !show || items.length < 2;
+      nav.classList.toggle('is-on', show && items.length > 1);
     }
     if (!show) {
       track.replaceChildren();
       return;
     }
-    const keep = track.querySelectorAll('.see-card').length === REELS.length;
+    const cards = [...track.querySelectorAll('.see-card')];
+    const keep = cards.length === items.length && items.every((item, i) => {
+      const v = cards[i].querySelector('video');
+      return v && v.dataset.src === item.src;
+    });
     if (keep) {
-      REELS.forEach((item, i) => {
-        const cap = track.querySelectorAll('figcaption')[i];
-        const vid = track.querySelectorAll('video')[i];
-        const label = reelTitle(item, i);
-        if (cap) cap.textContent = label;
-        if (vid) vid.setAttribute('aria-label', label);
+      cards.forEach((card) => {
+        const vid = card.querySelector('video');
+        if (vid) vid.setAttribute('aria-label', reelLabel());
       });
       return;
     }
     track.replaceChildren();
-    track.classList.toggle('is-single', REELS.length === 1);
-    REELS.forEach((item, i) => {
+    track.classList.toggle('is-single', items.length === 1);
+    items.forEach((item) => {
       const fig = document.createElement('figure');
       fig.className = 'see-card';
       const frame = document.createElement('div');
@@ -1392,12 +1397,10 @@ label:has(.packsel){display:none!important}
       v.preload = 'metadata';
       v.playsInline = true;
       if (item.poster) v.poster = item.poster;
-      v.setAttribute('aria-label', reelTitle(item, i));
+      v.setAttribute('aria-label', reelLabel());
       v.dataset.src = item.src;
       frame.appendChild(v);
-      const cap = document.createElement('figcaption');
-      cap.textContent = reelTitle(item, i);
-      fig.append(frame, cap);
+      fig.append(frame);
       track.appendChild(fig);
     });
     const io = new IntersectionObserver((entries) => {
