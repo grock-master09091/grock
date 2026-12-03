@@ -925,13 +925,16 @@ label:has(.packsel){display:none!important}
   const WAITLIST_ENDPOINT = '';        // Formspree or Getform URL, e.g. 'https://formspree.io/f/xxxx'. Leave empty to disable submissions.
   const REEL_SRC = '';                 // Owner-approved How-section clip is media/reel-1.mp4. Set REEL_SRC='media/reel-1.mp4' to show it. Leave empty to render nothing (no request, no 404).
   const REEL_POSTER = '';              // Optional poster, e.g. 'media/reel-1.jpg'. Unused while REEL_SRC is empty.
-  const REELS_GALLERY_LIVE = false;    // true: show the footer reels gallery when REELS has entries. Leave false to keep it hidden (no video request).
+  const REELS_GALLERY_LIVE = true;    // true: show the footer reels gallery when REELS has entries. Leave false to keep it hidden (no video request).
+  const REELS_SHOW_ALL = true;        // true: show every gallery clip, including Shop now ones, even when CHECKOUT_LIVE is false. Leave false so Shop now reels stay gated.
   // Approved gallery clips only. name is an internal owner label, not shown on the page.
-  // requiresCheckout: clips that end with Shop now are omitted unless CHECKOUT_LIVE is true.
+  // requiresCheckout: clips that end with Shop now are omitted unless CHECKOUT_LIVE or REELS_SHOW_ALL is true.
   const REELS = [
     { src: 'media/reels/reel-01.mp4', poster: 'media/reels/reel-01.jpg', name: 'Reel 1: fire starts, rises to 170°, white smoke', requiresCheckout: true },
     { src: 'media/reels/reel-02.mp4', poster: 'media/reels/reel-02.jpg', name: 'Reel 2: one panel, hundreds of people, releases at 170°' },
-    { src: 'media/reels/reel-03.mp4', poster: 'media/reels/reel-03.jpg', name: 'Reel 3: the fire you never see, something small and red', requiresCheckout: true }
+    { src: 'media/reels/reel-03.mp4', poster: 'media/reels/reel-03.jpg', name: 'Reel 3: the fire you never see, something small and red', requiresCheckout: true },
+    { src: 'media/reels/reel-04.mp4', poster: 'media/reels/reel-04.jpg', name: 'Reel 4: 3:12 AM, your family is asleep, your electrical panel is not', requiresCheckout: true },
+    { src: 'media/reels/reel-05.mp4', poster: 'media/reels/reel-05.jpg', name: 'Reel 5: nobody saw it start, same night, same house, one difference', requiresCheckout: true }
   ];
   const CHECKOUT_LIVE = false;         // true: Shop now on every CTA, linking to CHECKOUT_URL. Leave false to keep Early access / waitlist.
   const CHECKOUT_URL = '';             // WordPress.com / WooCommerce checkout or product URL. Required when CHECKOUT_LIVE is true.
@@ -1352,7 +1355,7 @@ label:has(.packsel){display:none!important}
     renderReelsGallery();
   });
 
-  const visibleReels = () => REELS.filter(item => !item.requiresCheckout || CHECKOUT_LIVE);
+  const visibleReels = () => REELS_SHOW_ALL ? REELS.slice() : REELS.filter(item => !item.requiresCheckout || CHECKOUT_LIVE);
   const reelLabel = () => t('seeVid', 'Last Spark video');
   const renderReelsGallery = () => {
     const section = $('#see');
