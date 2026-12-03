@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>(function(){try{var L={he:1,ar:1,es:1,fr:1,de:1,pt:1,it:1},q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],l=L[q]?q:localStorage.getItem('ls-lang');if(L[l]){var d=document.documentElement;d.lang=l;d.dir=(l==='he'||l==='ar')?'rtl':'ltr'}}catch(e){}})();</script>
 <title>Last Spark | A DIN-rail module for your electrical panel</title>
-<meta name="description" content="Protect the one place you never look. A small module that sits on the DIN rail inside your electrical panel. No app. Join the waitlist.">
+<meta name="description" content="A small module that sits on the DIN rail inside your electrical panel. No app. Join the waitlist.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Last Spark | A DIN-rail module for your electrical panel">
-<meta property="og:description" content="Protect the one place you never look. A small module that sits on the DIN rail inside your electrical panel. No app. Join the waitlist.">
+<meta property="og:description" content="A small module that sits on the DIN rail inside your electrical panel. No app. Join the waitlist.">
 <!-- At launch: make og:image an absolute URL on the real domain, and un-comment the canonical link below (no domain yet). -->
 <meta property="og:image" content="media/hero-poster.jpg">
 <!-- <link rel="canonical" href="https://YOUR-DOMAIN/"> -->
@@ -40,7 +40,7 @@
   --display:"Anton","Impact","Arial Narrow",sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%;overflow-x:clip}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--soot);color:var(--ink);font:400 17px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
@@ -105,7 +105,7 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 .hero-film video{position:relative;z-index:1;background:transparent}
 .hero-film.no-video video,.hero-film.no-video .pause{display:none}
 .hero-film .pause{position:absolute;z-index:2;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(10,10,12,.62);backdrop-filter:blur(6px);color:#fff;cursor:pointer;display:grid;place-items:center}
-.hero-film .cap{position:absolute;z-index:2;left:14px;right:70px;bottom:16px;font-size:13px;line-height:1.35;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.hero-film .cap{position:absolute;z-index:2;left:14px;right:70px;bottom:16px;font-size:13px;line-height:1.35;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8);text-align:start;unicode-bidi:isolate}
 .hero-side{grid-column:1;grid-row:2/4;align-self:end;justify-self:end;text-align:end;max-width:30ch}
 .hero-side p{font-size:clamp(17px,1.3vw,19px);color:var(--mute)}
 .hero-act{grid-column:3;grid-row:3;align-self:end;display:grid;gap:16px;padding-top:28px}
@@ -113,7 +113,7 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 @media (max-width:1000px){
   .hero-grid{display:block;min-height:0;max-height:none}
   .hero h1{display:block;margin-bottom:24px}
-  .hero .l1,.hero .l2{text-align:start;font-size:clamp(52px,14.5vw,110px);padding:0}
+  .hero .l1,.hero .l2{text-align:start;font-size:clamp(44px,12vw,96px);line-height:1.02;padding:0;text-wrap:pretty}
   .hero-film{height:auto;min-height:0;width:100%;aspect-ratio:4/5;max-height:72svh;border-radius:22px;margin-inline:auto}
   .hero-film video,.hero-film img{object-position:50% 62%}
   .hero-side{text-align:start;margin-top:24px;max-width:46ch}
@@ -140,6 +140,8 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 .fact-lead.long{font-size:clamp(22px,2.5vw,34px);line-height:1.25;max-width:46ch;font-weight:600;font-family:"Fira Sans",system-ui,sans-serif}
 .fact-lead a,.fact p a,.fact-fair a,.fact-us a{color:var(--mute);text-underline-offset:3px}
 .fact-lead a{font-size:.7em}
+[dir="rtl"] .fact-lead a,[dir="rtl"] .fact p a,[dir="rtl"] .fact-fair a,[dir="rtl"] .fact-us a,[dir="rtl"] .fact-il a{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+[dir="rtl"] .fact .n{text-align:right}
 .fact .n.sm{font-size:clamp(40px,4.4vw,64px)}
 .fact-fair{margin-top:clamp(28px,3.5vw,44px);max-width:60ch;color:var(--ink);border-inline-start:3px solid var(--spark);padding-inline-start:16px}
 .fact-us{margin-top:clamp(24px,3vw,36px);max-width:70ch;font-size:15px;color:var(--mute)}
@@ -207,8 +209,7 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 .device-film video,.device-film img{width:100%;height:100%;object-fit:cover}
 .device-film.photo-soon{display:grid;place-items:center;border:1px solid #2e2e32;background:
   radial-gradient(ellipse at 50% 45%,#26262b 0%,#1a1a1c 70%)}
-.device-film.photo-soon p{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(26px,3vw,40px);
-  color:#8e8b85;letter-spacing:.01em;text-align:center;padding:28px;max-width:14ch;line-height:1.05}
+.device-film.photo-soon p{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(24px,3vw,40px);color:#8e8b85;letter-spacing:.01em;text-align:center;padding:28px 18px;max-width:18ch;line-height:1.15;overflow-wrap:normal;hyphens:manual;text-wrap:pretty}
 .specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:40px 0 0;border-top:1px solid var(--a-line)}
 .specs div{padding:22px 0;border-bottom:1px solid var(--a-line)}
 .specs div:nth-child(odd){padding-inline-end:20px}
@@ -241,8 +242,9 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 @media (max-width:620px){.reels{grid-template-columns:minmax(0,1fr);max-width:420px}}
 
 /* compare */
-.cmp-wrap{overflow-x:auto;margin-top:48px;-webkit-overflow-scrolling:touch}
+.cmp-wrap{overflow-x:auto;margin-top:48px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .cmp{width:100%;border-collapse:collapse;min-width:620px;font-size:17px}
+@media (max-width:620px){.cmp{min-width:520px;font-size:15px}.cmp th,.cmp td{padding:14px 10px}}
 .cmp th,.cmp td{padding:18px 16px;text-align:start;border-bottom:1px solid var(--line);vertical-align:middle}
 .cmp thead th{font-family:var(--display);font-weight:700;font-size:20px;color:var(--mute);padding-bottom:14px}
 .cmp thead th.ls{color:var(--spark)}
@@ -299,10 +301,10 @@ input[aria-invalid="true"],select[aria-invalid="true"],.consent:has(input[aria-i
 /* waitlist dialog (slides in from the right) */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
 .scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;z-index:61;top:0;right:0;height:100%;width:min(440px,100%);background:var(--graphite);border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);visibility:hidden}
+.drawer{position:fixed;z-index:61;top:0;right:0;height:100%;width:min(440px,100%);max-width:100%;min-width:0;box-sizing:border-box;overflow-x:hidden;background:var(--graphite);border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);visibility:hidden}
 .drawer.on{transform:none;visibility:visible}
-.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line)}
-.drawer-head h2{font-size:34px}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.drawer-head h2{font-size:clamp(26px,8vw,34px);line-height:1.15;min-width:0;flex:1;overflow-wrap:break-word;text-wrap:pretty}
 .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:22px;cursor:pointer}
 .drawer-body{flex:1;overflow-y:auto;padding:24px;display:grid;gap:16px;align-content:start}
 .pick{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -383,6 +385,8 @@ label:has(.packsel){display:none!important}
 .how-reel video{display:block;width:100%;height:auto;border-radius:18px;background:#000}
 
 /* waitlist success + share */
+.wl.is-success .wl-form,
+.wl.is-success .form-note{display:none}
 .formout.is-ok .wl-ok-msg{margin:0}
 .formout.is-ok .wl-share-ask{margin:14px 0 0;color:inherit}
 .wl-share-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
@@ -397,9 +401,10 @@ label:has(.packsel){display:none!important}
   .wl-sticky.on{transform:none;visibility:visible;pointer-events:auto}
   body.has-wl-sticky{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
-.wl-sticky-btn{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.15em .45em;width:100%;min-height:52px;padding:0 18px;border:0;border-radius:999px;background:var(--spark);color:#140804;font:600 16px/1.2 "Fira Sans",sans-serif;cursor:pointer;text-align:center}
+.wl-sticky-btn{display:block;width:100%;min-height:52px;height:auto;padding:10px 14px;border:0;border-radius:999px;background:var(--spark);color:#140804;font:600 15px/1.3 "Fira Sans",sans-serif;cursor:pointer;text-align:center;white-space:normal;text-wrap:pretty}
 .wl-sticky-btn:hover{background:var(--spark-hi)}
-.wl-sticky-price{font-weight:700;font-variant-numeric:tabular-nums}
+.wl-sticky-btn .wl-sticky-price{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
+@media (max-width:380px){.wl-sticky-btn{font-size:14px;padding:10px 12px}}
 </style>
 </head>
 <body>
@@ -443,7 +448,7 @@ label:has(.packsel){display:none!important}
 <!-- HERO -->
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
-    <h1 id="hero-title"><span data-i18n="h1l1" class="l1">Protect the one place</span> <span data-i18n="h1l2" class="l2">you never look.</span></h1>
+    <h1 id="hero-title"><span data-i18n="h1l1" class="l1">The one place</span> <span data-i18n="h1l2" class="l2">you never look.</span></h1>
     <div class="hero-film">
       <img class="hero-fallback" data-i18n-attr="alt:heroVid" src="media/hero-poster.jpg" alt="The Last Spark device fitted on the DIN rail inside a grey electrical panel." width="720" height="1280" fetchpriority="high">
       <p data-i18n="cap" class="cap">Last Spark, fitted inside the panel.</p>
@@ -469,7 +474,7 @@ label:has(.packsel){display:none!important}
     <div class="pillar-grid">
       <div class="pillar"><span class="k">1</span><h3 data-i18n="p1h">Works on its own.</h3><p data-i18n="p1p">No app.</p></div>
       <div class="pillar"><span class="k">2</span><h3 data-i18n="p2h">Sits inside your electrical panel, right where it matters.</h3><p data-i18n="p2p">Clips onto the DIN rail.</p></div>
-      <div class="pillar"><span class="k">3</span><h3 data-i18n="p3h">Peace of mind at home, even when no one’s there.</h3><p data-i18n="p3p">One DIN-rail module. No payment now.</p></div>
+      <div class="pillar"><span class="k">3</span><h3 data-i18n="p3h">Sits quietly in your panel, every night.</h3><p data-i18n="p3p">One DIN-rail module. No payment now.</p></div>
     </div>
     <div class="aud">
       <div><b data-i18n="audParents">Parents and homeowners</b><p data-i18n="forNights">For the nights everyone’s asleep.</p></div>
@@ -483,15 +488,15 @@ label:has(.packsel){display:none!important}
 <section class="sec facts" id="facts" aria-labelledby="facts-title">
   <div class="wrap">
     <h2 data-i18n="factsH" id="facts-title" class="facts-h">What the official figures show</h2>
-    <p data-i18n-html="factLead" class="fact-lead long">In England in 2025/26, fire services attended <strong class="num">6,149</strong> accidental home fires where the source of ignition was electrical: 3,410 from electrical distribution and 2,739 from other electrical appliances (about 1 in 4 of all accidental home fires). Source: <a href="https://www.gov.uk/government/statistical-data-sets/fire-statistics-data-tables" rel="noopener" target="_blank">MHCLG fire statistics, table FIRE0602</a>.</p>
+    <p data-i18n-html="factLead" class="fact-lead long">In England in 2025/26, fire services attended <strong class="num">6,149</strong> accidental home fires where the source of ignition was electrical: 3,410 from electrical distribution and 2,739 from other electrical appliances (about 1 in 4 of all accidental home fires). Source: <a href="https://www.gov.uk/government/statistical-data-sets/fire-statistics-data-tables" rel="noopener" target="_blank" dir="ltr">MHCLG fire statistics, table FIRE0602.</a></p>
     <div class="fact-row">
-      <div class="fact"><div class="n sm num" dir="ltr" data-i18n="nTrend">3,465 → 3,410</div><p data-i18n-html="factTrend">Accidental home fires in England fell from 31,723 in 2010/11 to 23,795 in 2025/26. Fires where electrical distribution was the source of ignition barely changed: 3,465 to 3,410. Source: <a href="https://www.gov.uk/government/statistical-data-sets/fire-statistics-data-tables" rel="noopener" target="_blank">MHCLG, FIRE0602</a>.</p></div>
-      <div class="fact"><div class="n sm num" dir="ltr" data-i18n="nLFB">1,505</div><p data-i18n-html="factLFB">London Fire Brigade attended 1,505 fires between 2014 and 2022 (2022 part-year) where the ignition source was recorded as a fuse board or consumer unit. London only. Source: <a href="https://www.london-fire.gov.uk/media/7174/foi-response-69391.pdf" rel="noopener" target="_blank">LFB FOI response 6939.1</a>.</p></div>
+      <div class="fact"><div class="n sm num" dir="ltr" data-i18n="nTrend">3,465 → 3,410</div><p data-i18n-html="factTrend">Accidental home fires in England fell from 31,723 in 2010/11 to 23,795 in 2025/26. Fires where electrical distribution was the source of ignition barely changed: 3,465 to 3,410. Source: <a href="https://www.gov.uk/government/statistical-data-sets/fire-statistics-data-tables" rel="noopener" target="_blank" dir="ltr">MHCLG, FIRE0602.</a></p></div>
+      <div class="fact"><div class="n sm num" dir="ltr" data-i18n="nLFB">1,505</div><p data-i18n-html="factLFB">London Fire Brigade attended 1,505 fires between 2014 and 2022 (2022 part-year) where the ignition source was recorded as a fuse board or consumer unit. London only. Source: <a href="https://www.london-fire.gov.uk/media/7174/foi-response-69391.pdf" rel="noopener" target="_blank" dir="ltr">LFB FOI response 6939.1.</a></p></div>
     </div>
     <p data-i18n="factFair" class="fact-fair">Electrical sources were recorded in 16 of the 161 deaths in accidental home fires in England in 2025/26. Numbers this small vary from year to year.</p>
     <!-- Hebrew only: shown by i18n.js when the language is Hebrew -->
     <p data-i18n-html="factIL" class="fact-fair fact-il" data-only-lang="he" hidden><a href="https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.07-75A/2024.07-75A-203-Fire.pdf" rel="noopener" target="_blank"></a></p>
-    <p data-i18n-html="factUS" class="fact-us">For context, in the United States, the NFPA report of May 2026 gives a 2020–2024 annual average of 46,652 home electrical fires, 527 deaths, 1,580 injuries and $2.4 billion in direct property damage. Source: <a href="https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-electrical-fires" rel="noopener" target="_blank">NFPA, Home Electrical Fires</a>.</p>
+    <p data-i18n-html="factUS" class="fact-us">For context, in the United States, the NFPA report of May 2026 gives a 2020–2024 annual average of 46,652 home electrical fires, 527 deaths, 1,580 injuries and $2.4 billion in direct property damage. Source: <a href="https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-electrical-fires" rel="noopener" target="_blank" dir="ltr">NFPA, Home Electrical Fires.</a></p>
   </div>
 </section>
 
@@ -696,7 +701,7 @@ label:has(.packsel){display:none!important}
       <details><summary data-i18n="faq6q">Are the fires in your videos real?</summary><p data-i18n="faq6a">No. Every film on this page is an AI simulation, made to show how the device works. None of them is a recording of a real test. We'll add footage of real lab tests once our first batch has been through lab testing.</p></details>
       <details><summary data-i18n="faq7q">Can I buy it now? Will I be charged?</summary><p data-i18n="faq7a">Not yet. This is a waitlist only, and no payment is taken. Joining commits you to nothing. We'll email you about the launch.</p></details>
       <details><summary data-i18n="faq8q">Where will Last Spark be available?</summary><p data-i18n="faq8a">Availability by country is still to be confirmed. We'll tell everyone on the waitlist by email.</p></details>
-      <details><summary data-i18n="faq9q">Does it replace my smoke alarm or breakers?</summary><p data-i18n="faq9a">No. Adds to your smoke alarm, doesn’t replace it. Keep your smoke alarms, breakers and RCDs, and keep testing them. Last Spark adds protection inside the box, where they can't reach.</p></details>
+      <details><summary data-i18n="faq9q">Does it replace my smoke alarm or breakers?</summary><p data-i18n="faq9a">No. Adds to your smoke alarm, doesn’t replace it. Keep your smoke alarms, breakers and RCDs, and keep testing them. Last Spark sits inside the box, where they can't reach.</p></details>
     </div>
   </div>
 </section>
@@ -758,6 +763,7 @@ label:has(.packsel){display:none!important}
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
   <div class="drawer-head"><h2 data-i18n="join" id="drawer-title">Join the waitlist</h2><button data-i18n-attr="aria-label:close" type="button" class="x" id="dlgclose" aria-label="Close">×</button></div>
   <form class="drawer-body wl" id="dlgform" novalidate>
+    <div class="wl-form">
     <p data-i18n-html="noticePay" class="notice"><b>No payment now.</b> We'll email you about the launch.</p>
     <div id="dlgpick" class="pick"></div>
     <label class="field" for="d-mail"><span data-i18n="lblEmail">Email</span>
@@ -774,6 +780,7 @@ label:has(.packsel){display:none!important}
     <span class="ferr" id="d-consent-err" hidden></span>
     <p class="lang-note small" data-i18n="binding">This page is a translation. If anything differs, the English version is the binding version.</p>
     <button data-i18n="join" class="btn btn-fire" type="submit">Join the waitlist</button>
+    </div>
     <p data-i18n-html="privRead" class="form-note">Read our <a href="privacy.html">privacy policy</a>.</p>
     <p class="formout" id="dlgout" role="status" aria-live="polite"></p>
   </form>
@@ -781,15 +788,25 @@ label:has(.packsel){display:none!important}
 
 <!-- Mobile waitlist bar: shown after the hero leaves view, hidden while #shop is on screen. -->
 <aside class="wl-sticky" id="wlsticky" aria-hidden="true">
-  <button type="button" class="wl-sticky-btn" id="wlstickybtn">
-    <span data-i18n="join">Join the waitlist</span><span aria-hidden="true"> · </span><span class="wl-sticky-price" id="wlstickyprice">$39.90 + shipping</span>
-  </button>
+  <button type="button" class="wl-sticky-btn" id="wlstickybtn">Join the waitlist · $39.90 + shipping</button>
 </aside>
 
 <script src="i18n.js"></script>
 <script>
 (() => {
-  /* ===== EDIT ME ===== */
+  /* ===== EDIT ME =====
+     Shopify checkout is off by default. To switch it on:
+     1. Set SHOPIFY_LIVE = true.
+     2. Set SHOPIFY_CHECKOUT_URL to a full cart or checkout link,
+        OR set SHOPIFY_DOMAIN (e.g. 'your-shop.myshopify.com') and SHOPIFY_VARIANT_ID
+        so the site can open https://DOMAIN/cart/VARIANT_ID:1.
+     SHOPIFY_STOREFRONT_TOKEN and SHOPIFY_PRODUCT_ID are reserved; this page uses a
+     cart permalink, not the Buy Button SDK.
+     When live and configured, the pack card, the main "Join the waitlist" CTAs and
+     the mobile sticky bar become "Buy now" and open that link. The waitlist form
+     stays as a fallback. If SHOPIFY_LIVE is false, or the URL is incomplete,
+     nothing changes visually.
+  */
   const LAUNCH_PRICE = 39.90;          // launch price in USD, excluding shipping. Change this one number.
   // Which link brought the visitor (utm_source / utm_campaign / utm_content), kept for the session.
   function lsUtm() {
@@ -801,9 +818,15 @@ label:has(.packsel){display:none!important}
   }
   lsUtm();
   const WAITLIST_ENDPOINT = '';        // Formspree or Getform URL, e.g. 'https://formspree.io/f/xxxx'. Leave empty to disable submissions.
-  const REEL_SRC = '';                 // Optional clip in the How section, e.g. 'media/how-reel.mp4'. Leave empty to render nothing (no request, no 404).
-  const REEL_POSTER = '';              // Optional poster for that clip. Unused while REEL_SRC is empty.
-  // One product: the DIN-rail module. Waitlist only; price is shown excluding shipping. No checkout.
+  const REEL_SRC = '';                 // Owner-approved How-section clip is media/reel-1.mp4. Set REEL_SRC='media/reel-1.mp4' to show it. Leave empty to render nothing (no request, no 404).
+  const REEL_POSTER = '';              // Optional poster, e.g. 'media/reel-1.jpg'. Unused while REEL_SRC is empty.
+  const SHOPIFY_LIVE = false;          // true: Buy now on pack card, main CTAs and sticky bar, when a checkout URL can be built.
+  const SHOPIFY_DOMAIN = '';           // e.g. 'your-shop.myshopify.com' (no https). Used with SHOPIFY_VARIANT_ID.
+  const SHOPIFY_STOREFRONT_TOKEN = ''; // reserved; not used while checkout is a cart permalink.
+  const SHOPIFY_PRODUCT_ID = '';       // reserved; the cart permalink needs the variant id, not the product id.
+  const SHOPIFY_VARIANT_ID = '';       // Shopify variant id for https://DOMAIN/cart/VARIANT_ID:1
+  const SHOPIFY_CHECKOUT_URL = '';     // optional full cart or checkout URL; if set, this is used instead of the permalink.
+  // One product: the DIN-rail module. Price is shown excluding shipping. Waitlist by default; Shopify stays off until SHOPIFY_LIVE is set (see the comment at the top of this script).
   const PRODUCTS = [
     {id:'unit', name:'Last Spark', units:1, price:LAUNCH_PRICE, sub:'One unit'}
   ];
@@ -826,6 +849,16 @@ label:has(.packsel){display:none!important}
   const paintAct = () => $$('[data-activation-c]').forEach(el => el.textContent = actTxt(el.getAttribute('data-activation-c') === 'cap'));
   paintAct();
   const launchPriceTxt = () => t('j_priceShip', '${price} + shipping').replace('${price}', '$' + LAUNCH_PRICE.toFixed(2));
+  const shopifyUrl = () => {
+    if (SHOPIFY_CHECKOUT_URL) return SHOPIFY_CHECKOUT_URL;
+    const domain = (SHOPIFY_DOMAIN || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+    const variant = (SHOPIFY_VARIANT_ID || '').trim();
+    if (domain && variant) return 'https://' + domain + '/cart/' + encodeURIComponent(variant) + ':1';
+    return '';
+  };
+  const shopifyOn = () => !!(SHOPIFY_LIVE && shopifyUrl());
+  const buyLabel = () => t('buyNow', 'Buy now');
+
   $('#yr').textContent = new Date().getFullYear();
   const store = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 
@@ -850,8 +883,10 @@ label:has(.packsel){display:none!important}
         <div class="price num">${fmtCur(p.price)}</div>
         <p class="per">${t('j_plusShip','+ shipping')}</p>
         <p class="per">${t('j_device1','1 device')}</p>
-        <button class="btn btn-dark" type="button" data-reserve="${p.id}">${t('join','Join the waitlist')}<span class="sr">: ${p.name}</span></button>
-        <p class="preorder">${t('preorder','<b>No payment now.</b> We\'ll email you about the launch.')}</p>
+        ${shopifyOn()
+          ? `<a class="btn btn-dark" href="${shopifyUrl()}">${buyLabel()}<span class="sr">: ${p.name}</span></a>`
+          : `<button class="btn btn-dark" type="button" data-reserve="${p.id}">${t('join','Join the waitlist')}<span class="sr">: ${p.name}</span></button>`}
+        ${shopifyOn() ? '' : `<p class="preorder">${t('preorder','<b>No payment now.</b> We\'ll email you about the launch.')}</p>`}
       </article>`).join('');
     if (TRADE_LIVE) $('#tradebody').innerHTML = TRADES.map(t => `<tr><td class="big">${t.name}</td><td class="r num">${t.units}</td><td class="r num">${fmt(price(t))}</td><td class="r num">${fmt(+(price(t)/t.units).toFixed(2))}</td></tr>`).join('');
   };
@@ -882,7 +917,12 @@ label:has(.packsel){display:none!important}
     if (e.key==='Tab') { const f=[...drawer.querySelectorAll('button,input,select,textarea,a[href]')]; const a=f[0], z=f[f.length-1];
       if (e.shiftKey && document.activeElement===a){e.preventDefault();z.focus();} else if(!e.shiftKey && document.activeElement===z){e.preventDefault();a.focus();} }
   });
-  document.addEventListener('click', e => { const r = e.target.closest('[data-reserve]'); if (r) openDlg(r.dataset.reserve); });
+  document.addEventListener('click', e => {
+    const r = e.target.closest('[data-reserve]');
+    if (!r) return;
+    if (shopifyOn()) { e.preventDefault(); location.href = shopifyUrl(); return; }
+    openDlg(r.dataset.reserve);
+  });
 
   const okMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
   if (!WAITLIST_ENDPOINT) {
@@ -937,6 +977,8 @@ label:has(.packsel){display:none!important}
   };
   const paintWlOk = out => {
     if (!out) return;
+    const form = out.closest('form');
+    if (form) form.classList.add('is-success');
     out.className = 'formout is-ok';
     out.replaceChildren();
     const msg = document.createElement('p');
@@ -1092,7 +1134,7 @@ label:has(.packsel){display:none!important}
     update();
   }
 
-  // Optional How-section reel: render nothing (and request nothing) when REEL_SRC is empty.
+  // Optional How-section reel: set REEL_SRC='media/reel-1.mp4' to show the approved clip. Render nothing (and request nothing) when REEL_SRC is empty.
   const renderHowReel = () => {
     const host = $('#howreel');
     if (!host) return;
@@ -1112,11 +1154,33 @@ label:has(.packsel){display:none!important}
   };
 
   // Mobile sticky waitlist bar
-  const sticky = $('#wlsticky'), stickyBtn = $('#wlstickybtn'), stickyPrice = $('#wlstickyprice');
+  const sticky = $('#wlsticky'), stickyBtn = $('#wlstickybtn');
   const stickyMq = matchMedia('(max-width:768px)');
+  const paintShopCtas = () => {
+    const on = shopifyOn();
+    if (!on) return;
+    const label = buyLabel();
+    $$('[data-reserve]').forEach(el => {
+      el.textContent = label;
+    });
+    $$('.preorder').forEach(el => {
+      if (el.closest('#waitlist, form.wl')) return;
+      el.hidden = true;
+    });
+  };
   const paintSticky = () => {
-    if (stickyPrice) stickyPrice.textContent = launchPriceTxt();
-    if (stickyBtn) stickyBtn.setAttribute('aria-label', t('join','Join the waitlist') + ' · ' + launchPriceTxt());
+    const label = shopifyOn() ? buyLabel() : t('join','Join the waitlist');
+    const price = launchPriceTxt();
+    if (stickyBtn) {
+      stickyBtn.replaceChildren();
+      stickyBtn.append(document.createTextNode(label + ' · '));
+      const pr = document.createElement('span');
+      pr.className = 'wl-sticky-price';
+      pr.dir = 'ltr';
+      pr.textContent = price;
+      stickyBtn.append(pr);
+      stickyBtn.setAttribute('aria-label', label + ' · ' + price);
+    }
   };
   let heroOut = false, shopIn = false, footIn = false;
   const syncSticky = () => {
@@ -1126,6 +1190,7 @@ label:has(.packsel){display:none!important}
     sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
     if (show) sticky.removeAttribute('inert'); else sticky.setAttribute('inert', '');
     document.body.classList.toggle('has-wl-sticky', show);
+    document.body.style.paddingBottom = show && sticky ? sticky.getBoundingClientRect().height + 'px' : '';
   };
   const watchSticky = () => {
     if (!sticky || typeof IntersectionObserver !== 'function') return;
@@ -1139,6 +1204,7 @@ label:has(.packsel){display:none!important}
       mo.observe(drawer, { attributes: true, attributeFilter: ['class'] });
     }
     stickyBtn && stickyBtn.addEventListener('click', () => {
+      if (shopifyOn()) { location.href = shopifyUrl(); return; }
       const target = $('#wlform') || $('#waitlist') || $('#shop');
       if (!target) return;
       target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -1154,7 +1220,10 @@ label:has(.packsel){display:none!important}
     paintAct();
     renderPacks();
     paintSticky();
+    syncSticky();
+    paintShopCtas();
     if (drawer.classList.contains('on')) showPick(lastPick);
+    $$('form.wl').forEach(f => f.classList.remove('is-success'));
     $$('.formout').forEach(o => { o.replaceChildren(); o.className = 'formout'; });
     $$('.ferr').forEach(e => { e.textContent = ''; e.hidden = true; });
     syncHero();
@@ -1162,6 +1231,7 @@ label:has(.packsel){display:none!important}
   renderHowReel();
   watchSticky();
   renderPacks();
+  paintShopCtas();
   calc();
 })();
 </script>
