@@ -84,12 +84,15 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 .nav-links a:hover{color:var(--ink)}
 .nav-right{display:flex;align-items:center;gap:12px;margin-left:auto}
 .menubtn{display:none}
+.nav-join{display:none}
 @media (max-width:1060px){.nav-links{display:none}.nav .btn-sm{display:none}
-  .menubtn{display:inline-flex;align-items:center;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font:600 15px "Fira Sans",sans-serif;cursor:pointer}
+  .menubtn{display:inline-flex;align-items:center;flex:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font:600 15px "Fira Sans",sans-serif;cursor:pointer}
+  .nav-join{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--spark);color:#140804;font:600 14px/1 "Fira Sans",sans-serif;cursor:pointer;white-space:nowrap}
+  .nav-join:hover{background:var(--spark-hi)}
   .nav-links.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:64px;margin:0;background:var(--soot);border-bottom:1px solid var(--line);padding:8px var(--pad) 16px}
   .nav-links.open a{padding:14px 0;font-size:19px;color:var(--ink);border-bottom:1px solid var(--line)}
 }
-@media (max-width:420px){.brand img,.brand svg{height:28px}.nav .wrap{gap:10px}.menubtn{padding:0 11px}}
+@media (max-width:420px){.brand img,.brand svg{height:28px}.nav .wrap{gap:10px}.menubtn,.nav-join{padding:0 11px}}
 
 /* hero */
 .hero{position:relative;padding:clamp(28px,4vw,48px) 0 clamp(48px,6vw,80px);overflow:hidden}
@@ -110,10 +113,18 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 .hero-side p{font-size:clamp(17px,1.3vw,19px);color:var(--mute)}
 .hero-act{grid-column:3;grid-row:3;align-self:end;display:grid;gap:16px;padding-top:28px}
 .hero-act .ctas{display:flex;flex-wrap:wrap;gap:10px}
+.hero-cta{display:none}
+.hero-join{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.4em;row-gap:2px;white-space:normal;max-width:100%;height:auto;min-height:52px;padding-block:12px}
+.cta-label{text-wrap:pretty;text-align:center}
+.cta-price-wrap{white-space:nowrap;unicode-bidi:isolate}
+.cta-price{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
+#shop,#waitlist,#wlform{scroll-margin-top:80px}
 @media (max-width:1000px){
   .hero-grid{display:block;min-height:0;max-height:none}
-  .hero h1{display:block;margin-bottom:24px}
+  .hero h1{display:block;margin-bottom:16px}
   .hero .l1,.hero .l2{text-align:start;font-size:clamp(44px,12vw,96px);line-height:1.02;padding:0;text-wrap:pretty}
+  .hero-cta{display:grid;gap:12px;margin:0 0 22px;justify-items:start}
+  .hero-cta .hero-join{width:100%}
   .hero-film{height:auto;min-height:0;width:100%;aspect-ratio:4/5;max-height:72svh;border-radius:22px;margin-inline:auto}
   .hero-film video,.hero-film img{object-position:50% 62%}
   .hero-side{text-align:start;margin-top:24px;max-width:46ch}
@@ -287,7 +298,7 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 .pack .preorder{margin-top:12px;font-size:13px}
 .waitlist{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--a-line)}
 .waitlist h3{font-size:clamp(28px,2.6vw,38px);font-weight:800}
-.wl-form{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px 12px;align-items:end}
+.wl-form{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:10px 12px;align-items:end}
 .field{display:grid;gap:6px;font-size:14px;color:var(--mute)}
 .field .opt{opacity:.7;font-weight:400}
 .light .field{color:var(--a-mute)}
@@ -309,7 +320,6 @@ input[aria-invalid="true"],select[aria-invalid="true"],.consent:has(input[aria-i
 .formout.is-error,.formout.is-unavailable{color:#e25d4a}
 .price-kicker{font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--a-mute);margin:8px 0 6px}
 @media (max-width:900px){.packs{grid-template-columns:minmax(0,1fr)}.waitlist{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:1100px){.wl-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wl-form .field:first-child{grid-column:1/-1}}
 @media (max-width:560px){.wl-form{grid-template-columns:minmax(0,1fr)}}
 
 /* waitlist dialog (slides in from the right) */
@@ -408,17 +418,14 @@ label:has(.packsel){display:none!important}
 .light .formout.is-ok .wl-share-btn{color:var(--aerosol)}
 .wl-copied{font-size:14px;font-weight:600}
 
-/* mobile sticky waitlist bar */
+/* mobile sticky early-access bar: shown after the hero CTA leaves view; hidden over the How-it-works temp counter and the waitlist form */
 .wl-sticky{display:none;position:fixed;z-index:50;inset-inline:0;bottom:0;padding:10px max(16px,var(--pad)) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--soot) 92%,transparent);backdrop-filter:saturate(1.2) blur(14px);-webkit-backdrop-filter:saturate(1.2) blur(14px);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;pointer-events:none;transition:transform .28s ease,visibility .28s}
 @media (max-width:768px){
   .wl-sticky{display:block}
   .wl-sticky.on{transform:none;visibility:visible;pointer-events:auto}
-  body.has-wl-sticky{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 }
-.wl-sticky-btn{display:block;width:100%;min-height:52px;height:auto;padding:10px 14px;border:0;border-radius:999px;background:var(--spark);color:#140804;font:600 15px/1.3 "Fira Sans",sans-serif;cursor:pointer;text-align:center;white-space:normal;text-wrap:pretty}
-.wl-sticky-btn:hover{background:var(--spark-hi)}
-.wl-sticky-btn .wl-sticky-price{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
-@media (max-width:380px){.wl-sticky-btn{font-size:14px;padding:10px 12px}}
+.wl-sticky-btn{display:flex;width:100%;box-sizing:border-box}
+
 </style>
 </head>
 <body>
@@ -451,7 +458,8 @@ label:has(.packsel){display:none!important}
     </nav>
     <div class="nav-right">
       <div class="lang" id="lang"></div>
-      <button data-i18n="join" type="button" class="btn btn-fire btn-sm" data-reserve="">Join the waitlist</button>
+      <button data-i18n="earlyAccessCta" type="button" class="btn btn-fire btn-sm" data-quick-join>Get early access</button>
+      <button data-i18n="earlyAccess" type="button" class="nav-join" data-quick-join>Early access</button>
       <button type="button" class="menubtn" id="menubtn" aria-controls="navlinks" aria-expanded="false">Menu</button>
     </div>
   </div>
@@ -463,6 +471,10 @@ label:has(.packsel){display:none!important}
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="wrap hero-grid">
     <h1 id="hero-title"><span data-i18n="h1l1" class="l1">The one place</span> <span data-i18n="h1l2" class="l2">you never look.</span></h1>
+    <div class="hero-cta">
+      <button type="button" class="btn btn-fire hero-join" data-quick-join data-join-price>Get early access · $39.90 + shipping</button>
+      <p data-i18n-html="preorder" class="preorder"><b>No payment now.</b> We'll email you when it ships. No spam.</p>
+    </div>
     <div class="hero-film">
       <img class="hero-fallback" data-i18n-attr="alt:heroVid" src="media/hero-poster.jpg" alt="The Last Spark device fitted on the DIN rail inside a grey electrical panel." width="720" height="1280" fetchpriority="high">
       <p data-i18n="cap" class="cap">Last Spark, fitted inside the panel.</p>
@@ -473,10 +485,10 @@ label:has(.packsel){display:none!important}
     </div>
     <div class="hero-act">
       <div class="ctas">
-        <button data-i18n="join" type="button" class="btn btn-fire" data-reserve="">Join the waitlist</button>
+        <button type="button" class="btn btn-fire hero-join" data-quick-join data-join-price>Get early access · $39.90 + shipping</button>
         <a data-i18n="nav_pro" class="btn btn-line" href="#pro">For business</a>
       </div>
-      <p data-i18n-html="preorder" class="preorder"><b>No payment now.</b> We'll email you about the launch.</p>
+      <p data-i18n-html="preorder" class="preorder"><b>No payment now.</b> We'll email you when it ships. No spam.</p>
     </div>
   </div>
 </section>
@@ -632,9 +644,9 @@ label:has(.packsel){display:none!important}
     <div class="shop-head">
       <div>
         <h2 data-i18n="shopH" id="shop-title">Join the waitlist.</h2>
-                <p data-i18n="shopLede" class="lede" style="margin-top:20px">No payment now. We'll email you about the launch, and nothing else.</p>
+                <p data-i18n="shopLede" class="lede" style="margin-top:20px">No payment now. We'll email you when it ships. No spam.</p>
       </div>
-      <p data-i18n-html="preorder" class="preorder"><b>No payment now.</b> We'll email you about the launch.</p>
+      <p data-i18n-html="preorder" class="preorder"><b>No payment now.</b> We'll email you when it ships. No spam.</p>
     </div>
     <!-- Pack cards open the waitlist dialog. Prices come from LAUNCH_PRICE in the script. -->
     <div class="packs" id="packs" style="grid-template-columns:minmax(0,420px)"></div>
@@ -642,16 +654,13 @@ label:has(.packsel){display:none!important}
     <div class="waitlist" id="waitlist">
       <div>
         <h3 data-i18n="wlH3">Leave your email.</h3>
-        <p data-i18n="wlP" class="small" style="margin-top:10px">No payment now. We'll only email you about the Last Spark launch.</p>
+        <p data-i18n="wlP" class="small" style="margin-top:10px">No payment now. We'll email you when it ships. No spam.</p>
       </div>
       <form id="wlform" class="wl" novalidate>
         <div class="wl-form">
           <label class="field" for="wl-mail"><span data-i18n="lblEmailAddr">Email address</span>
             <input type="email" id="wl-mail" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="wl-mail-err">
             <span class="ferr" id="wl-mail-err" hidden></span>
-          </label>
-          <label class="field" for="wl-country"><span data-i18n="lblCountry">Country</span> <span class="opt" data-i18n="optional">(optional)</span>
-            <input type="text" id="wl-country" name="country" autocomplete="country-name" maxlength="80">
           </label>
           <button data-i18n="join" class="btn btn-dark" type="submit">Join the waitlist</button>
           <label class="consent" for="wl-consent">
@@ -745,7 +754,7 @@ label:has(.packsel){display:none!important}
   <div class="wrap sec">
     <h2 data-i18n="forNights" id="final-title">For the nights everyone’s asleep.</h2>
     <div class="ctas"><button data-i18n="join" type="button" class="btn btn-fire" data-reserve="">Join the waitlist</button><a data-i18n="nav_pro" class="btn btn-line" href="#pro">For business</a></div>
-    <p data-i18n-html="preorder" class="preorder"><b>No payment now.</b> We'll email you about the launch.</p>
+    <p data-i18n-html="preorder" class="preorder"><b>No payment now.</b> We'll email you when it ships. No spam.</p>
   </div>
 </section>
 
@@ -798,14 +807,11 @@ label:has(.packsel){display:none!important}
   <div class="drawer-head"><h2 data-i18n="join" id="drawer-title">Join the waitlist</h2><button data-i18n-attr="aria-label:close" type="button" class="x" id="dlgclose" aria-label="Close">×</button></div>
   <form class="drawer-body wl" id="dlgform" novalidate>
     <div class="wl-form">
-    <p data-i18n-html="noticePay" class="notice"><b>No payment now.</b> We'll email you about the launch.</p>
+    <p data-i18n-html="noticePay" class="notice"><b>No payment now.</b> We'll email you when it ships. No spam.</p>
     <div id="dlgpick" class="pick"></div>
     <label class="field" for="d-mail"><span data-i18n="lblEmail">Email</span>
       <input type="email" id="d-mail" name="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="d-mail-err">
       <span class="ferr" id="d-mail-err" hidden></span>
-    </label>
-    <label class="field" for="d-country"><span data-i18n="lblCountry">Country</span> <span class="opt" data-i18n="optional">(optional)</span>
-      <input type="text" id="d-country" name="country" autocomplete="country-name" maxlength="80">
     </label>
     <label class="consent" for="d-consent">
       <input type="checkbox" id="d-consent" name="consent" value="yes" required aria-describedby="d-consent-err">
@@ -820,9 +826,8 @@ label:has(.packsel){display:none!important}
   </form>
 </aside>
 
-<!-- Mobile waitlist bar: shown after the hero leaves view, hidden while #shop is on screen. -->
-<aside class="wl-sticky" id="wlsticky" aria-hidden="true">
-  <button type="button" class="wl-sticky-btn" id="wlstickybtn">Join the waitlist · $39.90 + shipping</button>
+<aside class="wl-sticky" id="wlsticky" aria-hidden="true" inert>
+  <button type="button" class="btn btn-fire hero-join wl-sticky-btn" id="wlstickybtn" data-quick-join data-join-price>Get early access · $39.90 + shipping</button>
 </aside>
 
 <script src="i18n.js"></script>
@@ -836,10 +841,10 @@ label:has(.packsel){display:none!important}
         so the site can open https://DOMAIN/cart/VARIANT_ID:1.
      SHOPIFY_STOREFRONT_TOKEN and SHOPIFY_PRODUCT_ID are reserved; this page uses a
      cart permalink, not the Buy Button SDK.
-     When live and configured, the pack card, the main "Join the waitlist" CTAs and
-     the mobile sticky bar become "Buy now" and open that link. The waitlist form
-     stays as a fallback. If SHOPIFY_LIVE is false, or the URL is incomplete,
-     nothing changes visually.
+     When live and configured, the pack card, the header, hero and sticky CTAs,
+     and the main waitlist buttons become "Buy now" and open that link. The
+     waitlist form stays as a fallback. If SHOPIFY_LIVE is false, or the URL is
+     incomplete, nothing changes visually.
   */
   const LAUNCH_PRICE = 39.90;          // launch price in USD, excluding shipping. Change this one number.
   // Which link brought the visitor (utm_source / utm_campaign / utm_content), kept for the session.
@@ -854,7 +859,7 @@ label:has(.packsel){display:none!important}
   const WAITLIST_ENDPOINT = '';        // Formspree or Getform URL, e.g. 'https://formspree.io/f/xxxx'. Leave empty to disable submissions.
   const REEL_SRC = '';                 // Owner-approved How-section clip is media/reel-1.mp4. Set REEL_SRC='media/reel-1.mp4' to show it. Leave empty to render nothing (no request, no 404).
   const REEL_POSTER = '';              // Optional poster, e.g. 'media/reel-1.jpg'. Unused while REEL_SRC is empty.
-  const SHOPIFY_LIVE = false;          // true: Buy now on pack card, main CTAs and sticky bar, when a checkout URL can be built.
+  const SHOPIFY_LIVE = false;          // true: Buy now on pack card, header, hero, sticky and main CTAs, when a checkout URL can be built.
   const SHOPIFY_DOMAIN = '';           // e.g. 'your-shop.myshopify.com' (no https). Used with SHOPIFY_VARIANT_ID.
   const SHOPIFY_STOREFRONT_TOKEN = ''; // reserved; not used while checkout is a cart permalink.
   const SHOPIFY_PRODUCT_ID = '';       // reserved; the cart permalink needs the variant id, not the product id.
@@ -920,7 +925,7 @@ label:has(.packsel){display:none!important}
         ${shopifyOn()
           ? `<a class="btn btn-dark" href="${shopifyUrl()}">${buyLabel()}<span class="sr">: ${p.name}</span></a>`
           : `<button class="btn btn-dark" type="button" data-reserve="${p.id}">${t('join','Join the waitlist')}<span class="sr">: ${p.name}</span></button>`}
-        ${shopifyOn() ? '' : `<p class="preorder">${t('preorder','<b>No payment now.</b> We\'ll email you about the launch.')}</p>`}
+        ${shopifyOn() ? '' : `<p class="preorder">${t('preorder','<b>No payment now.</b> We\'ll email you when it ships. No spam.')}</p>`}
       </article>`).join('');
     if (TRADE_LIVE) $('#tradebody').innerHTML = TRADES.map(t => `<tr><td class="big">${t.name}</td><td class="r num">${t.units}</td><td class="r num">${fmt(price(t))}</td><td class="r num">${fmt(+(price(t)/t.units).toFixed(2))}</td></tr>`).join('');
   };
@@ -1187,14 +1192,39 @@ label:has(.packsel){display:none!important}
     host.hidden = false;
   };
 
-  // Mobile sticky waitlist bar
-  const sticky = $('#wlsticky'), stickyBtn = $('#wlstickybtn');
-  const stickyMq = matchMedia('(max-width:768px)');
+  const paintJoinPrice = () => {
+    const on = shopifyOn();
+    const label = on ? buyLabel() : t('earlyAccessCta','Get early access');
+    const price = launchPriceTxt();
+    $$('[data-join-price]').forEach(el => {
+      el.replaceChildren();
+      if (on) {
+        el.append(document.createTextNode(label));
+        el.setAttribute('aria-label', label);
+        return;
+      }
+      const lab = document.createElement('span');
+      lab.className = 'cta-label';
+      lab.textContent = label;
+      const wrap = document.createElement('span');
+      wrap.className = 'cta-price-wrap';
+      wrap.append(document.createTextNode('· '));
+      const pr = document.createElement('span');
+      pr.className = 'cta-price';
+      pr.dir = 'ltr';
+      pr.textContent = price;
+      wrap.append(pr);
+      el.append(lab, wrap);
+      el.setAttribute('aria-label', label + ' · ' + price);
+    });
+  };
   const paintShopCtas = () => {
     const on = shopifyOn();
+    paintJoinPrice();
     if (!on) return;
     const label = buyLabel();
-    $$('[data-reserve]').forEach(el => {
+    $$('[data-reserve], [data-quick-join]').forEach(el => {
+      if (el.hasAttribute('data-join-price')) return;
       el.textContent = label;
     });
     $$('.preorder').forEach(el => {
@@ -1202,50 +1232,62 @@ label:has(.packsel){display:none!important}
       el.hidden = true;
     });
   };
-  const paintSticky = () => {
-    const label = shopifyOn() ? buyLabel() : t('join','Join the waitlist');
-    const price = launchPriceTxt();
-    if (stickyBtn) {
-      stickyBtn.replaceChildren();
-      stickyBtn.append(document.createTextNode(label + ' · '));
-      const pr = document.createElement('span');
-      pr.className = 'wl-sticky-price';
-      pr.dir = 'ltr';
-      pr.textContent = price;
-      stickyBtn.append(pr);
-      stickyBtn.setAttribute('aria-label', label + ' · ' + price);
+  const quickJoin = () => {
+    if (shopifyOn()) { location.href = shopifyUrl(); return; }
+    const target = $('#waitlist') || $('#wlform') || $('#shop');
+    if (!target) return;
+    const mail = $('#wl-mail');
+    const top = target.getBoundingClientRect().top + window.scrollY - 80;
+    const dist = Math.abs(top - window.scrollY);
+    // The How-it-works track is 340vh, so a smooth scroll from the hero would take seconds.
+    // Jump there immediately on a long hop; keep a short smooth scroll when the form is nearby.
+    if (reduce || dist > 1200) {
+      const prev = document.documentElement.style.scrollBehavior;
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo(0, Math.max(0, top));
+      document.documentElement.style.scrollBehavior = prev;
+      if (mail) mail.focus({ preventScroll: true });
+    } else {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (mail) setTimeout(() => mail.focus({ preventScroll: true }), 450);
     }
   };
-  let heroOut = false, shopIn = false, footIn = false;
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-quick-join]');
+    if (!btn) return;
+    e.preventDefault();
+    quickJoin();
+  });
+
+  // Mobile sticky bar: after the hero CTA leaves view; hidden while the How-it-works
+  // temperature counter or the waitlist form is on screen, and while the drawer is open.
+  const sticky = $('#wlsticky');
+  const stickyMq = matchMedia('(max-width:768px)');
+  let heroCtaIn = true, howTempIn = false, waitIn = false;
   const syncSticky = () => {
-    const show = stickyMq.matches && heroOut && !shopIn && !footIn && !(drawer && drawer.classList.contains('on'));
+    const show = !!(sticky && stickyMq.matches && !heroCtaIn && !howTempIn && !waitIn && !(drawer && drawer.classList.contains('on')));
     if (!sticky) return;
     sticky.classList.toggle('on', show);
     sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
     if (show) sticky.removeAttribute('inert'); else sticky.setAttribute('inert', '');
-    document.body.classList.toggle('has-wl-sticky', show);
-    document.body.style.paddingBottom = show && sticky ? sticky.getBoundingClientRect().height + 'px' : '';
+    document.body.style.paddingBottom = show ? sticky.getBoundingClientRect().height + 'px' : '';
   };
   const watchSticky = () => {
     if (!sticky || typeof IntersectionObserver !== 'function') return;
-    const observe = (el, fn) => { if (!el) return; const io = new IntersectionObserver(ents => { ents.forEach(en => fn(en.isIntersecting)); syncSticky(); }, { threshold: 0 }); io.observe(el); };
-    observe($('#top') || $('.hero'), on => { heroOut = !on; });
-    observe($('#shop'), on => { shopIn = on; });
-    observe($('footer'), on => { footIn = on; });
+    const observe = (el, fn) => {
+      if (!el) return;
+      const io = new IntersectionObserver(ents => { ents.forEach(en => fn(en.isIntersecting)); syncSticky(); }, { threshold: 0 });
+      io.observe(el);
+    };
+    observe($('.hero-cta'), on => { heroCtaIn = on; });
+    observe($('.how-stage') || $('#howtrack'), on => { howTempIn = on; });
+    observe($('#waitlist') || $('#wlform'), on => { waitIn = on; });
     stickyMq.addEventListener('change', syncSticky);
     if (drawer) {
       const mo = new MutationObserver(syncSticky);
       mo.observe(drawer, { attributes: true, attributeFilter: ['class'] });
     }
-    stickyBtn && stickyBtn.addEventListener('click', () => {
-      if (shopifyOn()) { location.href = shopifyUrl(); return; }
-      const target = $('#wlform') || $('#waitlist') || $('#shop');
-      if (!target) return;
-      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      const mail = $('#wl-mail');
-      if (mail) setTimeout(() => mail.focus(), reduce ? 0 : 400);
-    });
-    paintSticky();
+    paintShopCtas();
     syncSticky();
   };
 
@@ -1253,9 +1295,8 @@ label:has(.packsel){display:none!important}
   document.addEventListener('ls-lang', () => {
     paintAct();
     renderPacks();
-    paintSticky();
-    syncSticky();
     paintShopCtas();
+    syncSticky();
     if (drawer.classList.contains('on')) showPick(lastPick);
     $$('form.wl').forEach(f => f.classList.remove('is-success'));
     $$('.formout').forEach(o => { o.replaceChildren(); o.className = 'formout'; });
