@@ -68,12 +68,13 @@ h2{font:700 22px/1.2 "Fira Sans",sans-serif;letter-spacing:0;margin:36px 0 10px}
 .todo{display:inline;background:rgba(255,90,54,.14);border:1px solid rgba(255,90,54,.35);border-radius:6px;padding:0 6px;font:600 14px/1.6 "Fira Sans",sans-serif;color:#ffb09a}
 .updated{margin-top:28px;font-size:14px;color:var(--mute)}
 footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute);font-size:15px}
-.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
+.foot{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
 .foot h4{font:600 15px "Fira Sans",sans-serif;color:var(--ink);margin-bottom:10px}
-.foot a{display:block;text-decoration:none;padding:4px 0;color:var(--mute)}
+.foot a{display:block;text-decoration:none;padding:4px 0;color:var(--mute);overflow-wrap:anywhere}
 .foot a:hover{color:var(--ink)}
 .foot img{height:40px;width:auto}
 .fine{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+@media (max-width:1000px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.foot{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -87,6 +88,7 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute
       <a data-i18n="nav_wait" href="index.html#shop">Waitlist</a>
       <a data-i18n="nav_faq" href="index.html#faq">FAQ</a>
       <a data-i18n="privacyShort" href="privacy.html" aria-current="page">Privacy</a>
+      <a data-i18n="returns" href="returns.html">Returns</a>
     </nav>
     <div class="nav-right">
       <div class="lang" id="lang"></div>
@@ -105,13 +107,12 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute
 
     <article>
       <h2 data-i18n="pv_h_who">Who we are</h2>
-      <p data-i18n="pv_who1">Last Spark is the product this waitlist is for. The legal name, registered address and contact email of the organisation that will run the waitlist are not published yet:</p>
+      <p data-i18n="pv_who1">Last Spark is the product this waitlist is for. The organisation that runs the waitlist is:</p>
       <ul>
         <li data-i18n-html="pv_li_co">Company name: Last-Spark</li>
-        <li data-i18n-html="pv_li_addr">Address: <span class="todo">[Registered address to be added]</span></li>
-        <li data-i18n-html="pv_li_mail">Contact email: <span class="todo">[Contact email to be added]</span></li>
+        <li data-i18n-html="pv_li_mail">Contact email: <a href="mailto:last.spark.org@gmail.com">last.spark.org@gmail.com</a></li>
       </ul>
-      <p data-i18n="pv_who2">Until those details are added, you can still use the waitlist form and the organization quote form on this website. We will update this page when they are confirmed.</p>
+      <p data-i18n="pv_who2">You can use the waitlist form and the organization quote form on this website, or write to the contact email above.</p>
 
       <h2 data-i18n="pv_h_collect">What we collect</h2>
       <p data-i18n="pv_collect1">When you join the waitlist we collect:</p>
@@ -142,7 +143,7 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute
       <p data-i18n="pv_legal">If UK or EU data protection law applies, our legal basis for sending you these emails is your consent. You give that consent by ticking the box on the form, which is unticked unless you choose it. You can withdraw consent at any time by unsubscribing, and it will be as easy to withdraw as it was to give.</p>
 
       <h2 data-i18n="pv_h_us">People in the United States</h2>
-      <p data-i18n="pv_us">If you are in the United States, the same limits apply: we use waitlist details only for launch updates, and quote-form details only to reply about pricing. We do not sell your personal information. You can ask us what we hold, ask us to delete it, or unsubscribe at any time, using the contact email below once it is published, or the unsubscribe link in any email we send.</p>
+      <p data-i18n="pv_us">If you are in the United States, the same limits apply: we use waitlist details only for launch updates, and quote-form details only to reply about pricing. We do not sell your personal information. You can ask us what we hold, ask us to delete it, or unsubscribe at any time, using the contact email below, or the unsubscribe link in any email we send.</p>
 
       <h2 data-i18n="pv_h_else">Who else sees your details</h2>
       <p data-i18n-html="pv_else1">We use a third-party form and email service to collect the waitlist and quote forms and to send the emails. The provider has not been chosen yet: <span class="todo">[Provider name to be added once chosen]</span>. When a provider is named here, they will process your details only on our instructions, to run the waitlist, send launch emails, and handle quote requests.</p>
@@ -159,11 +160,11 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute
         <li data-i18n="pv_r3">delete it</li>
         <li data-i18n="pv_r4">stop emailing you, or withdraw your consent</li>
       </ul>
-      <p data-i18n-html="pv_rights2">To do that, use the unsubscribe link in any waitlist email, or write to <span class="todo">[Contact email to be added]</span>. We will respond as soon as we reasonably can, and within any time limit that applies in your country.</p>
+      <p data-i18n-html="pv_rights2">To do that, use the unsubscribe link in any waitlist email, or write to <a href="mailto:last.spark.org@gmail.com">last.spark.org@gmail.com</a>. We will respond as soon as we reasonably can, and within any time limit that applies in your country.</p>
       <p data-i18n="pv_rights3">If you are in the UK or the EU, you also have the right to complain to a data protection authority. In the UK that is the Information Commissioner’s Office (ICO).</p>
 
       <h2 data-i18n="pv_h_unsub">How to unsubscribe</h2>
-      <p data-i18n-html="pv_unsub">Every launch email will include an unsubscribe link. You can also ask us to take you off the list by writing to <span class="todo">[Contact email to be added]</span>.</p>
+      <p data-i18n-html="pv_unsub">Every launch email will include an unsubscribe link. You can also ask us to take you off the list by writing to <a href="mailto:last.spark.org@gmail.com">last.spark.org@gmail.com</a>.</p>
 
       <h2 data-i18n="pv_h_cookies">Cookies</h2>
       <p data-i18n="pv_cookies">This website does not set cookies. If you pick a language, that preference may be stored in your browser’s local storage (key ls-lang) so we can show the site in that language. If you arrive through a tracked link, its labels are kept in your browser’s session storage (key ls_utm) until you close the tab, and are sent with the waitlist form if you join. Neither is a cookie, both stay on your device, and the site works without them.</p>
@@ -172,7 +173,7 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute
       <p data-i18n="pv_changes">If this policy changes, we will update this page and the date above. If the change is significant, we will say so here.</p>
 
       <h2 data-i18n="footContact">Contact</h2>
-      <p data-i18n-html="pv_contact">Questions about this policy, or about your waitlist or quote-form data, can be sent to <span class="todo">[Contact email to be added]</span>, once that address is published, at Last-Spark, <span class="todo">[Registered address to be added]</span>.</p>
+      <p data-i18n-html="pv_contact">Questions about this policy, or about your waitlist or quote-form data, can be sent to <a href="mailto:last.spark.org@gmail.com">last.spark.org@gmail.com</a>.</p>
     </article>
   </div>
 </main>
@@ -191,8 +192,13 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute
         <a data-i18n="nav_faq" href="index.html#faq">FAQ</a>
       </div>
       <div>
+        <h4 data-i18n="footContact">Contact</h4>
+        <a href="mailto:last.spark.org@gmail.com" data-i18n="footEmail">last.spark.org@gmail.com</a>
+      </div>
+      <div>
         <h4 data-i18n="polH">Policies</h4>
-        <a data-i18n="privacyShort" href="privacy.html">Privacy</a>
+        <a data-i18n="privacyShort" href="privacy.html" aria-current="page">Privacy</a>
+        <a data-i18n="returns" href="returns.html">Returns</a>
         <a data-i18n="shipping" href="index.html#shipping">Shipping</a>
         <a data-i18n="terms" href="index.html#terms">Terms</a>
         <a data-i18n="safety" href="index.html#safety">Safety notice</a>
