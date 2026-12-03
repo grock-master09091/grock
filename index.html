@@ -67,8 +67,6 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 .preorder b{color:var(--ink);font-weight:600}
 .light .preorder,.light .preorder b{color:var(--a-mute)}
 .light .preorder b{color:var(--a-ink)}
-.tag-sim.r{left:auto;right:12px}
-.tag-sim{position:absolute;z-index:2;left:12px;top:12px;font:500 12px/1 "Fira Sans",sans-serif;color:#fff;background:rgba(10,10,12,.62);backdrop-filter:blur(6px);padding:7px 10px;border-radius:999px}
 
 /* nav */
 .nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--soot) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
@@ -340,7 +338,6 @@ details a{color:var(--spark)}
 .final h2{font-size:clamp(52px,8vw,128px);max-width:11ch}
 .final .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
 .final .preorder{margin-top:16px}
-.final .tag-sim{left:auto;right:var(--pad);top:24px}
 
 /* legal + footer */
 .legal{border-top:1px solid var(--line)}
@@ -406,13 +403,8 @@ label:has(.packsel){display:none!important}
   <div class="wrap hero-grid">
     <h1 id="hero-title"><span data-i18n="h1l1" class="l1">Protect the one place</span> <span data-i18n="h1l2" class="l2">you never look.</span></h1>
     <div class="hero-film">
-      <span data-i18n="simTag" class="tag-sim">AI simulation</span>
-      <img class="hero-fallback" src="media/hero-poster.jpg" alt="" width="720" height="1200">
-      <video data-i18n-attr="aria-label:heroVid" id="herovid" muted loop playsinline preload="metadata" poster="media/hero-poster.jpg" aria-label="AI simulation: the Last Spark device fitted on the DIN rail inside a grey electrical panel.">
-        <source src="media/hero-test.mp4" type="video/mp4">
-      </video>
+      <img class="hero-fallback" data-i18n-attr="alt:heroVid" src="media/hero-poster.jpg" alt="The Last Spark device fitted on the DIN rail inside a grey electrical panel." width="720" height="1280" fetchpriority="high">
       <p data-i18n="cap" class="cap">Last Spark, fitted inside the panel.</p>
-      <button type="button" class="pause" id="heropause" aria-label="Pause video"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button>
     </div>
     <div class="hero-side">
       <p data-i18n="heroSide">An automatic fire extinguisher that sits inside your electrical panel. No power. No app.</p>
@@ -471,7 +463,6 @@ label:has(.packsel){display:none!important}
         <div class="meter"><i id="meter"></i></div>
       </div>
       <div class="stage-film">
-        <span data-i18n="simTag" class="tag-sim">AI simulation</span>
         <video id="scrubvid" muted playsinline preload="auto" poster="media/scrub-hiw.jpg"><source data-src="media/scrub-hiw.mp4" type="video/mp4"></video>
       </div>
       <div class="stage-text">
@@ -482,9 +473,9 @@ label:has(.packsel){display:none!important}
       </div>
     </div>
     <ol class="wrap how-steps" style="list-style:none">
-      <li><figure><span data-i18n="simTag" class="tag-sim">AI simulation</span><img data-i18n-attr="alt:alt1" src="media/step-1.jpg" alt="The grey electrical panel with its door open and the narrow red Last Spark device fitted on the DIN rail beside the breakers (AI simulation)" width="432" height="720" loading="lazy"></figure><span data-i18n="step1" class="step-n">Step 1</span><h3 data-i18n="s1h">Your electrician fits it inside the panel.</h3><p data-i18n="howS1p">Clipped onto the DIN rail next to your breakers.</p></li>
-      <li><figure><span data-i18n="simTag" class="tag-sim">AI simulation</span><img data-i18n-attr="alt:alt2" src="media/step-2.jpg" alt="Sparks and a low flame inside the open electrical panel, beside the narrow red Last Spark device on the DIN rail (AI simulation)" width="432" height="720" loading="lazy"></figure><span data-i18n="step2" class="step-n">Step 2</span><h3 data-i18n="s2h">It needs no power or app.</h3><p data-i18n-html="howS2p">No batteries either. When the device or its blue thermal leads reach their activation point (<span data-activation-c>170°C</span>), it triggers by itself. Nobody has to be awake.</p></li>
-      <li><figure><span data-i18n="simTag" class="tag-sim">AI simulation</span><img data-i18n-attr="alt:alt3" src="media/step-3.jpg" alt="Extinguishing fog clearing inside an open electrical panel, the Last Spark module on the DIN rail, no flame (AI simulation)" width="432" height="720" loading="lazy"></figure><span data-i18n="step3" class="step-n">Step 3</span><h3 data-i18n="s3h">It stays there, ready for the worst night.</h3><p data-i18n="s3p">Designed to release its extinguishing agent inside the closed panel when heat builds up.</p></li>
+      <li><figure><img data-i18n-attr="alt:alt1" src="media/step-1.jpg" alt="The grey electrical panel with its door open and the narrow red Last Spark device fitted on the DIN rail beside the breakers (AI simulation)" width="432" height="720" loading="lazy"></figure><span data-i18n="step1" class="step-n">Step 1</span><h3 data-i18n="s1h">Your electrician fits it inside the panel.</h3><p data-i18n="howS1p">Clipped onto the DIN rail next to your breakers.</p></li>
+      <li><figure><img data-i18n-attr="alt:alt2" src="media/step-2.jpg" alt="Sparks and a low flame inside the open electrical panel, beside the narrow red Last Spark device on the DIN rail (AI simulation)" width="432" height="720" loading="lazy"></figure><span data-i18n="step2" class="step-n">Step 2</span><h3 data-i18n="s2h">It needs no power or app.</h3><p data-i18n-html="howS2p">No batteries either. When the device or its blue thermal leads reach their activation point (<span data-activation-c>170°C</span>), it triggers by itself. Nobody has to be awake.</p></li>
+      <li><figure><img data-i18n-attr="alt:alt3" src="media/step-3.jpg" alt="Extinguishing fog clearing inside an open electrical panel, the Last Spark module on the DIN rail, no flame (AI simulation)" width="432" height="720" loading="lazy"></figure><span data-i18n="step3" class="step-n">Step 3</span><h3 data-i18n="s3h">It stays there, ready for the worst night.</h3><p data-i18n="s3p">Designed to release its extinguishing agent inside the closed panel when heat builds up.</p></li>
     </ol>
   </div>
 </section>
@@ -524,7 +515,6 @@ label:has(.packsel){display:none!important}
       </ul>
     </div>
     <div class="install-film">
-      <span data-i18n="simTag" class="tag-sim">AI simulation</span>
       <video data-i18n-attr="aria-label:instVid" class="loop" muted loop playsinline preload="none" poster="media/install.jpg" aria-label="An electrician's hands clipping the red device onto the DIN rail in a panel"><source src="media/install.mp4" type="video/mp4"></video>
     </div>
   </div>
@@ -542,11 +532,11 @@ label:has(.packsel){display:none!important}
     </div>
     <div class="reels">
       <figure class="reel">
-        <div class="frame"><span data-i18n="simTag" class="tag-sim r">AI simulation</span><video data-i18n-attr="aria-label:reel1a" controls playsinline preload="none" poster="media/reel-test.jpg" aria-label="The side-by-side test, AI simulation"><source src="media/reel-test.mp4" type="video/mp4"></video></div>
+        <div class="frame"><video data-i18n-attr="aria-label:reel1a" controls playsinline preload="none" poster="media/reel-test.jpg" aria-label="The side-by-side test, AI simulation"><source src="media/reel-test.mp4" type="video/mp4"></video></div>
         <figcaption><h3 data-i18n="reel1h">The side-by-side test</h3><p data-i18n="reel1p">One panel has Last Spark. One doesn't. Look at the panel on the right.</p></figcaption>
       </figure>
       <figure class="reel">
-        <div class="frame"><span data-i18n="simTag" class="tag-sim r">AI simulation</span><video data-i18n-attr="aria-label:reel2a" controls playsinline preload="none" poster="media/reel-family.jpg" aria-label="Protection you never notice, AI simulation"><source src="media/reel-family.mp4" type="video/mp4"></video></div>
+        <div class="frame"><video data-i18n-attr="aria-label:reel2a" controls playsinline preload="none" poster="media/reel-family.jpg" aria-label="Protection you never notice, AI simulation"><source src="media/reel-family.mp4" type="video/mp4"></video></div>
         <figcaption><h3 data-i18n="reel2h">Protection you never notice</h3><p data-i18n="reel2p">Until the night you need it.</p></figcaption>
       </figure>
     </div>
@@ -641,7 +631,6 @@ label:has(.packsel){display:none!important}
         <p class="small">Uses the largest trade pack's price per unit. Your fitting price is your call; the default is only an example. Labour time not included.</p>
       </div>
       <div class="pro-film">
-        <span data-i18n="simTag" class="tag-sim">AI simulation</span>
         <video data-i18n-attr="aria-label:proVid" class="loop" muted loop playsinline preload="none" poster="media/install.jpg" aria-label="Hands fitting the device onto a DIN rail"><source src="media/install.mp4" type="video/mp4"></video>
       </div>
     </div>
@@ -688,7 +677,6 @@ label:has(.packsel){display:none!important}
 <section class="final" aria-labelledby="final-title">
   <img class="final-poster" src="media/family.jpg" alt="" loading="lazy">
   <video class="loop" muted loop playsinline preload="none" poster="media/family.jpg" aria-hidden="true"><source src="media/family.mp4" type="video/mp4"></video>
-  <span data-i18n="simTag" class="tag-sim">AI simulation</span>
   <div class="wrap sec">
     <h2 data-i18n="forNights" id="final-title">For the nights everyone’s asleep.</h2>
     <div class="ctas"><button data-i18n="join" type="button" class="btn btn-fire" data-reserve="">Join the waitlist</button><a data-i18n="nav_pro" class="btn btn-line" href="#pro">For electricians</a></div>
@@ -959,7 +947,7 @@ label:has(.packsel){display:none!important}
     }), {rootMargin:'100px'});
     loops.forEach(v => io.observe(v));
     const ho = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { if(!heroUserPaused && heroReady) hv.play().catch(markHeroNoVideo); } else hv.pause(); }));
-    ho.observe(hv);
+    if (hv) ho.observe(hv);
   }
 
   // scroll-driven "how it works"
