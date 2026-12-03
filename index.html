@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>(function(){try{var L={he:1,ar:1,es:1,fr:1,de:1,pt:1,it:1},q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],l=L[q]?q:localStorage.getItem('ls-lang');if(L[l]){var d=document.documentElement;d.lang=l;d.dir=(l==='he'||l==='ar')?'rtl':'ltr'}}catch(e){}})();</script>
 <title>Last Spark | A DIN-rail module for your electrical panel</title>
 <meta name="description" content="Protect the one place you never look. A small module that sits on the DIN rail inside your electrical panel. No app. Join the waitlist.">
@@ -372,6 +372,34 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}}
 
 label:has(.packsel){display:none!important}
+
+/* device tagline */
+.dev-line{margin-top:14px;font-size:clamp(18px,2.2vw,24px);font-weight:600;line-height:1.35;max-width:28ch;color:var(--ink)}
+.light .dev-line{color:var(--a-ink)}
+
+/* optional how-section reel (only rendered when REEL_SRC is set) */
+.how-reel{margin:clamp(28px,4vw,56px) auto 0;max-width:720px}
+.how-reel[hidden]{display:none}
+.how-reel video{display:block;width:100%;height:auto;border-radius:18px;background:#000}
+
+/* waitlist success + share */
+.formout.is-ok .wl-ok-msg{margin:0}
+.formout.is-ok .wl-share-ask{margin:14px 0 0;color:inherit}
+.wl-share-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px}
+.wl-share-btn{min-height:44px;padding:0 18px;width:auto}
+.light .formout.is-ok .wl-share-btn{color:var(--aerosol)}
+.wl-copied{font-size:14px;font-weight:600}
+
+/* mobile sticky waitlist bar */
+.wl-sticky{display:none;position:fixed;z-index:50;inset-inline:0;bottom:0;padding:10px max(16px,var(--pad)) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--soot) 92%,transparent);backdrop-filter:saturate(1.2) blur(14px);-webkit-backdrop-filter:saturate(1.2) blur(14px);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;pointer-events:none;transition:transform .28s ease,visibility .28s}
+@media (max-width:768px){
+  .wl-sticky{display:block}
+  .wl-sticky.on{transform:none;visibility:visible;pointer-events:auto}
+  body.has-wl-sticky{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+.wl-sticky-btn{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.15em .45em;width:100%;min-height:52px;padding:0 18px;border:0;border-radius:999px;background:var(--spark);color:#140804;font:600 16px/1.2 "Fira Sans",sans-serif;cursor:pointer;text-align:center}
+.wl-sticky-btn:hover{background:var(--spark-hi)}
+.wl-sticky-price{font-weight:700;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -495,6 +523,7 @@ label:has(.packsel){display:none!important}
       <li><figure><img data-i18n-attr="alt:alt3" src="media/step-3.jpg" alt="Haze inside an open electrical panel, the Last Spark module on the DIN rail, no flame" width="432" height="720" loading="lazy"></figure><span data-i18n="step3" class="step-n">Step 3</span><h3 data-i18n="s3h">It stays there, ready for the worst night.</h3><p data-i18n="s3p">Designed to release its agent inside the closed panel when heat builds up.</p></li>
     </ol>
   </div>
+  <div class="wrap how-reel" id="howreel" hidden></div>
 </section>
 
 <!-- DEVICE -->
@@ -505,6 +534,7 @@ label:has(.packsel){display:none!important}
     </div>
     <div>
       <h2 data-i18n="devH" id="device-title">Small enough to sit beside your breakers.</h2>
+      <p data-i18n="devLine" class="dev-line">Small enough to forget. There when it matters.</p>
       <p data-i18n="devLede" class="lede" style="margin-top:20px">One red module. It takes one DIN module of space on the DIN rail in the home electrical panel. It does nothing at all until the one night it has to.</p>
       <dl class="specs">
         <div><dt data-i18n="spec1dt">1 DIN module</dt><dd data-i18n="spec1dd">Takes one module of free space on the DIN rail in the home electrical panel</dd></div>
@@ -749,6 +779,13 @@ label:has(.packsel){display:none!important}
   </form>
 </aside>
 
+<!-- Mobile waitlist bar: shown after the hero leaves view, hidden while #shop is on screen. -->
+<aside class="wl-sticky" id="wlsticky" aria-hidden="true">
+  <button type="button" class="wl-sticky-btn" id="wlstickybtn">
+    <span data-i18n="join">Join the waitlist</span><span aria-hidden="true"> · </span><span class="wl-sticky-price" id="wlstickyprice">$39.90 + shipping</span>
+  </button>
+</aside>
+
 <script src="i18n.js"></script>
 <script>
 (() => {
@@ -764,6 +801,8 @@ label:has(.packsel){display:none!important}
   }
   lsUtm();
   const WAITLIST_ENDPOINT = '';        // Formspree or Getform URL, e.g. 'https://formspree.io/f/xxxx'. Leave empty to disable submissions.
+  const REEL_SRC = '';                 // Optional clip in the How section, e.g. 'media/how-reel.mp4'. Leave empty to render nothing (no request, no 404).
+  const REEL_POSTER = '';              // Optional poster for that clip. Unused while REEL_SRC is empty.
   // One product: the DIN-rail module. Waitlist only; price is shown excluding shipping. No checkout.
   const PRODUCTS = [
     {id:'unit', name:'Last Spark', units:1, price:LAUNCH_PRICE, sub:'One unit'}
@@ -854,6 +893,72 @@ label:has(.packsel){display:none!important}
     input.setAttribute('aria-invalid', msg ? 'true' : 'false');
     if (errEl) { errEl.textContent = msg || ''; errEl.hidden = !msg; }
   };
+  const shareUrl = () => {
+    const u = new URL(location.href);
+    u.searchParams.set('utm_source', 'share');
+    u.searchParams.set('utm_medium', 'referral');
+    u.searchParams.set('utm_campaign', 'waitlist');
+    return u.toString();
+  };
+  const copyShareUrl = async () => {
+    const url = shareUrl();
+    try {
+      await navigator.clipboard.writeText(url);
+      return true;
+    } catch (e) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = url; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.insetInlineStart='-9999px';
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      } catch (e2) { return false; }
+    }
+  };
+  const bindShare = (btn, copied) => {
+    if (!btn) return;
+    btn.addEventListener('click', async () => {
+      const url = shareUrl();
+      if (typeof navigator.share === 'function') {
+        try {
+          await navigator.share({ title: document.title, url });
+          return;
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
+        }
+      }
+      const ok = await copyShareUrl();
+      if (copied) {
+        copied.hidden = !ok;
+        copied.textContent = ok ? t('j_copied','Link copied') : '';
+      }
+    });
+  };
+  const paintWlOk = out => {
+    if (!out) return;
+    out.className = 'formout is-ok';
+    out.replaceChildren();
+    const msg = document.createElement('p');
+    msg.className = 'wl-ok-msg';
+    msg.textContent = t('j_wlOk',"You're on the waitlist. There's no launch date yet. We'll email you when there's news.");
+    const ask = document.createElement('p');
+    ask.className = 'wl-share-ask';
+    ask.textContent = t('j_wlShare',"Know someone whose panel nobody's opened? Send them this.");
+    const row = document.createElement('div');
+    row.className = 'wl-share-row';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-dark wl-share-btn';
+    btn.textContent = t('j_share','Share');
+    const copied = document.createElement('span');
+    copied.className = 'wl-copied';
+    copied.hidden = true;
+    bindShare(btn, copied);
+    row.append(btn, copied);
+    out.append(msg, ask, row);
+  };
+
   const bindWaitlist = form => {
     if (!form) return;
     const mail = form.querySelector('input[name="email"]');
@@ -891,8 +996,7 @@ label:has(.packsel){display:none!important}
           })
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        out.textContent = t('j_wlOk',"You're on the waitlist. There's no launch date yet. We'll email you when there's news.");
-        out.className = 'formout is-ok';
+        paintWlOk(out);
         form.reset();
         setFieldError(mail, mailErr, '');
         setFieldError(consent, consentErr, '');
@@ -988,15 +1092,75 @@ label:has(.packsel){display:none!important}
     update();
   }
 
+  // Optional How-section reel: render nothing (and request nothing) when REEL_SRC is empty.
+  const renderHowReel = () => {
+    const host = $('#howreel');
+    if (!host) return;
+    host.replaceChildren();
+    if (!REEL_SRC) { host.hidden = true; return; }
+    const v = document.createElement('video');
+    v.setAttribute('controls', '');
+    v.setAttribute('playsinline', '');
+    v.preload = 'metadata';
+    if (REEL_POSTER) v.poster = REEL_POSTER;
+    const src = document.createElement('source');
+    src.src = REEL_SRC;
+    src.type = 'video/mp4';
+    v.appendChild(src);
+    host.appendChild(v);
+    host.hidden = false;
+  };
+
+  // Mobile sticky waitlist bar
+  const sticky = $('#wlsticky'), stickyBtn = $('#wlstickybtn'), stickyPrice = $('#wlstickyprice');
+  const stickyMq = matchMedia('(max-width:768px)');
+  const paintSticky = () => {
+    if (stickyPrice) stickyPrice.textContent = launchPriceTxt();
+    if (stickyBtn) stickyBtn.setAttribute('aria-label', t('join','Join the waitlist') + ' · ' + launchPriceTxt());
+  };
+  let heroOut = false, shopIn = false, footIn = false;
+  const syncSticky = () => {
+    const show = stickyMq.matches && heroOut && !shopIn && !footIn && !(drawer && drawer.classList.contains('on'));
+    if (!sticky) return;
+    sticky.classList.toggle('on', show);
+    sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
+    if (show) sticky.removeAttribute('inert'); else sticky.setAttribute('inert', '');
+    document.body.classList.toggle('has-wl-sticky', show);
+  };
+  const watchSticky = () => {
+    if (!sticky || typeof IntersectionObserver !== 'function') return;
+    const observe = (el, fn) => { if (!el) return; const io = new IntersectionObserver(ents => { ents.forEach(en => fn(en.isIntersecting)); syncSticky(); }, { threshold: 0 }); io.observe(el); };
+    observe($('#top') || $('.hero'), on => { heroOut = !on; });
+    observe($('#shop'), on => { shopIn = on; });
+    observe($('footer'), on => { footIn = on; });
+    stickyMq.addEventListener('change', syncSticky);
+    if (drawer) {
+      const mo = new MutationObserver(syncSticky);
+      mo.observe(drawer, { attributes: true, attributeFilter: ['class'] });
+    }
+    stickyBtn && stickyBtn.addEventListener('click', () => {
+      const target = $('#wlform') || $('#waitlist') || $('#shop');
+      if (!target) return;
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      const mail = $('#wl-mail');
+      if (mail) setTimeout(() => mail.focus(), reduce ? 0 : 400);
+    });
+    paintSticky();
+    syncSticky();
+  };
+
   // language change: refresh everything the script writes itself
   document.addEventListener('ls-lang', () => {
     paintAct();
     renderPacks();
+    paintSticky();
     if (drawer.classList.contains('on')) showPick(lastPick);
-    $$('.formout').forEach(o => { o.textContent = ''; o.className = 'formout'; });
+    $$('.formout').forEach(o => { o.replaceChildren(); o.className = 'formout'; });
     $$('.ferr').forEach(e => { e.textContent = ''; e.hidden = true; });
     syncHero();
   });
+  renderHowReel();
+  watchSticky();
   renderPacks();
   calc();
 })();
