@@ -158,6 +158,18 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
   .fact-stat{font-size:20px}
 }
 
+
+.why{border-top:1px solid var(--line);padding-block:clamp(48px,6vw,80px)}
+.why-wrap{max-width:720px}
+.why-h{font-size:clamp(28px,3.2vw,40px);font-weight:700;margin:0 0 clamp(16px,2vw,22px);line-height:1.2}
+.why-list{list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:46ch}
+.why-list li{margin:0;font:400 17px/1.45 "Fira Sans",system-ui,sans-serif;color:var(--ink)}
+.why-list b{font-weight:600}
+@media (max-width:760px){
+  .why{padding-block:40px}
+  .why-list{gap:10px}
+}
+
 /* how: scroll scrub */
 .how-head{padding-top:clamp(72px,10vw,140px)}
 .how-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px;padding-bottom:clamp(72px,10vw,140px)}
@@ -411,14 +423,6 @@ label:has(.packsel){display:none!important}
 .light .formout.is-ok .wl-share-btn{color:var(--aerosol)}
 .wl-copied{font-size:14px;font-weight:600}
 
-/* mobile sticky early-access bar: shown after the hero CTA leaves view; hidden over the How-it-works temp counter and the waitlist form */
-.wl-sticky{display:none;position:fixed;z-index:50;inset-inline:0;bottom:0;padding:10px max(16px,var(--pad)) calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--soot) 92%,transparent);backdrop-filter:saturate(1.2) blur(14px);-webkit-backdrop-filter:saturate(1.2) blur(14px);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;pointer-events:none;transition:transform .28s ease,visibility .28s}
-@media (max-width:768px){
-  .wl-sticky{display:block}
-  .wl-sticky.on{transform:none;visibility:visible;pointer-events:auto}
-}
-.wl-sticky-btn{display:flex;width:100%;box-sizing:border-box}
-
 </style>
 </head>
 <body>
@@ -648,6 +652,19 @@ label:has(.packsel){display:none!important}
   </div>
 </section>
 
+<!-- WHY LAST SPARK -->
+<section class="sec why" id="why" aria-labelledby="why-title">
+  <div class="wrap why-wrap">
+    <h2 data-i18n="whyH" id="why-title" class="why-h">Why Last Spark</h2>
+    <ul class="why-list">
+      <li data-i18n-html="why1"><b>A brand, not a part number.</b> One clear product, explained in your language.</li>
+      <li data-i18n-html="why2"><b>Simple to understand.</b> It sits beside your breakers and releases at <span data-activation-c>170°C</span>. That's it.</li>
+      <li data-i18n-html="why3"><b>Designed to belong in your panel.</b> Clean, compact, and made to look like it was always there.</li>
+      <li data-i18n-html="why4"><b>$39.90 + shipping.</b></li>
+    </ul>
+  </div>
+</section>
+
 <!-- SHOP -->
 <section class="sec light" id="shop" aria-labelledby="shop-title">
   <div class="wrap">
@@ -836,9 +853,6 @@ label:has(.packsel){display:none!important}
   </form>
 </aside>
 
-<aside class="wl-sticky" id="wlsticky" aria-hidden="true" inert>
-  <button type="button" class="btn btn-fire hero-join wl-sticky-btn" id="wlstickybtn" data-quick-join data-join-price>Get early access · $39.90 + shipping</button>
-</aside>
 
 <script src="i18n.js"></script>
 <script>
@@ -851,7 +865,7 @@ label:has(.packsel){display:none!important}
         so the site can open https://DOMAIN/cart/VARIANT_ID:1.
      SHOPIFY_STOREFRONT_TOKEN and SHOPIFY_PRODUCT_ID are reserved; this page uses a
      cart permalink, not the Buy Button SDK.
-     When live and configured, the pack card, the header, hero and sticky CTAs,
+     When live and configured, the pack card, the header, hero and main CTAs,
      and the main waitlist buttons become "Buy now" and open that link. The
      waitlist form stays as a fallback. If SHOPIFY_LIVE is false, or the URL is
      incomplete, nothing changes visually.
@@ -869,7 +883,7 @@ label:has(.packsel){display:none!important}
   const WAITLIST_ENDPOINT = '';        // Formspree or Getform URL, e.g. 'https://formspree.io/f/xxxx'. Leave empty to disable submissions.
   const REEL_SRC = '';                 // Owner-approved How-section clip is media/reel-1.mp4. Set REEL_SRC='media/reel-1.mp4' to show it. Leave empty to render nothing (no request, no 404).
   const REEL_POSTER = '';              // Optional poster, e.g. 'media/reel-1.jpg'. Unused while REEL_SRC is empty.
-  const SHOPIFY_LIVE = false;          // true: Buy now on pack card, header, hero, sticky and main CTAs, when a checkout URL can be built.
+  const SHOPIFY_LIVE = false;          // true: Buy now on pack card, header, hero and main CTAs, when a checkout URL can be built.
   const SHOPIFY_DOMAIN = '';           // e.g. 'your-shop.myshopify.com' (no https). Used with SHOPIFY_VARIANT_ID.
   const SHOPIFY_STOREFRONT_TOKEN = ''; // reserved; not used while checkout is a cart permalink.
   const SHOPIFY_PRODUCT_ID = '';       // reserved; the cart permalink needs the variant id, not the product id.
@@ -1269,44 +1283,11 @@ label:has(.packsel){display:none!important}
     quickJoin();
   });
 
-  // Mobile sticky bar: after the hero CTA leaves view; hidden while the How-it-works
-  // temperature counter or the waitlist form is on screen, and while the drawer is open.
-  const sticky = $('#wlsticky');
-  const stickyMq = matchMedia('(max-width:768px)');
-  let heroCtaIn = true, howTempIn = false, waitIn = false;
-  const syncSticky = () => {
-    const show = !!(sticky && stickyMq.matches && !heroCtaIn && !howTempIn && !waitIn && !(drawer && drawer.classList.contains('on')));
-    if (!sticky) return;
-    sticky.classList.toggle('on', show);
-    sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
-    if (show) sticky.removeAttribute('inert'); else sticky.setAttribute('inert', '');
-    document.body.style.paddingBottom = show ? sticky.getBoundingClientRect().height + 'px' : '';
-  };
-  const watchSticky = () => {
-    if (!sticky || typeof IntersectionObserver !== 'function') return;
-    const observe = (el, fn) => {
-      if (!el) return;
-      const io = new IntersectionObserver(ents => { ents.forEach(en => fn(en.isIntersecting)); syncSticky(); }, { threshold: 0 });
-      io.observe(el);
-    };
-    observe($('.hero-cta'), on => { heroCtaIn = on; });
-    observe($('.how-stage') || $('#howtrack'), on => { howTempIn = on; });
-    observe($('#waitlist') || $('#wlform'), on => { waitIn = on; });
-    stickyMq.addEventListener('change', syncSticky);
-    if (drawer) {
-      const mo = new MutationObserver(syncSticky);
-      mo.observe(drawer, { attributes: true, attributeFilter: ['class'] });
-    }
-    paintShopCtas();
-    syncSticky();
-  };
-
   // language change: refresh everything the script writes itself
   document.addEventListener('ls-lang', () => {
     paintAct();
     renderPacks();
     paintShopCtas();
-    syncSticky();
     if (drawer.classList.contains('on')) showPick(lastPick);
     $$('form.wl').forEach(f => f.classList.remove('is-success'));
     $$('.formout').forEach(o => { o.replaceChildren(); o.className = 'formout'; });
@@ -1314,7 +1295,6 @@ label:has(.packsel){display:none!important}
     syncHero();
   });
   renderHowReel();
-  watchSticky();
   renderPacks();
   paintShopCtas();
   calc();
