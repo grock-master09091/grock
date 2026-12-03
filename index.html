@@ -79,16 +79,13 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 .nav-links a{font-size:15px;color:var(--mute);text-decoration:none;padding:6px 0}
 .nav-links a:hover{color:var(--ink)}
 .nav-right{display:flex;align-items:center;gap:12px;margin-left:auto}
-.cur{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
-.cur button{font:600 13px/1 "Fira Sans",sans-serif;color:var(--mute);background:none;border:0;border-radius:999px;padding:8px 10px;cursor:pointer;min-height:32px}
-.cur button[aria-pressed="true"]{background:var(--ink);color:var(--soot)}
 .menubtn{display:none}
 @media (max-width:1060px){.nav-links{display:none}.nav .btn-sm{display:none}
   .menubtn{display:inline-flex;align-items:center;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font:600 15px "Fira Sans",sans-serif;cursor:pointer}
   .nav-links.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:64px;margin:0;background:var(--soot);border-bottom:1px solid var(--line);padding:8px var(--pad) 16px}
   .nav-links.open a{padding:14px 0;font-size:19px;color:var(--ink);border-bottom:1px solid var(--line)}
 }
-@media (max-width:420px){.brand img,.brand svg{height:28px}.nav .wrap{gap:10px}.cur button{padding:8px 8px}.menubtn{padding:0 11px}}
+@media (max-width:420px){.brand img,.brand svg{height:28px}.nav .wrap{gap:10px}.menubtn{padding:0 11px}}
 
 /* hero */
 .hero{position:relative;padding:clamp(28px,4vw,48px) 0 clamp(48px,6vw,80px);overflow:hidden}
@@ -137,7 +134,7 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 .facts{border-top:1px solid var(--line)}
 .fact-lead{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.9vw,58px);line-height:1.04;max-width:22ch;text-wrap:balance}
 .fact-lead strong{font-weight:900;color:var(--spark)}
-.fact-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(48px,6vw,88px)}
+.fact-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(48px,6vw,88px)}
 .fact .n{font-family:var(--display);font-weight:800;font-size:clamp(56px,6vw,92px);line-height:.9;letter-spacing:-.01em}
 .fact p{margin-top:14px;color:var(--mute);max-width:34ch}
 .src{display:inline-block;margin-top:10px;font-size:14px;color:var(--mute);text-underline-offset:3px}
@@ -235,9 +232,9 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 .cmp{width:100%;border-collapse:collapse;min-width:620px;font-size:17px}
 .cmp th,.cmp td{padding:18px 16px;text-align:start;border-bottom:1px solid var(--line);vertical-align:middle}
 .cmp thead th{font-family:var(--display);font-weight:700;font-size:20px;color:var(--mute);padding-bottom:14px}
-.cmp thead th.us{color:var(--spark)}
+.cmp thead th.ls{color:var(--spark)}
 .cmp tbody th{font-weight:400;color:var(--mute);width:34%}
-.cmp td.us,.cmp th.us{background:rgba(255,90,54,.08)}
+.cmp td.ls,.cmp th.ls{background:rgba(255,90,54,.08)}
 .cmp .y{color:var(--ink);font-weight:600}
 .cmp .y::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--spark);margin-inline-end:10px;vertical-align:1px}
 .cmp .n{color:#77746e}
@@ -245,7 +242,6 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 
 /* shop */
 .shop-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.shop-market{font:600 13px/1 "Fira Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--spark-text);margin:0 0 10px}
 .packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:48px}
 .pack{position:relative;background:#f7f6f2;border:1px solid var(--a-line);border-radius:24px;padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column}
 .pack.hot{background:var(--a-ink);color:var(--aerosol);border-color:var(--a-ink)}
@@ -301,19 +297,6 @@ input[aria-invalid="true"],select[aria-invalid="true"],.consent:has(input[aria-i
 .pick b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1}
 .notice{background:rgba(255,90,54,.12);border:1px solid rgba(255,90,54,.35);border-radius:14px;padding:14px 16px;font-size:15px}
 .notice a{color:var(--spark)}
-
-/* landlords */
-.ll-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:start}
-.cycle{background:var(--graphite);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px)}
-.cycle ol{list-style:none;padding:0;margin:0;display:grid;gap:0}
-.cycle li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
-.cycle li:last-child{border-bottom:0}
-.cycle .k{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--spark);color:var(--spark);display:grid;place-items:center;font-weight:700}
-.cycle b{display:block;font-weight:600}
-.cycle span{color:var(--mute);font-size:16px}
-.ll-legal{margin-top:24px}
-.ll-legal a{color:var(--spark)}
-@media (max-width:900px){.ll-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* pro */
 .pro{background:var(--spark);color:#160904}
@@ -376,17 +359,6 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}}
 
-/* market switch: US = patch kit, UK = DIN device */
-body.m-us [data-market="uk"],body.m-uk [data-market="us"]{display:none!important}
-.patch-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:center}
-.patch-art{border-radius:28px;background:#1a1a1c;aspect-ratio:1;display:grid;place-items:center;padding:clamp(20px,4vw,48px)}
-.patch-art svg{width:100%;height:auto;max-width:460px}
-.patch-steps{list-style:none;padding:0;margin:36px 0 0;border-top:1px solid var(--a-line)}
-.patch-steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--a-line)}
-.patch-steps .k{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--spark-text);color:var(--spark-text);display:grid;place-items:center;font-weight:700}
-.patch-steps b{display:block;font-weight:600}
-.patch-steps span{color:var(--a-mute);font-size:16px}
-@media (max-width:900px){.patch-grid{grid-template-columns:minmax(0,1fr)}}
 label:has(.packsel){display:none!important}
 </style>
 </head>
@@ -413,19 +385,13 @@ label:has(.packsel){display:none!important}
   <path fill="#733729" d="M7012.40,2311.93 Q7078.34,2470.28 7239.82,2536.22 Q7078.34,2602.16 7012.40,2760.52 Q6946.46,2602.16 6784.99,2536.22 Q6946.46,2470.28 7012.40,2311.93 Z"/>
 </svg></a>
     <nav data-i18n-attr="aria-label:navMain" class="nav-links" id="navlinks" aria-label="Main">
-      <a data-i18n="nav_how" href="#how" data-market="uk">How it works</a>
-      <a data-i18n="nav_how" href="#patch" data-market="us">How it works</a>
+      <a data-i18n="nav_how" href="#how">How it works</a>
       <a data-i18n="nav_films" href="#films">Films</a>
       <a data-i18n="nav_wait" href="#shop">Waitlist</a>
-      <a data-i18n="nav_landlords" href="#landlords" data-market="uk">Landlords</a>
       <a data-i18n="nav_pro" href="#pro">For electricians</a>
       <a data-i18n="nav_faq" href="#faq">FAQ</a>
     </nav>
     <div class="nav-right">
-      <div data-i18n-attr="aria-label:countryGroup" class="cur" role="group" aria-label="Country">
-        <button data-i18n-attr="aria-label:us_aria" type="button" data-cur="USD" aria-pressed="true" aria-label="United States">US</button>
-        <button data-i18n-attr="aria-label:uk_aria" type="button" data-cur="GBP" aria-pressed="false" aria-label="United Kingdom">UK</button>
-      </div>
       <div class="lang" id="lang"></div>
       <button data-i18n="join" type="button" class="btn btn-fire btn-sm" data-reserve="">Join the waitlist</button>
       <button type="button" class="menubtn" id="menubtn" aria-controls="navlinks" aria-expanded="false">Menu</button>
@@ -445,8 +411,7 @@ label:has(.packsel){display:none!important}
       <video data-i18n-attr="aria-label:heroVid" id="herovid" muted loop playsinline preload="metadata" poster="media/hero-poster.jpg" aria-label="AI simulation: the Last Spark device fitted on the DIN rail inside a grey electrical panel.">
         <source src="media/hero-test.mp4" type="video/mp4">
       </video>
-      <p data-i18n="capUk" class="cap" data-market="uk">Last Spark, fitted inside the panel.</p>
-      <p data-i18n="capUs" class="cap" data-market="us">Last Spark, fitted inside the panel. Shows our UK model.</p>
+      <p data-i18n="cap" class="cap">Last Spark, fitted inside the panel.</p>
       <button type="button" class="pause" id="heropause" aria-label="Pause video"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button>
     </div>
     <div class="hero-side">
@@ -470,12 +435,10 @@ label:has(.packsel){display:none!important}
     <div class="pillar-grid">
       <div class="pillar"><span class="k">1</span><h3 data-i18n="p1h">Works on its own.</h3><p data-i18n="p1p">No power, no app.</p></div>
       <div class="pillar"><span class="k">2</span><h3 data-i18n="p2h">Sits inside your electrical panel, right where it matters.</h3><p data-i18n="p2p">Fitted by your electrician.</p></div>
-      <div class="pillar" data-market="uk"><span class="k">3</span><h3 data-i18n="p3h">Peace of mind at home, even when no one’s there.</h3><p data-i18n-html="p3uk"><span data-launch-price>Planned launch price $39.90</span>. One DIN-rail module. No payment now.</p></div>
-      <div class="pillar" data-market="us"><span class="k">3</span><h3 data-i18n="p3h">Peace of mind at home, even when no one’s there.</h3><p data-i18n="p3us">US patch: Price TBC. No payment now.</p></div>
+      <div class="pillar"><span class="k">3</span><h3 data-i18n="p3h">Peace of mind at home, even when no one’s there.</h3><p data-i18n-html="p3p"><span data-launch-price>Planned launch price $39.90</span>. One DIN-rail module. No payment now.</p></div>
     </div>
     <div class="aud">
       <div><b data-i18n="audParents">Parents and homeowners</b><p data-i18n="forNights">For the nights everyone’s asleep.</p></div>
-      <div data-market="uk"><b data-i18n="audLandlords">UK landlords</b><p data-i18n="oneLess">One less thing to worry about between tenants.</p></div>
       <div><b data-i18n="audPro">Electricians (Pro)</b><p data-i18n="audProP">Give your customers something they’ll thank you for.</p></div>
     </div>
     <p data-i18n="addon" class="addon">Adds to your smoke alarm, doesn’t replace it.</p>
@@ -491,53 +454,12 @@ label:has(.packsel){display:none!important}
     <div class="fact-row">
       <div class="fact"><div class="n num">430</div><p data-i18n-html="fact430">An estimated average of 430 civilian deaths a year (<a href="https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/NFPA-Research/Electrical/osElectricalDistLighting.pdf" rel="noopener" target="_blank">NFPA</a>).</p><a data-i18n="srcNFPA" class="src" href="https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/NFPA-Research/Electrical/osElectricalDistLighting.pdf" rel="noopener" target="_blank">Source: NFPA, Home Fires Caused by Electrical Distribution and Lighting Equipment (Feb 2022), 2015–2019 annual average</a></div>
       <div class="fact"><div class="n num">$1.3B</div><p data-i18n-html="fact13">An estimated $1.3 billion in direct property damage a year (<a href="https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/NFPA-Research/Electrical/osElectricalDistLighting.pdf" rel="noopener" target="_blank">NFPA</a>).</p><a data-i18n="srcNFPA" class="src" href="https://content.nfpa.org/-/media/Project/Storefront/Catalog/Files/Research/NFPA-Research/Electrical/osElectricalDistLighting.pdf" rel="noopener" target="_blank">Source: NFPA, Home Fires Caused by Electrical Distribution and Lighting Equipment (Feb 2022), 2015–2019 annual average</a></div>
-      <div class="fact"><div class="n num">1,505</div><p data-i18n="fact1505">Fires London Fire Brigade attended from 2014 to 2022 (2022 part-year) where the ignition source was a fuse board or consumer unit. London only.</p><a data-i18n="srcLFB" class="src" href="https://www.london-fire.gov.uk/media/7174/foi-response-69391.pdf" rel="noopener" target="_blank">London Fire Brigade, FOI response 6939.1, Nov 2022</a></div>
-    </div>
-  </div>
-</section>
-
-<!-- US PRODUCT: peel-and-stick patch kit (US panels have no DIN rail) -->
-<section class="sec light" id="patch" data-market="us" aria-labelledby="patch-title">
-  <div class="wrap patch-grid">
-    <div class="patch-art">
-      <svg viewBox="0 0 400 400" role="img" aria-labelledby="patch-svg-t">
-        <title data-i18n="patchSvg" id="patch-svg-t">An open breaker panel with a red Last Spark patch stuck inside the box, above the breakers</title>
-        <rect x="70" y="40" width="200" height="320" rx="10" fill="#2a2a2e" stroke="#4a4a50" stroke-width="3"/>
-        <rect x="150" y="80" width="40" height="250" rx="4" fill="#3a3a40"/>
-        <g fill="#cfcbc3">
-          <rect x="100" y="90" width="46" height="18" rx="3"/><rect x="194" y="90" width="46" height="18" rx="3"/>
-          <rect x="100" y="118" width="46" height="18" rx="3"/><rect x="194" y="118" width="46" height="18" rx="3"/>
-          <rect x="100" y="146" width="46" height="18" rx="3"/><rect x="194" y="146" width="46" height="18" rx="3"/>
-          <rect x="100" y="174" width="46" height="18" rx="3"/><rect x="194" y="174" width="46" height="18" rx="3"/>
-          <rect x="100" y="202" width="46" height="18" rx="3"/><rect x="194" y="202" width="46" height="18" rx="3"/>
-          <rect x="100" y="230" width="46" height="18" rx="3"/><rect x="194" y="230" width="46" height="18" rx="3"/>
-        </g>
-        <path d="M270 40 L360 70 L360 330 L270 360 Z" fill="#232327" stroke="#4a4a50" stroke-width="3"/>
-        <rect x="140" y="52" width="60" height="22" rx="4" fill="#ff5a36"/>
-        <text data-i18n="patchWord" x="170" y="34" fill="#f5f3ef" font-family="Fira Sans, sans-serif" font-size="13" text-anchor="middle">patch</text>
-      </svg>
-    </div>
-    <div>
-      <h2 data-i18n="patchH" id="patch-title">Fitted inside your panel, by your electrician.</h2>
-      <p data-i18n="patchLede" class="lede" style="margin-top:20px">US breaker panels have no DIN rail. So in the US, Last Spark comes as a heat-activated patch that sticks inside the panel box, behind the inner cover and above the breakers. Not on the outer door. Your electrician fits it.</p>
-      <dl class="specs">
-        <div><dt><span data-activation-c>170°C</span></dt><dd data-i18n="specActivation">Activation temperature</dd></div>
-        <div><dt>[TBC]</dt><dd data-i18n="patchCoverage">Coverage and panel size: to be confirmed from the supplier's spec</dd></div>
-        <div><dt>0 W</dt><dd data-i18n="specNoPower">No power, no batteries, no app</dd></div>
-        <div><dt>[TBC]</dt><dd data-i18n="patchLife">Service life: to be confirmed from the supplier's spec. Write the fitting date on the label</dd></div>
-      </dl>
-      <ol class="patch-steps">
-        <li><span class="k">1</span><div><b data-i18n="s1h">Your electrician fits it inside the panel.</b><span data-i18n="patchS1p">The patch sticks inside the panel box, behind the inner cover and above the breakers.</span></div></li>
-        <li><span class="k">2</span><div><b data-i18n="s2h">It needs no power or app.</b><span data-i18n="patchS2p">Microcapsules of a clean extinguishing agent are sealed in the patch.</span></div></li>
-        <li><span class="k">3</span><div><b data-i18n="s3h">It stays there, ready for the worst night.</b><span data-i18n="s3p">Designed to release its extinguishing agent inside the closed panel when heat builds up.</span></div></li>
-      </ol>
-      <p data-i18n="patchNote" class="small device-notes">Specifications follow the manufacturer's data. We confirm them against the first batch's lab test report before launch. Works only in a closed enclosure, as an extra layer on top of breakers and smoke alarms.</p>
     </div>
   </div>
 </section>
 
 <!-- HOW IT WORKS: scroll-scrubbed on capable devices, static three steps otherwise -->
-<section id="how" data-market="uk" aria-labelledby="how-title">
+<section id="how" aria-labelledby="how-title">
   <div class="wrap how-head">
     <h2 data-i18n="howH" id="how-title">How it works, in three steps.</h2>
     <p data-i18n="howLede" class="lede" style="margin-top:20px">Heat can build up inside a closed metal box. Last Spark sits in there, ready, and needs no power to do its job.</p>
@@ -568,16 +490,16 @@ label:has(.packsel){display:none!important}
 </section>
 
 <!-- DEVICE -->
-<section class="sec light" id="device" data-market="uk" aria-labelledby="device-title">
+<section class="sec light" id="device" aria-labelledby="device-title">
   <div class="wrap device-grid">
     <div data-i18n-attr="aria-label:photoSoonA" class="device-film photo-soon" role="img" aria-label="Product photo coming soon">
       <p data-i18n="photoSoon">Product photo coming soon</p>
     </div>
     <div>
       <h2 data-i18n="devH" id="device-title">Small enough to sit beside your breakers.</h2>
-      <p data-i18n="devLede" class="lede" style="margin-top:20px">One red module. It takes one DIN module of space on the DIN rail in the consumer unit. It does nothing at all until the one night it has to.</p>
+      <p data-i18n="devLede" class="lede" style="margin-top:20px">One red module. It takes one DIN module of space on the DIN rail in the home electrical panel. It does nothing at all until the one night it has to.</p>
       <dl class="specs">
-        <div><dt data-i18n="spec1dt">1 DIN module</dt><dd data-i18n="spec1dd">Takes one module of free space on the DIN rail in the consumer unit</dd></div>
+        <div><dt data-i18n="spec1dt">1 DIN module</dt><dd data-i18n="spec1dd">Takes one module of free space on the DIN rail in the home electrical panel</dd></div>
         <div><dt>35 mm</dt><dd data-i18n="spec2dd">Clips onto any standard DIN rail</dd></div>
         <div><dt><span data-activation-c>170°C</span></dt><dd data-i18n="spec3dd">Activation temperature. Triggers by itself, at the device or along its leads</dd></div>
         <div><dt>0 W</dt><dd data-i18n="specNoPower">No power, no batteries, no app</dd></div>
@@ -589,7 +511,7 @@ label:has(.packsel){display:none!important}
 </section>
 
 <!-- INSTALL / WHAT'S INSIDE -->
-<section class="sec" id="inside" data-market="uk" aria-labelledby="inside-title">
+<section class="sec" id="inside" aria-labelledby="inside-title">
   <div class="wrap install-grid">
     <div>
       <h2 data-i18n="p2p" id="inside-title">Fitted by your electrician.</h2>
@@ -597,7 +519,7 @@ label:has(.packsel){display:none!important}
       <ul class="parts">
         <li><b data-i18n="part1b">Hot aerosol generator</b><span data-i18n="part1s">A solid compound that turns into a fine fire-suppressing aerosol when triggered.</span></li>
         <li><b data-i18n="part2b">Thermal trigger</b><span data-i18n="part2s">Heat at the device or along its blue thermal leads sets it off. No electronics, no power.</span></li>
-        <li><b data-i18n="part3b">Sized for closed boxes</b><span data-i18n="part3s">Home consumer units and breaker panels. Works only in a closed enclosure.</span></li>
+        <li><b data-i18n="part3b">Sized for closed boxes</b><span data-i18n="part3s">Home electrical panels and breaker panels. Works only in a closed enclosure.</span></li>
         <li><b data-i18n="part4b">An extra layer</b><span data-i18n="part4s">Adds to your smoke alarm, doesn’t replace it. It never replaces breakers, RCDs or a proper inspection either.</span></li>
       </ul>
     </div>
@@ -616,7 +538,7 @@ label:has(.packsel){display:none!important}
         <h2 data-i18n="filmsH" id="films-title">See how it works.</h2>
         <p data-i18n="filmsLede" class="lede" style="margin-top:20px">Same fault, two panels. And the reason any of this matters. Tap to play with sound.</p>
       </div>
-      <p data-i18n-html="honest" class="honest"><b>These films are AI simulations</b> made to show how the device works. They are not recordings of real tests. We'll add real lab footage once our first batch has been through lab testing.<span data-market="us"> The films show our UK model. The US kit is a heat-activated patch.</span></p>
+      <p data-i18n-html="honest" class="honest"><b>These films are AI simulations</b> made to show how the device works. They are not recordings of real tests. We'll add real lab footage once our first batch has been through lab testing.</p>
     </div>
     <div class="reels">
       <figure class="reel">
@@ -638,13 +560,13 @@ label:has(.packsel){display:none!important}
     <p data-i18n="cmpLede" class="lede" style="margin-top:20px">Breakers cut power. Smoke alarms wake people up. Neither can do anything about a fire that's already burning inside the box.</p>
     <div class="cmp-wrap" role="region" aria-labelledby="cmp-title" tabindex="0">
       <table class="cmp">
-        <thead><tr><td></td><th data-i18n="cmpBreaker" scope="col">Breaker / RCD</th><th data-i18n="cmpSmoke" scope="col">Smoke alarm</th><th scope="col" class="us">Last Spark</th></tr></thead>
+        <thead><tr><td></td><th data-i18n="cmpBreaker" scope="col">Breaker / RCD</th><th data-i18n="cmpSmoke" scope="col">Smoke alarm</th><th scope="col" class="ls">Last Spark</th></tr></thead>
         <tbody>
-          <tr><th data-i18n="cmpR1" scope="row">Cuts power on an electrical fault</th><td data-i18n="yes" class="y">Yes</td><td data-i18n="no" class="n">No</td><td data-i18n="no" class="us n">No</td></tr>
-          <tr><th data-i18n="cmpR2" scope="row">Warns people in the house</th><td data-i18n="no" class="n">No</td><td data-i18n="yes" class="y">Yes</td><td data-i18n="no" class="us n">No</td></tr>
-          <tr><th data-i18n="cmpR3" scope="row">Releases its agent inside the closed panel when heat builds up.</th><td data-i18n="no" class="n">No</td><td data-i18n="no" class="n">No</td><td data-i18n="yes" class="us y">Yes</td></tr>
-          <tr><th data-i18n="cmpR4" scope="row">Works with nobody home</th><td data-i18n="partly">Partly</td><td data-i18n="no" class="n">No</td><td data-i18n="yes" class="us y">Yes</td></tr>
-          <tr><th data-i18n="cmpR5" scope="row">Needs power or batteries</th><td data-i18n="mains">Mains</td><td data-i18n="batmains">Battery or mains</td><td data-i18n="none" class="us y">None</td></tr>
+          <tr><th data-i18n="cmpR1" scope="row">Cuts power on an electrical fault</th><td data-i18n="yes" class="y">Yes</td><td data-i18n="no" class="n">No</td><td data-i18n="no" class="ls n">No</td></tr>
+          <tr><th data-i18n="cmpR2" scope="row">Warns people in the house</th><td data-i18n="no" class="n">No</td><td data-i18n="yes" class="y">Yes</td><td data-i18n="no" class="ls n">No</td></tr>
+          <tr><th data-i18n="cmpR3" scope="row">Releases its agent inside the closed panel when heat builds up.</th><td data-i18n="no" class="n">No</td><td data-i18n="no" class="n">No</td><td data-i18n="yes" class="ls y">Yes</td></tr>
+          <tr><th data-i18n="cmpR4" scope="row">Works with nobody home</th><td data-i18n="partly">Partly</td><td data-i18n="no" class="n">No</td><td data-i18n="yes" class="ls y">Yes</td></tr>
+          <tr><th data-i18n="cmpR5" scope="row">Needs power or batteries</th><td data-i18n="mains">Mains</td><td data-i18n="batmains">Battery or mains</td><td data-i18n="none" class="ls y">None</td></tr>
         </tbody>
       </table>
     </div>
@@ -657,17 +579,13 @@ label:has(.packsel){display:none!important}
   <div class="wrap">
     <div class="shop-head">
       <div>
-        <p data-i18n="usName" class="shop-market" data-market="us">United States</p>
-        <p data-i18n="ukName" class="shop-market" data-market="uk">United Kingdom</p>
         <h2 data-i18n="shopH" id="shop-title">Join the waitlist.</h2>
-        <p data-i18n="shopLede" class="lede" style="margin-top:20px" data-market="us">No payment now. We'll email you about the launch, and nothing else.</p>
-        <p data-i18n="shopLede" class="lede" style="margin-top:20px" data-market="uk">No payment now. We'll email you about the launch, and nothing else.</p>
+                <p data-i18n="shopLede" class="lede" style="margin-top:20px">No payment now. We'll email you about the launch, and nothing else.</p>
       </div>
       <p data-i18n-html="preorder" class="preorder"><b>No payment now.</b> We'll email you about the launch.</p>
     </div>
     <!-- Pack cards open the waitlist dialog. Prices come from LAUNCH_PRICE in the script. -->
     <div class="packs" id="packs" style="grid-template-columns:minmax(0,420px)"></div>
-    <p data-i18n="gbpNote" class="small" style="margin-top:18px" id="gbpnote" hidden>GBP price to be confirmed.</p>
 
     <div class="waitlist" id="waitlist">
       <div>
@@ -681,12 +599,7 @@ label:has(.packsel){display:none!important}
             <span class="ferr" id="wl-mail-err" hidden></span>
           </label>
           <label class="field" for="wl-country"><span data-i18n="lblCountry">Country</span> <span class="opt" data-i18n="optional">(optional)</span>
-            <select id="wl-country" name="country" autocomplete="country-name">
-              <option data-i18n="countryOpt" value="">Country (optional)</option>
-              <option data-i18n="usName" value="United States">United States</option>
-              <option data-i18n="ukName" value="United Kingdom">United Kingdom</option>
-              <option data-i18n="other" value="Other">Other</option>
-            </select>
+            <input type="text" id="wl-country" name="country" autocomplete="country-name" maxlength="80">
           </label>
           <button data-i18n="join" class="btn btn-dark" type="submit">Join the waitlist</button>
           <label class="consent" for="wl-consent">
@@ -699,25 +612,6 @@ label:has(.packsel){display:none!important}
         <p data-i18n-html="privRead" class="form-note">Read our <a href="privacy.html">privacy policy</a>.</p>
         <p class="formout" id="wlout" role="status" aria-live="polite"></p>
       </form>
-    </div>
-  </div>
-</section>
-
-<!-- LANDLORDS -->
-<section class="sec" id="landlords" data-market="uk" aria-labelledby="ll-title">
-  <div class="wrap ll-grid">
-    <div>
-      <h2 data-i18n="oneLess" id="ll-title">One less thing to worry about between tenants.</h2>
-      <p data-i18n="llLede" class="lede" style="margin-top:20px">In England, private landlords must have the electrical installation, consumer unit included, inspected and tested at least every five years. Add Last Spark while the electrician already has the panel open.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:32px"><a data-i18n="talkTrade" class="btn btn-fire" href="#pro">Talk to us about trade</a><a data-i18n="join" class="btn btn-line" href="#shop">Join the waitlist</a></div>
-      <p data-i18n-html="llLegal" class="small ll-legal">Last Spark is extra protection. It does not replace an EICR or any legal requirement. Read the <a href="https://www.gov.uk/government/publications/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance" rel="noopener" target="_blank">GOV.UK guidance for landlords</a>.</p>
-    </div>
-    <div class="cycle">
-      <ol>
-        <li><span class="k">1</span><div><b data-i18n="cyc1b">Book the inspection (EICR)</b><span data-i18n="cyc1s">Due at least every five years, and at the start of each new tenancy.</span></div></li>
-        <li><span class="k">2</span><div><b data-i18n="cyc2b">Electrician fits Last Spark</b><span data-i18n="cyc2s">While the panel is already open.</span></div></li>
-        <li><span class="k">3</span><div><b data-i18n="cyc3b">Tenants see it's there</b><span data-i18n="cyc3s">A "Protected by Last Spark" sticker goes on every panel door.</span></div></li>
-      </ol>
     </div>
   </div>
 </section>
@@ -735,8 +629,7 @@ label:has(.packsel){display:none!important}
       </table>
       <ul class="perks">
         <li data-i18n="perk1">Leaflets and door stickers for every job</li>
-        <li data-i18n="perk2" data-market="uk">First access to the first batch's lab test report once verified</li>
-        <li data-i18n="perk2" data-market="us">First access to the first batch's lab test report once verified</li>
+        <li data-i18n="perk2">First access to the first batch's lab test report once verified</li>
       </ul>
       <div class="calc" aria-labelledby="calc-title" hidden>
         <h3 id="calc-title">What it adds to your month</h3>
@@ -747,7 +640,7 @@ label:has(.packsel){display:none!important}
         <p class="calc-out" aria-live="polite"><span>Trade cost per unit <b id="c-cost"></b></span><span>Extra profit per month <b id="c-month"></b></span><span>Per year <b id="c-year"></b></span></p>
         <p class="small">Uses the largest trade pack's price per unit. Your fitting price is your call; the default is only an example. Labour time not included.</p>
       </div>
-      <div class="pro-film" data-market="uk">
+      <div class="pro-film">
         <span data-i18n="simTag" class="tag-sim">AI simulation</span>
         <video data-i18n-attr="aria-label:proVid" class="loop" muted loop playsinline preload="none" poster="media/install.jpg" aria-label="Hands fitting the device onto a DIN rail"><source src="media/install.mp4" type="video/mp4"></video>
       </div>
@@ -760,8 +653,8 @@ label:has(.packsel){display:none!important}
         <label class="field"><span data-i18n="lblCompany">Company</span><input id="f-co" autocomplete="organization"></label>
       </div>
       <div class="two">
-        <label class="field"><span data-i18n="lblCountry">Country</span><select id="f-country"><option data-i18n="usName" value="United States">United States</option><option data-i18n="ukName" value="United Kingdom">United Kingdom</option><option data-i18n="other" value="Other">Other</option></select></label>
-        <label class="field"><span data-i18n="lblLicence">Licence or registration no.</span><input id="f-lic" required></label>
+        <label class="field"><span data-i18n="lblCountry">Country</span><input id="f-country" type="text" autocomplete="country-name" maxlength="80"></label>
+        <label class="field"><span data-i18n="lblLicence">License or registration no.</span><input id="f-lic" required></label>
       </div>
       <div class="two">
         <label class="field"><span data-i18n="lblEmail">Email</span><input id="f-mail" type="email" required autocomplete="email"></label>
@@ -778,17 +671,14 @@ label:has(.packsel){display:none!important}
   <div class="wrap faq-grid">
     <h2 data-i18n="faq_h" id="faq-title">Questions people ask.</h2>
     <div>
-      <details data-market="uk"><summary data-i18n="faq1q">Do I need an electrician to fit it?</summary><p data-i18n="faq1uk">Yes. Anything inside the panel should be installed by a qualified electrician. It clips onto the DIN rail.</p></details>
-      <details data-market="us"><summary data-i18n="faq1q">Do I need an electrician to fit it?</summary><p data-i18n="faq1us">Panel patches go inside the breaker panel, and opening the cover can expose live parts, so we recommend a qualified electrician fits them.</p></details>
-      <details data-market="uk"><summary data-i18n="faq2q">How long does it last?</summary><p data-i18n="faq2uk">Service life is to be confirmed from the supplier's spec [TBC]. We confirm the exact figure against the test report before launch.</p></details>
-      <details data-market="us"><summary data-i18n="faq2q">How long does it last?</summary><p data-i18n="faq2us">Service life is to be confirmed from the supplier's spec [TBC]. Write the fitting date on the label and replace them after the rated life, or after they have activated.</p></details>
-      <details data-market="uk"><summary data-i18n="faq3q">Will it fit my consumer unit?</summary><p data-i18n="faq3a">It takes one DIN module of space on the rail. Check that your consumer unit has one free space on the rail before you join the waitlist, or ask your electrician.</p></details>
+      <details><summary data-i18n="faq1q">Do I need an electrician to fit it?</summary><p data-i18n="faq1a">Yes. Anything inside the panel should be installed by a qualified electrician. It clips onto the DIN rail.</p></details>
+      <details><summary data-i18n="faq2q">How long does it last?</summary><p data-i18n="faq2a">Service life is to be confirmed from the supplier's spec [TBC]. We confirm the exact figure against the test report before launch.</p></details>
+      <details><summary data-i18n="faq3q">Will it fit my electrical panel?</summary><p data-i18n="faq3a">It takes one DIN module of space on the rail. Check that your electrical panel has one free space on the rail before you join the waitlist, or ask your electrician.</p></details>
       <details><summary data-i18n="faq4q">Will it damage my electrics?</summary><p data-i18n="faq4a">It's designed for electrical enclosures. After any activation, have an electrician inspect the panel before turning the power back on.</p></details>
-      <details data-market="uk"><summary data-i18n="faq5q">Is it certified?</summary><p data-i18n="faq5uk">[TBC] pending supplier documentation. [TBC: pending owner decision] We only sell units backed by a fire test report from an accredited lab. We'll list the lab and report number here once it's verified.</p></details>
-      <details data-market="us"><summary data-i18n="faq5usq">Is it certified? Is it UL listed?</summary><p data-i18n="faq5us">[TBC] pending supplier documentation. [TBC: pending owner decision] We only sell patches backed by a fire test report from an accredited lab, and we'll list the lab and report number here before launch.</p></details>
+      <details><summary data-i18n="faq5q">Is it certified?</summary><p data-i18n="faq5a">[TBC] pending supplier documentation. [TBC: pending owner decision] We only sell units backed by a fire test report from an accredited lab. We'll list the lab and report number here once it's verified.</p></details>
       <details><summary data-i18n="faq6q">Are the fires in your videos real?</summary><p data-i18n="faq6a">No. Every film on this page is an AI simulation, made to show how the device works. None of them is a recording of a real test. We'll add footage of real lab tests once our first batch has been through lab testing.</p></details>
       <details><summary data-i18n="faq7q">Can I buy it now? Will I be charged?</summary><p data-i18n="faq7a">Not yet. This is a waitlist only, and no payment is taken. Joining commits you to nothing. We'll email you about the launch.</p></details>
-      <details><summary data-i18n="faq8q">Where will Last Spark be available?</summary><p data-i18n="faq8a">We're starting with the USA and the United Kingdom. In the US, the product is a patch kit. In the UK, it's the DIN-rail device. We'll write with more detail in the waitlist email.</p></details>
+      <details><summary data-i18n="faq8q">Where will Last Spark be available?</summary><p data-i18n="faq8a">Availability by country is still to be confirmed. We'll tell everyone on the waitlist by email.</p></details>
       <details><summary data-i18n="faq9q">Does it replace my smoke alarm or breakers?</summary><p data-i18n="faq9a">No. Adds to your smoke alarm, doesn’t replace it. Keep your smoke alarms, breakers and RCDs, and keep testing them. Last Spark adds protection inside the box, where they can't reach.</p></details>
     </div>
   </div>
@@ -844,7 +734,6 @@ label:has(.packsel){display:none!important}
 </svg><p data-i18n="footTag" style="margin-top:14px;max-width:34ch">Automatic fire suppression for the inside of your electrical panel.</p></div>
       <div><h4 data-i18n="footProduct">Product</h4><a data-i18n="nav_how" href="#how">How it works</a><a data-i18n="nav_films" href="#films">Films</a><a data-i18n="nav_wait" href="#shop">Waitlist</a><a data-i18n="nav_faq" href="#faq">FAQ</a></div>
       <div><h4 data-i18n="polH">Policies</h4><a data-i18n="shipping" href="#shipping">Shipping</a><a data-i18n="returns" href="#returns">Returns</a><a data-i18n="privacyShort" href="privacy.html">Privacy</a><a data-i18n="terms" href="#terms">Terms</a><a data-i18n="safety" href="#safety">Safety notice</a></div>
-      <div><h4 data-i18n="footContact">Contact</h4><p>[Contact email: to be added]</p><p data-i18n="footPlaceholder" class="small" style="margin-top:6px">Placeholder until launch.</p><a href="#pro" style="margin-top:8px">Last Spark Pro</a><a data-i18n="nav_landlords" href="#landlords">Landlords</a></div>
     </div>
     <div class="fine"><span>© <span id="yr">2026</span> Last Spark</span><span data-i18n="footFine">All videos on this site are AI simulations or product renders, not recordings of real tests.</span></div>
   </div>
@@ -862,12 +751,7 @@ label:has(.packsel){display:none!important}
       <span class="ferr" id="d-mail-err" hidden></span>
     </label>
     <label class="field" for="d-country"><span data-i18n="lblCountry">Country</span> <span class="opt" data-i18n="optional">(optional)</span>
-      <select id="d-country" name="country" autocomplete="country-name">
-        <option data-i18n="countryOpt" value="">Country (optional)</option>
-        <option data-i18n="usName" value="United States">United States</option>
-        <option data-i18n="ukName" value="United Kingdom">United Kingdom</option>
-        <option data-i18n="other" value="Other">Other</option>
-      </select>
+      <input type="text" id="d-country" name="country" autocomplete="country-name" maxlength="80">
     </label>
     <label class="consent" for="d-consent">
       <input type="checkbox" id="d-consent" name="consent" value="yes" required aria-describedby="d-consent-err">
@@ -896,22 +780,17 @@ label:has(.packsel){display:none!important}
   }
   lsUtm();
   const WAITLIST_ENDPOINT = '';        // Formspree or Getform URL, e.g. 'https://formspree.io/f/xxxx'. Leave empty to disable submissions.
-  // US = microcapsule patch kits. UK = DIN-rail device.
-  const CATALOG = {
-    USD: [
-      {id:'us-unit', name:'Last Spark', units:1, price:null, sub:'One unit'}  // US patch price not approved
-    ],
-    GBP: [
-      {id:'uk-unit', name:'Last Spark', units:1, price:LAUNCH_PRICE, currency:'USD', sub:'One unit'}
-    ]
-  };
+  // One product: the DIN-rail module. Waitlist only, so the price is shown as planned.
+  const PRODUCTS = [
+    {id:'unit', name:'Last Spark', units:1, price:LAUNCH_PRICE, sub:'One unit'}
+  ];
   const TRADE_LIVE = false;           // trade pricing not approved yet: table and calculator stay hidden
   const ACTIVATION_C = 170;           // confirmed activation temperature, °C. Scroll counter, stop point and meter all read this.
   const AMBIENT_C = 0;                 // counter starts at 0 before the fire and returns to 0 once it is out (owner decision, Dec 3 09:44, overrides the earlier 21).
   const HOT_ABOVE_C = 100;            // counter turns red above this
   // Timeline of media/scrub-hiw.mp4, seconds (from the video's timestamps)
   const HIW = { doorOpen: 2.3, activation: 5.7, fireOut: 7.5 };  // seconds on media/scrub-hiw.mp4 (10.40s final render, narrow module)
-  const TRADES = { USD: [], GBP: [] };  // fill in once trade pricing is approved
+  const TRADES = [];                  // fill in once trade pricing is approved
   /* =================== */
 
   const L18 = window.LS_I18N || {t:(k,d)=>d};
@@ -924,23 +803,10 @@ label:has(.packsel){display:none!important}
   $('#yr').textContent = new Date().getFullYear();
   const store = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 
-  // currency
-  let cur = store.get('ls-cur') || ((navigator.language||'').toLowerCase()==='en-gb' ? 'GBP' : 'USD');
-  const fmtCur = (n, c) => new Intl.NumberFormat(c==='GBP'?'en-GB':'en-US',{style:'currency',currency:c,minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n);
-  const fmt = n => fmtCur(n, cur);
+  // price (planned launch price is in USD)
+  const fmtCur = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n);
+  const fmt = fmtCur;
   const price = p => p.price;
-  const priceTxt = p => p.price==null ? t('j_priceTBC','Price TBC') : launchPriceTxt();
-  const products = () => CATALOG[cur];
-  const units = p => p.units || p.panel; // per-unit price is per device (UK) or per panel patch (US)
-  const patches = p => { // SVG of panel patches (big squares) and outlet patches (small)
-    const big = Math.min(p.panel,10), small = Math.min(p.outlet,8), bw = big>6 ? 20 : 26, sw = 12, gap = big>6 ? 5 : 6;
-    const total = big*bw + Math.max(0,big-1)*gap + (small ? 14 + small*sw + (small-1)*4 : 0), x0 = (300-total)/2;
-    let m = '';
-    for (let i=0;i<big;i++){const x=x0+i*(bw+gap);m+=`<rect x="${x}" y="${50-bw/2}" width="${bw}" height="${bw}" rx="4" fill="#ff5a36"/>`;}
-    const sx = x0 + big*bw + Math.max(0,big-1)*gap + 14;
-    for (let i=0;i<small;i++){const x=sx+i*(sw+4);m+=`<rect x="${x}" y="44" width="${sw}" height="${sw}" rx="2" fill="#ff5a36" opacity=".7"/>`;}
-    return `<svg viewBox="0 0 300 100" aria-hidden="true"><rect x="0" y="22" width="300" height="56" rx="8" fill="currentColor" opacity=".08"/>${m}</svg>`;
-  };
 
   const rail = n => { // SVG of n modules on a DIN rail
     const cols = Math.min(n,10), w = 300, mw = 22, gap = 6, total = cols*mw+(cols-1)*gap, x0 = (w-total)/2;
@@ -949,41 +815,29 @@ label:has(.packsel){display:none!important}
     return `<svg viewBox="0 0 300 100" aria-hidden="true"><rect x="0" y="44" width="300" height="12" rx="2" fill="currentColor" opacity=".18"/>${m}</svg>`;
   };
 
-  const perLine = p => {
-    if (cur==='USD') return t('j_patchKit','Panel patch kit');
-    if (p.currency && p.currency!==cur) return t('j_dinGbp','DIN-rail module. GBP price to be confirmed');
-    return p.units>1 ? t('j_devicesN','{n} devices, {each} each').replace('{n}', p.units).replace('{each}', fmtCur(+(price(p)/p.units).toFixed(2), p.currency || cur)) : t('j_device1','1 device');
-  };
   const renderPacks = () => {
-    $('#packs').innerHTML = products().map(p => `
-      <article class="pack${p.hot?' hot':''}" aria-labelledby="pk-${p.id}">
-        ${p.hot?'<span class="badge">'+t('j_popular','Most popular')+'</span>':''}
+    $('#packs').innerHTML = PRODUCTS.map(p => `
+      <article class="pack" aria-labelledby="pk-${p.id}">
         <h3 id="pk-${p.id}">${p.name}</h3>
         <p class="pack-sub">${t('j_oneUnit', p.sub)}</p>
-        ${cur==='USD' ? patches({panel:1,outlet:0}) : rail(p.units)}
-        ${p.price==null?'':'<p class="price-kicker">'+t('j_planned','Planned launch price')+'</p>'}
-        <div class="price num">${p.price==null?t('j_priceTBC','Price TBC'):fmtCur(p.price, p.currency || 'USD')}</div>
-        <p class="per">${perLine(p)}</p>
-        <button class="btn ${p.hot?'btn-fire':'btn-dark'}" type="button" data-reserve="${p.id}">${t('join','Join the waitlist')}<span class="sr">: ${p.name}</span></button>
+        ${rail(p.units)}
+        <p class="price-kicker">${t('j_planned','Planned launch price')}</p>
+        <div class="price num">${fmtCur(p.price)}</div>
+        <p class="per">${t('j_device1','1 device')}</p>
+        <button class="btn btn-dark" type="button" data-reserve="${p.id}">${t('join','Join the waitlist')}<span class="sr">: ${p.name}</span></button>
         <p class="preorder">${t('preorder','<b>No payment now.</b> We\'ll email you about the launch.')}</p>
       </article>`).join('');
-    if (TRADE_LIVE) $('#tradebody').innerHTML = TRADES[cur].map(t => `<tr><td class="big">${t.name}</td><td class="r num">${t.units}</td><td class="r num">${fmt(price(t))}</td><td class="r num">${fmt(+(price(t)/t.units).toFixed(2))}</td></tr>`).join('');
-    $('#gbpnote').hidden = cur!=='GBP';
-    const country = cur==='GBP' ? 'United Kingdom' : 'United States';
-    ['#wl-country','#d-country','#f-country'].forEach(id => { const s = $(id); if (s && !s.dataset.touched) s.value = country; });
+    if (TRADE_LIVE) $('#tradebody').innerHTML = TRADES.map(t => `<tr><td class="big">${t.name}</td><td class="r num">${t.units}</td><td class="r num">${fmt(price(t))}</td><td class="r num">${fmt(+(price(t)/t.units).toFixed(2))}</td></tr>`).join('');
   };
-  ['#wl-country','#d-country','#f-country'].forEach(id => { const el=$(id); if (el) el.addEventListener('change', e => e.target.dataset.touched = '1'); });
 
-  const calc = () => { if (!TRADE_LIVE) return; const box = TRADES[cur][1]; const unit = price(box)/box.units; const n = Math.max(0, +$('#c-units').value||0); const sell = Math.max(0, +$('#c-sell').value||0); const m = n*(sell-unit);
+  const calc = () => { if (!TRADE_LIVE) return; const box = TRADES[1]; const unit = price(box)/box.units; const n = Math.max(0, +$('#c-units').value||0); const sell = Math.max(0, +$('#c-sell').value||0); const m = n*(sell-unit);
     $('#c-cost').textContent = fmt(+unit.toFixed(2)); $('#c-month').textContent = fmt(Math.round(m)); $('#c-year').textContent = fmt(Math.round(m*12)); };
   ['#c-units','#c-sell'].forEach(id => $(id).addEventListener('input', calc));
-  const setCur = c => { cur = CATALOG[c] ? c : 'USD'; store.set('ls-cur',cur); document.body.classList.toggle('m-us', cur==='USD'); document.body.classList.toggle('m-uk', cur==='GBP'); $$('[data-cur]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.cur===cur)); renderPacks(); calc(); };
-  $$('[data-cur]').forEach(b => b.addEventListener('click', () => setCur(b.dataset.cur)));
 
   // waitlist dialog
   let lastFocus = null;
   const drawer = $('#drawer'), scrim = $('#scrim');
-  const showPick = id => { const p = products().find(x=>x.id===id); $('#dlgpick').innerHTML = p ? `<b>${p.name}</b><span>${t('j_oneUnit', p.sub)}${p.price==null ? '' : ', ' + launchPriceTxt()}</span>` : ''; };
+  const showPick = id => { const p = PRODUCTS.find(x=>x.id===id); $('#dlgpick').innerHTML = p ? `<b>${p.name}</b><span>${t('j_oneUnit', p.sub)}, ${launchPriceTxt()}</span>` : ''; };
   let lastPick = '';
   const openDlg = id => {
     lastFocus = document.activeElement; lastPick = id;
@@ -1065,7 +919,7 @@ label:has(.packsel){display:none!important}
   bindWaitlist($('#dlgform'));
   $('#proform').addEventListener('submit', e => {
     e.preventDefault();
-    const miss = [['#f-name',t('j_proName','your name')],['#f-lic',t('j_proLic','your licence or registration number')],['#f-mail',t('j_proMail','your email')]].filter(([sel])=>!$(sel).value.trim());
+    const miss = [['#f-name',t('j_proName','your name')],['#f-lic',t('j_proLic','your license or registration number')],['#f-mail',t('j_proMail','your email')]].filter(([sel])=>!$(sel).value.trim());
     const out = $('#proout');
     if (miss.length) { out.textContent = t('j_proAdd','Add {list} to apply.').replace('{list}', miss.map(m=>m[1]).join(document.documentElement.lang==='ar' ? '، ' : ', ')); out.className = 'formout is-error'; $(miss[0][0]).focus(); return; }
     if (!okMail($('#f-mail').value.trim())) { out.textContent = t('j_errEmail1','Enter an email address like name@example.com.'); out.className = 'formout is-error'; $('#f-mail').focus(); return; }
@@ -1155,7 +1009,8 @@ label:has(.packsel){display:none!important}
     $$('.ferr').forEach(e => { e.textContent = ''; e.hidden = true; });
     syncHero();
   });
-  setCur(cur);
+  renderPacks();
+  calc();
 })();
 </script>
 </body>
