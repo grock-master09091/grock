@@ -147,18 +147,15 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 
 /* facts: short official headline figures, white, with a source link only */
 .facts{border-top:1px solid var(--line)}
-.facts-h{font-size:clamp(34px,4vw,56px);margin-bottom:clamp(28px,4vw,48px)}
-.fact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,64px) clamp(28px,4vw,56px)}
-.fact-stat{font-family:var(--display);font-weight:800;font-size:clamp(56px,8vw,92px);line-height:.9;letter-spacing:-.01em;color:var(--ink)}.fact-stat-money{letter-spacing:-.03em;white-space:normal;line-height:1.08;text-wrap:balance;overflow-wrap:normal;hyphens:manual}
-.fact-line{margin-top:12px;font-size:clamp(16px,1.4vw,19px);line-height:1.35;color:var(--ink);max-width:28ch;text-wrap:pretty}
-.fact-src{display:inline-block;margin-top:10px;font-size:14px;line-height:1.4;color:var(--mute);text-underline-offset:3px;max-width:28ch}
+.facts-h{font-size:clamp(28px,3.2vw,40px);margin-bottom:clamp(16px,2vw,24px)}
+.fact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 22px}
+.fact-stat{margin:0;font:600 24px/1.25 "Fira Sans",system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink);text-wrap:balance;max-width:36ch;font-variant-numeric:tabular-nums}
+.fact-src{display:inline-block;margin-top:4px;font-size:13px;line-height:1.35;color:var(--mute);text-underline-offset:3px;max-width:36ch;direction:inherit;text-align:start;unicode-bidi:isolate}
 .fact-src:hover{color:var(--ink)}
 @media (max-width:760px){
-  .fact-list{grid-template-columns:minmax(0,1fr);gap:22px}
-  .fact-stat{font-size:clamp(52px,15vw,80px)}
-  .fact-stat-money{font-size:clamp(44px,14.2vw,64px)}
-  .fact-line{margin-top:8px}
-  .fact-src{margin-top:8px}
+  .facts-h{margin-bottom:16px}
+  .fact-list{grid-template-columns:minmax(0,1fr);gap:18px}
+  .fact-stat{font-size:20px}
 }
 
 /* how: scroll scrub */
@@ -512,34 +509,28 @@ label:has(.packsel){display:none!important}
     <h2 data-i18n="factsH" id="facts-title" class="facts-h">Read the official figures</h2>
     <div class="fact-list">
       <div class="fact">
-        <div class="fact-stat num" dir="ltr">3,410</div>
-        <p data-i18n="lineMHCLG" class="fact-line">Accidental dwelling fires with electrical distribution as the source of ignition. England, 2025/26.</p>
-        <a href="https://assets.publishing.service.gov.uk/media/6a7c8fde154113c988fd98ae/FIRE0602.xlsx" target="_blank" rel="noopener" class="fact-src" data-i18n="srcMHCLG">MHCLG: fire statistics, table FIRE0602</a>
+        <p class="fact-stat" data-i18n="statMHCLG">3,410 Wiring &amp; fuse‑box home fires</p>
+        <a href="https://assets.publishing.service.gov.uk/media/6a7c8fde154113c988fd98ae/FIRE0602.xlsx" target="_blank" rel="noopener" class="fact-src" data-i18n="srcMHCLG">MHCLG, England 2025/26</a>
       </div>
       <div class="fact">
-        <div class="fact-stat num fact-stat-money" data-i18n="statMoney">$2.4 billion</div>
-        <p data-i18n="lineNFPAdmg" class="fact-line">Direct property damage a year from home electrical structure fires, estimated annual average. United States, 2020–2024.</p>
-        <a href="https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-electrical-fires" target="_blank" rel="noopener" class="fact-src" data-i18n="srcNFPA">NFPA: home electrical fires (research)</a>
+        <p class="fact-stat" data-i18n="statMoney">$2.4 billion Yearly electrical fire damage</p>
+        <a href="https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-electrical-fires" target="_blank" rel="noopener" class="fact-src" data-i18n="srcNFPA">NFPA, US 2020–2024 annual average</a>
       </div>
       <div class="fact">
-        <div class="fact-stat num" dir="ltr">46,652</div>
-        <p data-i18n="lineNFPA" class="fact-line">Home electrical structure fires a year, estimated annual average. United States, 2020–2024.</p>
-        <a href="https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-electrical-fires" target="_blank" rel="noopener" class="fact-src" data-i18n="srcNFPA">NFPA: home electrical fires (research)</a>
+        <p class="fact-stat" data-i18n="statNFPA">46,652 Home electrical fires a year</p>
+        <a href="https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-electrical-fires" target="_blank" rel="noopener" class="fact-src" data-i18n="srcNFPA">NFPA, US 2020–2024 annual average</a>
       </div>
       <div class="fact">
-        <div class="fact-stat num" dir="ltr">255</div>
-        <p data-i18n="lineUSFA" class="fact-line">Deaths in residential building electrical malfunction fires. United States, 2024.</p>
-        <a href="https://www.usfa.fema.gov/data-insights/nfirs/archive/residential-fires/electrical.html" target="_blank" rel="noopener" class="fact-src" data-i18n="srcUSFA">USFA: residential electrical fire trends</a>
+        <p class="fact-stat" data-i18n="statUSFA">255 Electrical home‑fire deaths</p>
+        <a href="https://www.usfa.fema.gov/data-insights/nfirs/archive/residential-fires/electrical.html" target="_blank" rel="noopener" class="fact-src" data-i18n="srcUSFA">USFA, US 2024</a>
       </div>
       <div class="fact">
-        <div class="fact-stat num" dir="ltr">1,505</div>
-        <p data-i18n="lineLFB" class="fact-line">Fires with a fuse board or consumer unit as the ignition source. London, 2014–2022 (2022 partial year).</p>
-        <a href="https://www.london-fire.gov.uk/media/7174/foi-response-69391.pdf" target="_blank" rel="noopener" class="fact-src" data-i18n="srcLFB">London Fire Brigade: fuse board fire data</a>
+        <p class="fact-stat" data-i18n="statLFB">1,505 Fuse‑board fires</p>
+        <a href="https://www.london-fire.gov.uk/media/7174/foi-response-69391.pdf" target="_blank" rel="noopener" class="fact-src" data-i18n="srcLFB">London Fire Brigade, London 2014–2022 (2022 partial)</a>
       </div>
       <div class="fact">
-        <div class="fact-stat num" dir="ltr">4,451</div>
-        <p data-i18n="lineIL" class="fact-line">Investigated fires attributed to electrical failure. Israel, 2020–2022 (all fire types investigated).</p>
-        <a href="https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.07-75A/2024.07-75A-203-Fire.pdf" target="_blank" rel="noopener" class="fact-src" data-i18n="srcIL">State Comptroller of Israel: fire and rescue report</a>
+        <p class="fact-stat" data-i18n="statIL">4,451 Fires from electrical failure</p>
+        <a href="https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.07-75A/2024.07-75A-203-Fire.pdf" target="_blank" rel="noopener" class="fact-src" data-i18n="srcIL">State Comptroller of Israel, investigated fires 2020–2022</a>
       </div>
     </div>
   </div>
