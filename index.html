@@ -490,9 +490,9 @@ label:has(.packsel){display:none!important}
       </div>
     </div>
     <ol class="wrap how-steps" style="list-style:none">
-      <li><figure><img data-i18n-attr="alt:alt1" src="media/step-1.jpg" alt="The grey electrical panel with its door open and the narrow red Last Spark device fitted on the DIN rail beside the breakers (AI simulation)" width="432" height="720" loading="lazy"></figure><span data-i18n="step1" class="step-n">Step 1</span><h3 data-i18n="s1h">Your electrician fits it inside the panel.</h3><p data-i18n="howS1p">Clipped onto the DIN rail next to your breakers.</p></li>
-      <li><figure><img data-i18n-attr="alt:alt2" src="media/step-2.jpg" alt="Sparks and a low flame inside the open electrical panel, beside the narrow red Last Spark device on the DIN rail (AI simulation)" width="432" height="720" loading="lazy"></figure><span data-i18n="step2" class="step-n">Step 2</span><h3 data-i18n="s2h">It needs no app.</h3><p data-i18n-html="howS2p">When the device or its blue thermal leads reach their activation point (<span data-activation-c>170°C</span>), it triggers by itself. Nobody has to be awake.</p></li>
-      <li><figure><img data-i18n-attr="alt:alt3" src="media/step-3.jpg" alt="Haze inside an open electrical panel, the Last Spark module on the DIN rail, no flame (AI simulation)" width="432" height="720" loading="lazy"></figure><span data-i18n="step3" class="step-n">Step 3</span><h3 data-i18n="s3h">It stays there, ready for the worst night.</h3><p data-i18n="s3p">Designed to release its agent inside the closed panel when heat builds up.</p></li>
+      <li><figure><img data-i18n-attr="alt:alt1" src="media/step-1.jpg" alt="The grey electrical panel with its door open and the narrow red Last Spark device fitted on the DIN rail beside the breakers" width="432" height="720" loading="lazy"></figure><span data-i18n="step1" class="step-n">Step 1</span><h3 data-i18n="s1h">Your electrician fits it inside the panel.</h3><p data-i18n="howS1p">Clipped onto the DIN rail next to your breakers.</p></li>
+      <li><figure><img data-i18n-attr="alt:alt2" src="media/step-2.jpg" alt="Sparks and a low flame inside the open electrical panel, beside the narrow red Last Spark device on the DIN rail" width="432" height="720" loading="lazy"></figure><span data-i18n="step2" class="step-n">Step 2</span><h3 data-i18n="s2h">It needs no app.</h3><p data-i18n-html="howS2p">When the device or its blue thermal leads reach their activation point (<span data-activation-c>170°C</span>), it triggers by itself. Nobody has to be awake.</p></li>
+      <li><figure><img data-i18n-attr="alt:alt3" src="media/step-3.jpg" alt="Haze inside an open electrical panel, the Last Spark module on the DIN rail, no flame" width="432" height="720" loading="lazy"></figure><span data-i18n="step3" class="step-n">Step 3</span><h3 data-i18n="s3h">It stays there, ready for the worst night.</h3><p data-i18n="s3p">Designed to release its agent inside the closed panel when heat builds up.</p></li>
     </ol>
   </div>
 </section>
@@ -711,7 +711,7 @@ label:has(.packsel){display:none!important}
       <div><h4 data-i18n="footProduct">Product</h4><a data-i18n="nav_how" href="#how">How it works</a><a data-i18n="nav_wait" href="#shop">Waitlist</a><a data-i18n="nav_faq" href="#faq">FAQ</a></div>
       <div><h4 data-i18n="polH">Policies</h4><a data-i18n="shipping" href="#shipping">Shipping</a><a data-i18n="returns" href="#returns">Returns</a><a data-i18n="privacyShort" href="privacy.html">Privacy</a><a data-i18n="terms" href="#terms">Terms</a><a data-i18n="safety" href="#safety">Safety notice</a></div>
     </div>
-    <div class="fine"><span>© <span id="yr">2026</span> Last Spark</span><span data-i18n="footFine">All videos on this site are AI simulations or product renders, not recordings of real tests.</span></div>
+    <div class="fine"><span>© <span id="yr">2026</span> Last Spark</span><span data-i18n="footFine">All videos on this site are product renders, not recordings of real tests.</span></div>
   </div>
 </footer>
 
@@ -745,7 +745,7 @@ label:has(.packsel){display:none!important}
 <script>
 (() => {
   /* ===== EDIT ME ===== */
-  const LAUNCH_PRICE = 39.90;          // planned launch price in USD. Not yet confirmed by the owner. Change this one number.
+  const LAUNCH_PRICE = 39.90;          // launch price in USD, excluding shipping. Change this one number.
   // Which link brought the visitor (utm_source / utm_campaign / utm_content), kept for the session.
   function lsUtm() {
     try {
@@ -756,12 +756,12 @@ label:has(.packsel){display:none!important}
   }
   lsUtm();
   const WAITLIST_ENDPOINT = '';        // Formspree or Getform URL, e.g. 'https://formspree.io/f/xxxx'. Leave empty to disable submissions.
-  // One product: the DIN-rail module. Waitlist only, so the price is shown as planned.
+  // One product: the DIN-rail module. Waitlist only; price is shown excluding shipping. No checkout.
   const PRODUCTS = [
     {id:'unit', name:'Last Spark', units:1, price:LAUNCH_PRICE, sub:'One unit'}
   ];
   const TRADE_LIVE = false;           // trade pricing not approved yet: table and calculator stay hidden
-  const SHOW_ACTIVATION_TEMP = true;  // SWITCH. true: copy and counter show the number (ACTIVATION_C). false: every visible "170°C" becomes "a high temperature" (translated) and the counter ends at a label instead of the number. The 170°C decision is still open.
+  const SHOW_ACTIVATION_TEMP = true;  // SWITCH. true: copy and counter show the number (ACTIVATION_C). false: every visible "170°C" becomes "a high temperature" (translated) and the counter ends at a label instead of the number. The 170°C figure is approved.
   const ACTIVATION_C = 170;           // confirmed activation temperature, °C. Scroll counter, stop point and meter all read this.
   const AMBIENT_C = 0;                 // counter starts at 0 before the fire and returns to 0 once it is out (owner decision, Dec 3 09:44, overrides the earlier 21).
   const HOT_ABOVE_C = 100;            // counter turns red above this
@@ -778,11 +778,11 @@ label:has(.packsel){display:none!important}
   const actTxt = cap => SHOW_ACTIVATION_TEMP ? ACTIVATION_C + '°C' : (cap ? t('j_highTempCap','High temperature') : t('j_highTemp','a high temperature'));
   const paintAct = () => $$('[data-activation-c]').forEach(el => el.textContent = actTxt(el.getAttribute('data-activation-c') === 'cap'));
   paintAct();
-  // LAUNCH_PRICE is deliberately NOT rendered anywhere for now (team manager, until the owner approves the price).
+  const launchPriceTxt = () => t('j_priceShip', '${price} + shipping').replace('${price}', '$' + LAUNCH_PRICE.toFixed(2));
   $('#yr').textContent = new Date().getFullYear();
   const store = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 
-  // price (planned launch price is in USD)
+  // price (launch price is in USD, excluding shipping)
   const fmtCur = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n);
   const fmt = fmtCur;
   const price = p => p.price;
@@ -800,6 +800,8 @@ label:has(.packsel){display:none!important}
         <h3 id="pk-${p.id}">${p.name}</h3>
         <p class="pack-sub">${t('j_oneUnit', p.sub)}</p>
         ${rail(p.units)}
+        <div class="price num">${fmtCur(p.price)}</div>
+        <p class="per">${t('j_plusShip','+ shipping')}</p>
         <p class="per">${t('j_device1','1 device')}</p>
         <button class="btn btn-dark" type="button" data-reserve="${p.id}">${t('join','Join the waitlist')}<span class="sr">: ${p.name}</span></button>
         <p class="preorder">${t('preorder','<b>No payment now.</b> We\'ll email you about the launch.')}</p>
@@ -814,7 +816,7 @@ label:has(.packsel){display:none!important}
   // waitlist dialog
   let lastFocus = null;
   const drawer = $('#drawer'), scrim = $('#scrim');
-  const showPick = id => { const p = PRODUCTS.find(x=>x.id===id); $('#dlgpick').innerHTML = p ? `<b>${p.name}</b><span>${t('j_oneUnit', p.sub)}</span>` : ''; };
+  const showPick = id => { const p = PRODUCTS.find(x=>x.id===id); $('#dlgpick').innerHTML = p ? `<b>${p.name}</b><span>${t('j_oneUnit', p.sub)}, ${launchPriceTxt()}</span>` : ''; };
   let lastPick = '';
   const openDlg = id => {
     lastFocus = document.activeElement; lastPick = id;
