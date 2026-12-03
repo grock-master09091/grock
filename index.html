@@ -529,7 +529,7 @@ label:has(.packsel){display:none!important}
   <div class="how-track" id="howtrack">
     <div class="how-stage" aria-hidden="true">
       <div class="stage-temp">
-        <div class="temp" id="temp">0°</div>
+        <div class="temp" id="temp">21°</div>
         <div class="meter"><i id="meter"></i></div>
       </div>
       <div class="stage-film">
@@ -854,7 +854,7 @@ label:has(.packsel){display:none!important}
   };
   const TRADE_LIVE = false;           // trade pricing not approved yet: table and calculator stay hidden
   const ACTIVATION_C = 170;           // confirmed activation temperature, °C. Scroll counter, stop point and meter all read this.
-  const AMBIENT_C = 0;                // counter value before the fire and after it is out. Switch to 21 for room temperature (owner undecided).
+  const AMBIENT_C = 21;                // room temperature before the fire and after it is out (owner decision, Dec 3).
   const HOT_ABOVE_C = 100;            // counter turns red above this
   // Timeline of media/scrub-hiw.mp4, seconds (from the video's timestamps)
   const HIW = { doorOpen: 2.3, activation: 5.7, fireOut: 7.5 };  // seconds on media/scrub-hiw.mp4 (10.40s test-quality clip)
