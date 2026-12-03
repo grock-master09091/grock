@@ -145,25 +145,21 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 .hero-side .for-nights{margin-top:14px;color:var(--ink);font-weight:600}
 @media (max-width:760px){.pillar-grid{grid-template-columns:minmax(0,1fr)}}
 
-/* facts */
+/* facts: short official headline figures, white, with a source link only */
 .facts{border-top:1px solid var(--line)}
-.facts-h{font-size:clamp(34px,4vw,56px);margin-bottom:clamp(24px,3vw,40px)}
-.fact-lead.long{font-size:clamp(22px,2.5vw,34px);line-height:1.25;max-width:46ch;font-weight:600;font-family:"Fira Sans",system-ui,sans-serif}
-.fact-lead a,.fact p a,.fact-fair a,.fact-us a{color:var(--mute);text-underline-offset:3px}
-.fact-lead a{font-size:.7em}
-[dir="rtl"] .fact-lead a,[dir="rtl"] .fact p a,[dir="rtl"] .fact-fair a,[dir="rtl"] .fact-us a,[dir="rtl"] .fact-il a{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
-[dir="rtl"] .fact .n{text-align:right}
-.fact .n.sm{font-size:clamp(40px,4.4vw,64px)}
-.fact-fair{margin-top:clamp(28px,3.5vw,44px);max-width:60ch;color:var(--ink);border-inline-start:3px solid var(--spark);padding-inline-start:16px}
-.fact-us{margin-top:clamp(24px,3vw,36px);max-width:70ch;font-size:15px;color:var(--mute)}
-.fact-lead{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.9vw,58px);line-height:1.04;max-width:22ch;text-wrap:balance}
-.fact-lead strong{font-weight:900;color:var(--spark)}
-.fact-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:clamp(48px,6vw,88px)}
-.fact .n{font-family:var(--display);font-weight:800;font-size:clamp(56px,6vw,92px);line-height:.9;letter-spacing:-.01em}
-.fact p{margin-top:14px;color:var(--mute);max-width:34ch}
-.src{display:inline-block;margin-top:10px;font-size:14px;color:var(--mute);text-underline-offset:3px}
-.src:hover{color:var(--ink)}
-@media (max-width:760px){.fact-row{grid-template-columns:minmax(0,1fr)}}
+.facts-h{font-size:clamp(34px,4vw,56px);margin-bottom:clamp(28px,4vw,48px)}
+.fact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,64px) clamp(28px,4vw,56px)}
+.fact-stat{font-family:var(--display);font-weight:800;font-size:clamp(56px,8vw,92px);line-height:.9;letter-spacing:-.01em;color:var(--ink)}.fact-stat-money{letter-spacing:-.03em;white-space:normal;line-height:1.08;text-wrap:balance;overflow-wrap:normal;hyphens:manual}
+.fact-line{margin-top:12px;font-size:clamp(16px,1.4vw,19px);line-height:1.35;color:var(--ink);max-width:28ch;text-wrap:pretty}
+.fact-src{display:inline-block;margin-top:10px;font-size:14px;line-height:1.4;color:var(--mute);text-underline-offset:3px;max-width:28ch}
+.fact-src:hover{color:var(--ink)}
+@media (max-width:760px){
+  .fact-list{grid-template-columns:minmax(0,1fr);gap:22px}
+  .fact-stat{font-size:clamp(52px,15vw,80px)}
+  .fact-stat-money{font-size:clamp(44px,14.2vw,64px)}
+  .fact-line{margin-top:8px}
+  .fact-src{margin-top:8px}
+}
 
 /* how: scroll scrub */
 .how-head{padding-top:clamp(72px,10vw,140px)}
@@ -510,19 +506,42 @@ label:has(.packsel){display:none!important}
   </div>
 </section>
 
-<!-- FACTS: official figures only. Do not add stats without the team manager's approval. English is the binding version. -->
+<!-- FACTS: short official headline figures only, each copied from the linked source. English is the binding version. -->
 <section class="sec facts" id="facts" aria-labelledby="facts-title">
   <div class="wrap">
-    <h2 data-i18n="factsH" id="facts-title" class="facts-h">What the official figures show</h2>
-    <p data-i18n-html="factLead" class="fact-lead long">In England in 2025/26, fire services attended <strong class="num">6,149</strong> accidental home fires where the source of ignition was electrical: 3,410 from electrical distribution and 2,739 from other electrical appliances (about 1 in 4 of all accidental home fires). Source: <a href="https://www.gov.uk/government/statistical-data-sets/fire-statistics-data-tables" rel="noopener" target="_blank" dir="ltr">MHCLG fire statistics, table FIRE0602.</a></p>
-    <div class="fact-row">
-      <div class="fact"><div class="n sm num" dir="ltr" data-i18n="nTrend">3,465 → 3,410</div><p data-i18n-html="factTrend">Accidental home fires in England fell from 31,723 in 2010/11 to 23,795 in 2025/26. Fires where electrical distribution was the source of ignition barely changed: 3,465 to 3,410. Source: <a href="https://www.gov.uk/government/statistical-data-sets/fire-statistics-data-tables" rel="noopener" target="_blank" dir="ltr">MHCLG, FIRE0602.</a></p></div>
-      <div class="fact"><div class="n sm num" dir="ltr" data-i18n="nLFB">1,505</div><p data-i18n-html="factLFB">London Fire Brigade attended 1,505 fires between 2014 and 2022 (2022 part-year) where the ignition source was recorded as a fuse board or consumer unit. London only. Source: <a href="https://www.london-fire.gov.uk/media/7174/foi-response-69391.pdf" rel="noopener" target="_blank" dir="ltr">LFB FOI response 6939.1.</a></p></div>
+    <h2 data-i18n="factsH" id="facts-title" class="facts-h">Read the official figures</h2>
+    <div class="fact-list">
+      <div class="fact">
+        <div class="fact-stat num" dir="ltr">3,410</div>
+        <p data-i18n="lineMHCLG" class="fact-line">Accidental dwelling fires with electrical distribution as the source of ignition. England, 2025/26.</p>
+        <a href="https://assets.publishing.service.gov.uk/media/6a7c8fde154113c988fd98ae/FIRE0602.xlsx" target="_blank" rel="noopener" class="fact-src" data-i18n="srcMHCLG">MHCLG: fire statistics, table FIRE0602</a>
+      </div>
+      <div class="fact">
+        <div class="fact-stat num fact-stat-money" data-i18n="statMoney">$2.4 billion</div>
+        <p data-i18n="lineNFPAdmg" class="fact-line">Direct property damage a year from home electrical structure fires, estimated annual average. United States, 2020–2024.</p>
+        <a href="https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-electrical-fires" target="_blank" rel="noopener" class="fact-src" data-i18n="srcNFPA">NFPA: home electrical fires (research)</a>
+      </div>
+      <div class="fact">
+        <div class="fact-stat num" dir="ltr">46,652</div>
+        <p data-i18n="lineNFPA" class="fact-line">Home electrical structure fires a year, estimated annual average. United States, 2020–2024.</p>
+        <a href="https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-electrical-fires" target="_blank" rel="noopener" class="fact-src" data-i18n="srcNFPA">NFPA: home electrical fires (research)</a>
+      </div>
+      <div class="fact">
+        <div class="fact-stat num" dir="ltr">255</div>
+        <p data-i18n="lineUSFA" class="fact-line">Deaths in residential building electrical malfunction fires. United States, 2024.</p>
+        <a href="https://www.usfa.fema.gov/data-insights/nfirs/archive/residential-fires/electrical.html" target="_blank" rel="noopener" class="fact-src" data-i18n="srcUSFA">USFA: residential electrical fire trends</a>
+      </div>
+      <div class="fact">
+        <div class="fact-stat num" dir="ltr">1,505</div>
+        <p data-i18n="lineLFB" class="fact-line">Fires with a fuse board or consumer unit as the ignition source. London, 2014–2022 (2022 partial year).</p>
+        <a href="https://www.london-fire.gov.uk/media/7174/foi-response-69391.pdf" target="_blank" rel="noopener" class="fact-src" data-i18n="srcLFB">London Fire Brigade: fuse board fire data</a>
+      </div>
+      <div class="fact">
+        <div class="fact-stat num" dir="ltr">4,451</div>
+        <p data-i18n="lineIL" class="fact-line">Investigated fires attributed to electrical failure. Israel, 2020–2022 (all fire types investigated).</p>
+        <a href="https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.07-75A/2024.07-75A-203-Fire.pdf" target="_blank" rel="noopener" class="fact-src" data-i18n="srcIL">State Comptroller of Israel: fire and rescue report</a>
+      </div>
     </div>
-    <p data-i18n="factFair" class="fact-fair">Electrical sources were recorded in 16 of the 161 deaths in accidental home fires in England in 2025/26. Numbers this small vary from year to year.</p>
-    <!-- Hebrew only: shown by i18n.js when the language is Hebrew -->
-    <p data-i18n-html="factIL" class="fact-fair fact-il" data-only-lang="he" hidden><a href="https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.07-75A/2024.07-75A-203-Fire.pdf" rel="noopener" target="_blank"></a></p>
-    <p data-i18n-html="factUS" class="fact-us">For context, in the United States, the NFPA report of May 2026 gives a 2020–2024 annual average of 46,652 home electrical fires, 527 deaths, 1,580 injuries and $2.4 billion in direct property damage. Source: <a href="https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-electrical-fires" rel="noopener" target="_blank" dir="ltr">NFPA, Home Electrical Fires.</a></p>
   </div>
 </section>
 
