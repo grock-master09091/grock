@@ -573,9 +573,9 @@ label:has(.packsel){display:none!important}
     </div>
     <div>
       <h2 id="device-title">Small enough to sit beside your breakers.</h2>
-      <p class="lede" style="margin-top:20px">One red module. Dimensions [TBC]. It needs free space on the DIN rail in the consumer unit. It does nothing at all until the one night it has to.</p>
+      <p class="lede" style="margin-top:20px">One red module. It takes one DIN module of space on the DIN rail in the consumer unit. It does nothing at all until the one night it has to.</p>
       <dl class="specs">
-        <div><dt>[TBC]</dt><dd>Dimensions [TBC]. Needs free space on the rail in the consumer unit</dd></div>
+        <div><dt>1 DIN module</dt><dd>Takes one module of free space on the DIN rail in the consumer unit</dd></div>
         <div><dt>35 mm</dt><dd>Clips onto any standard DIN rail</dd></div>
         <div><dt><span data-activation-c>170°C</span></dt><dd>Activation temperature. Triggers by itself, at the device or along its leads</dd></div>
         <div><dt>0 W</dt><dd>No power, no batteries, no app</dd></div>
@@ -779,7 +779,7 @@ label:has(.packsel){display:none!important}
       <details data-market="us"><summary>Do I need an electrician to fit it?</summary><p>Panel patches go inside the breaker panel, and opening the cover can expose live parts, so we recommend a qualified electrician fits them.</p></details>
       <details data-market="uk"><summary>How long does it last?</summary><p>Service life is to be confirmed from the supplier's spec [TBC]. We confirm the exact figure against the test report before launch.</p></details>
       <details data-market="us"><summary>How long does it last?</summary><p>Service life is to be confirmed from the supplier's spec [TBC]. Write the fitting date on the label and replace them after the rated life, or after they have activated.</p></details>
-      <details data-market="uk"><summary>Will it fit my consumer unit?</summary><p>It needs free space on the DIN rail. Dimensions [TBC]. Check that your consumer unit has free space on the rail before you join the waitlist, or ask your electrician.</p></details>
+      <details data-market="uk"><summary>Will it fit my consumer unit?</summary><p>It takes one DIN module of space on the rail. Check that your consumer unit has one free space on the rail before you join the waitlist, or ask your electrician.</p></details>
       <details><summary>Will it damage my electrics?</summary><p>It's designed for electrical enclosures. After any activation, have an electrician inspect the panel before turning the power back on.</p></details>
       <details data-market="uk"><summary>Is it certified?</summary><p>[TBC] pending supplier documentation. [TBC: pending owner decision] We only sell units backed by a fire test report from an accredited lab. We'll list the lab and report number here once it's verified.</p></details>
       <details data-market="us"><summary>Is it certified? Is it UL listed?</summary><p>[TBC] pending supplier documentation. [TBC: pending owner decision] We only sell patches backed by a fire test report from an accredited lab, and we'll list the lab and report number here before launch.</p></details>
@@ -881,6 +881,15 @@ label:has(.packsel){display:none!important}
 (() => {
   /* ===== EDIT ME ===== */
   const LAUNCH_PRICE = 39.90;          // planned launch price in USD. Not yet confirmed by the owner. Change this one number.
+  // Which link brought the visitor (utm_source / utm_campaign / utm_content), kept for the session.
+  function lsUtm() {
+    try {
+      const q = new URLSearchParams(location.search), keys = ['utm_source','utm_medium','utm_campaign','utm_content'];
+      if (keys.some(k => q.get(k))) sessionStorage.setItem('ls_utm', keys.map(k => q.get(k) || '').join('|'));
+      return sessionStorage.getItem('ls_utm') || 'direct';
+    } catch (e) { return 'unknown'; }
+  }
+  lsUtm();
   const WAITLIST_ENDPOINT = '';        // Formspree or Getform URL, e.g. 'https://formspree.io/f/xxxx'. Leave empty to disable submissions.
   // US = microcapsule patch kits. UK = DIN-rail device.
   const CATALOG = {
@@ -1028,6 +1037,7 @@ label:has(.packsel){display:none!important}
             email,
             country: (country && country.value) || '',
             consent: 'yes',
+            source: lsUtm(),
             timestamp: new Date().toISOString()
           })
         });
