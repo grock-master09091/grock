@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Last Spark | Automatic fire suppression for your electrical panel</title>
-<meta name="description" content="Protect the one place you never look. An automatic fire extinguisher that sits inside your electrical panel. No power. No wiring. No app. Join the waitlist.">
+<meta name="description" content="Protect the one place you never look. An automatic fire extinguisher that sits inside your electrical panel. No power. No app. Join the waitlist.">
 <meta name="theme-color" content="#131315">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff" href="fonts/anton.woff" crossorigin>
@@ -261,15 +261,29 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 .pack .preorder{margin-top:12px;font-size:13px}
 .waitlist{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--a-line)}
 .waitlist h3{font-size:clamp(28px,2.6vw,38px);font-weight:800}
-.wl-form{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) auto;gap:10px}
+.wl-form{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px 12px;align-items:end}
 .field{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.field .opt{opacity:.7;font-weight:400}
 .light .field{color:var(--a-mute)}
 input,select,textarea{font:16px "Fira Sans",sans-serif;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--graphite);color:var(--ink);padding:0 16px;width:100%}
 .light input,.light select{background:#fff;border-color:#bfbab1;color:var(--a-ink)}
 input::placeholder{color:#8a867f}
+input[aria-invalid="true"],select[aria-invalid="true"],.consent:has(input[aria-invalid="true"]){outline:2px solid #e25d4a;outline-offset:2px;border-radius:14px}
+.ferr{font-size:13px;color:#e25d4a;min-height:0}
+.ferr[hidden]{display:none}
+.consent{grid-column:1/-1;display:flex;align-items:flex-start;gap:12px;font-size:15px;line-height:1.45;color:var(--ink);margin-top:6px}
+.light .consent{color:var(--a-ink)}
+.consent input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--spark);padding:0;border-radius:4px}
+.form-note{margin-top:12px;font-size:14px;color:var(--mute)}
+.form-note a{color:var(--spark-text);text-decoration:underline}
+.light .form-note a{color:var(--spark-text)}
 .formout{min-height:1.5em;margin-top:10px;font-size:15px}
+.formout.is-ok{color:#2e7a46}
+.light .formout.is-ok{color:#1f5d34}
+.formout.is-error,.formout.is-unavailable{color:#e25d4a}
+.price-kicker{font-size:14px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--a-mute);margin:8px 0 6px}
 @media (max-width:900px){.packs{grid-template-columns:minmax(0,1fr)}.waitlist{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:1100px){.wl-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wl-form label:first-child{grid-column:1/-1}}
+@media (max-width:1100px){.wl-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wl-form .field:first-child{grid-column:1/-1}}
 @media (max-width:560px){.wl-form{grid-template-columns:minmax(0,1fr)}}
 
 /* waitlist dialog (slides in from the right) */
@@ -401,7 +415,7 @@ label:has(.packsel){display:none!important}
       <a href="#how" data-market="uk">How it works</a>
       <a href="#patch" data-market="us">How it works</a>
       <a href="#films">Films</a>
-      <a href="#shop">Shop</a>
+      <a href="#shop">Waitlist</a>
       <a href="#landlords" data-market="uk">Landlords</a>
       <a href="#pro">For electricians</a>
       <a href="#faq">FAQ</a>
@@ -434,7 +448,7 @@ label:has(.packsel){display:none!important}
       <button type="button" class="pause" id="heropause" aria-label="Pause video"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg></button>
     </div>
     <div class="hero-side">
-      <p>An automatic fire extinguisher that sits inside your electrical panel. No power. No wiring. No app.</p>
+      <p>An automatic fire extinguisher that sits inside your electrical panel. No power. No app.</p>
       <p class="for-nights">For the nights everyone’s asleep.</p>
     </div>
     <div class="hero-act">
@@ -442,7 +456,7 @@ label:has(.packsel){display:none!important}
         <button type="button" class="btn btn-fire" data-reserve="">Join the waitlist</button>
         <a class="btn btn-line" href="#pro">For electricians</a>
       </div>
-      <p class="preorder"><b>No payment now.</b> We'll email you first when pre-orders open.</p>
+      <p class="preorder"><b>No payment now.</b> We'll email you about the launch.</p>
     </div>
   </div>
 </section>
@@ -452,10 +466,10 @@ label:has(.packsel){display:none!important}
   <div class="wrap">
     <h2 id="pillars-title" class="sr">Why Last Spark</h2>
     <div class="pillar-grid">
-      <div class="pillar"><span class="k">1</span><h3>Works on its own.</h3><p>No power, no wiring, no app.</p></div>
+      <div class="pillar"><span class="k">1</span><h3>Works on its own.</h3><p>No power, no app.</p></div>
       <div class="pillar"><span class="k">2</span><h3>Sits inside your electrical panel, right where it matters.</h3><p>Fitted by your electrician.</p></div>
-      <div class="pillar" data-market="uk"><span class="k">3</span><h3>$39.90 for peace of mind at home, even when no one’s there.</h3><p>One DIN-rail module. No payment now.</p></div>
-      <div class="pillar" data-market="us"><span class="k">3</span><h3>Peace of mind at home, even when no one’s there.</h3><p>US patch: Price TBC.</p></div>
+      <div class="pillar" data-market="uk"><span class="k">3</span><h3>Peace of mind at home, even when no one’s there.</h3><p><span data-launch-price>Planned launch price $39.90</span>. One DIN-rail module. No payment now.</p></div>
+      <div class="pillar" data-market="us"><span class="k">3</span><h3>Peace of mind at home, even when no one’s there.</h3><p>US patch: Price TBC. No payment now.</p></div>
     </div>
     <div class="aud">
       <div><b>Parents and homeowners</b><p>For the nights everyone’s asleep.</p></div>
@@ -507,7 +521,7 @@ label:has(.packsel){display:none!important}
       <dl class="specs">
         <div><dt><span data-activation-c>170°C</span></dt><dd>Activation temperature</dd></div>
         <div><dt>[TBC]</dt><dd>Coverage and panel size: to be confirmed from the supplier's spec</dd></div>
-        <div><dt>0 W</dt><dd>No power, no wiring, no batteries, no app</dd></div>
+        <div><dt>0 W</dt><dd>No power, no batteries, no app</dd></div>
         <div><dt>[TBC]</dt><dd>Service life: to be confirmed from the supplier's spec. Write the fitting date on the label</dd></div>
       </dl>
       <ol class="patch-steps">
@@ -515,7 +529,7 @@ label:has(.packsel){display:none!important}
         <li><span class="k">2</span><div><b>It needs no power or app.</b><span>Microcapsules of a clean extinguishing agent are sealed in the patch.</span></div></li>
         <li><span class="k">3</span><div><b>It stays there, ready for the worst night.</b><span>Designed to release its extinguishing agent inside the closed panel when heat builds up.</span></div></li>
       </ol>
-      <p class="small device-notes">Specifications follow the manufacturer's data. We confirm them against the first batch's lab test report before we ship. Works only in a closed enclosure, as an extra layer on top of breakers and smoke alarms.</p>
+      <p class="small device-notes">Specifications follow the manufacturer's data. We confirm them against the first batch's lab test report before launch. Works only in a closed enclosure, as an extra layer on top of breakers and smoke alarms.</p>
     </div>
   </div>
 </section>
@@ -546,7 +560,7 @@ label:has(.packsel){display:none!important}
     <ol class="wrap how-steps" style="list-style:none">
       <li><figure><span class="tag-sim">AI simulation</span><img src="media/step-1.jpg" alt="The grey electrical panel with its door open and the narrow red Last Spark device fitted on the DIN rail beside the breakers (AI simulation)" width="432" height="720" loading="lazy"></figure><span class="step-n">Step 1</span><h3>Your electrician fits it inside the panel.</h3><p>Clipped onto the DIN rail next to your breakers.</p></li>
       <li><figure><span class="tag-sim">AI simulation</span><img src="media/step-2.jpg" alt="Sparks and a low flame inside the open electrical panel, beside the narrow red Last Spark device on the DIN rail (AI simulation)" width="432" height="720" loading="lazy"></figure><span class="step-n">Step 2</span><h3>It needs no power or app.</h3><p>No batteries either. When the device or its blue thermal leads reach their activation point (<span data-activation-c>170°C</span>), it triggers by itself. Nobody has to be awake.</p></li>
-      <li><figure><span class="tag-sim">AI simulation</span><img src="media/step-3.jpg" alt="The electrical panel filled with a white extinguishing fog, with no flame visible (AI simulation)" width="432" height="720" loading="lazy"></figure><span class="step-n">Step 3</span><h3>It stays there, ready for the worst night.</h3><p>Designed to release its extinguishing agent inside the closed panel when heat builds up.</p></li>
+      <li><figure><span class="tag-sim">AI simulation</span><img src="media/step-3.jpg" alt="White extinguishing fog filling an open electrical panel, with the box frame still visible and no flame (AI simulation)" width="432" height="720" loading="lazy"></figure><span class="step-n">Step 3</span><h3>It stays there, ready for the worst night.</h3><p>Designed to release its extinguishing agent inside the closed panel when heat builds up.</p></li>
     </ol>
   </div>
 </section>
@@ -564,10 +578,10 @@ label:has(.packsel){display:none!important}
         <div><dt>[TBC]</dt><dd>Dimensions [TBC]. Needs free space on the rail in the consumer unit</dd></div>
         <div><dt>35 mm</dt><dd>Clips onto any standard DIN rail</dd></div>
         <div><dt><span data-activation-c>170°C</span></dt><dd>Activation temperature. Triggers by itself, at the device or along its leads</dd></div>
-        <div><dt>0 W</dt><dd>No power, no wiring, no batteries, no app</dd></div>
+        <div><dt>0 W</dt><dd>No power, no batteries, no app</dd></div>
         <div><dt>[TBC]</dt><dd>Service life: to be confirmed from the supplier's spec, no maintenance</dd></div>
       </dl>
-      <p class="small device-notes">Activation temperature is <span data-activation-c>170°C</span>. Service life follows the manufacturer's specification. We confirm both against the first batch's lab test report [TBC] before we ship.</p>
+      <p class="small device-notes">Activation temperature is <span data-activation-c>170°C</span>. Service life follows the manufacturer's specification. We confirm both against the first batch's lab test report [TBC] before launch.</p>
     </div>
   </div>
 </section>
@@ -643,31 +657,44 @@ label:has(.packsel){display:none!important}
       <div>
         <p class="shop-market" data-market="us">United States</p>
         <p class="shop-market" data-market="uk">United Kingdom</p>
-        <h2 id="shop-title">Reserve your spot.</h2>
-        <p class="lede" style="margin-top:20px" data-market="us">Join the waitlist and you'll hear before anyone else when pre-orders open.</p>
-        <p class="lede" style="margin-top:20px" data-market="uk">Join the waitlist and you'll hear before anyone else when pre-orders open.</p>
+        <h2 id="shop-title">Join the waitlist.</h2>
+        <p class="lede" style="margin-top:20px" data-market="us">No payment now. We'll email you about the launch, and nothing else.</p>
+        <p class="lede" style="margin-top:20px" data-market="uk">No payment now. We'll email you about the launch, and nothing else.</p>
       </div>
-      <p class="preorder"><b>No payment now.</b> We'll email you first when pre-orders open.</p>
+      <p class="preorder"><b>No payment now.</b> We'll email you about the launch.</p>
     </div>
-    <!-- SHOPIFY (later, when pre-orders open): each .pack button has data-reserve="id" and opens the waitlist
-         dialog. To sell, replace that button with the Shopify Buy Button embed for the matching product
-         (or ui.createComponent('product', {id})) and drop the dialog. Prices live in PRODUCTS in the script. -->
+    <!-- Pack cards open the waitlist dialog. Prices come from LAUNCH_PRICE in the script. -->
     <div class="packs" id="packs" style="grid-template-columns:minmax(0,420px)"></div>
     <p class="small" style="margin-top:18px" id="gbpnote" hidden>GBP price to be confirmed.</p>
 
     <div class="waitlist" id="waitlist">
       <div>
-        <h3>Join the waitlist.</h3>
-        <p class="small" style="margin-top:10px">No payment now. We'll email you first when pre-orders open, and nothing else.</p>
+        <h3>Leave your email.</h3>
+        <p class="small" style="margin-top:10px">No payment now. We'll only email you about the Last Spark launch.</p>
       </div>
-      <form id="wlform" novalidate>
+      <form id="wlform" class="wl" novalidate>
         <div class="wl-form">
-          <label class="field"><span class="sr">Email address</span><input type="email" id="wl-mail" placeholder="you@example.com" autocomplete="email" required></label>
-          <label class="field"><span class="sr">Country</span><select id="wl-country"><option>United States</option><option>United Kingdom</option><option>Other</option></select></label>
-          <label class="field"><span class="sr">Product you're interested in</span><select id="wl-pack" class="packsel"></select></label>
+          <label class="field" for="wl-mail">Email address
+            <input type="email" id="wl-mail" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="wl-mail-err">
+            <span class="ferr" id="wl-mail-err" hidden></span>
+          </label>
+          <label class="field" for="wl-country">Country <span class="opt">(optional)</span>
+            <select id="wl-country" name="country" autocomplete="country-name">
+              <option value="">Country (optional)</option>
+              <option>United States</option>
+              <option>United Kingdom</option>
+              <option>Other</option>
+            </select>
+          </label>
           <button class="btn btn-dark" type="submit">Join the waitlist</button>
+          <label class="consent" for="wl-consent">
+            <input type="checkbox" id="wl-consent" name="consent" value="yes" required aria-describedby="wl-consent-err">
+            <span>I agree to receive emails from Last Spark about the launch. I can unsubscribe anytime.</span>
+          </label>
+          <span class="ferr" id="wl-consent-err" hidden></span>
         </div>
-        <p class="formout" id="wlout" aria-live="polite"></p>
+        <p class="form-note">Read our <a href="privacy.html">privacy policy</a>.</p>
+        <p class="formout" id="wlout" role="status" aria-live="polite"></p>
       </form>
     </div>
   </div>
@@ -679,7 +706,7 @@ label:has(.packsel){display:none!important}
     <div>
       <h2 id="ll-title">One less thing to worry about between tenants.</h2>
       <p class="lede" style="margin-top:20px">In England, private landlords must have the electrical installation, consumer unit included, inspected and tested at least every five years. Add Last Spark while the electrician already has the panel open.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:32px"><a class="btn btn-fire" href="#pro">Talk to us about trade</a><a class="btn btn-line" href="#shop">Reserve your spot</a></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:32px"><a class="btn btn-fire" href="#pro">Talk to us about trade</a><a class="btn btn-line" href="#shop">Join the waitlist</a></div>
       <p class="small ll-legal">Last Spark is extra protection. It does not replace an EICR or any legal requirement. Read the <a href="https://www.gov.uk/government/publications/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance/electrical-safety-standards-in-the-private-and-social-rented-sectors-guidance" rel="noopener" target="_blank">GOV.UK guidance for landlords</a>.</p>
     </div>
     <div class="cycle">
@@ -755,10 +782,10 @@ label:has(.packsel){display:none!important}
       <details data-market="uk"><summary>Will it fit my consumer unit?</summary><p>It needs free space on the DIN rail. Dimensions [TBC]. Check that your consumer unit has free space on the rail before you join the waitlist, or ask your electrician.</p></details>
       <details><summary>Will it damage my electrics?</summary><p>It's designed for electrical enclosures. After any activation, have an electrician inspect the panel before turning the power back on.</p></details>
       <details data-market="uk"><summary>Is it certified?</summary><p>[TBC] pending supplier documentation. [TBC: pending owner decision] We only sell units backed by a fire test report from an accredited lab. We'll list the lab and report number here once it's verified.</p></details>
-      <details data-market="us"><summary>Is it certified? Is it UL listed?</summary><p>[TBC] pending supplier documentation. [TBC: pending owner decision] We only sell patches backed by a fire test report from an accredited lab, and we'll list the lab and report number here before we ship.</p></details>
+      <details data-market="us"><summary>Is it certified? Is it UL listed?</summary><p>[TBC] pending supplier documentation. [TBC: pending owner decision] We only sell patches backed by a fire test report from an accredited lab, and we'll list the lab and report number here before launch.</p></details>
       <details><summary>Are the fires in your videos real?</summary><p>No. Every film on this page is an AI simulation, made to show how the device works. None of them is a recording of a real test. We'll add footage of real lab tests once our first batch has been through lab testing.</p></details>
-      <details><summary>Can I order now? Will I be charged? What about refunds?</summary><p>Not yet. Right now you're joining a waitlist, and no payment is taken. Before we open pre-orders we still need the first batch's test report verified and shipping and payment approvals in place. We're aiming for <span data-ship>Early 2027</span> and will confirm in the email we send you. Joining commits you to nothing, so there's nothing to refund. Once you place an order, our <a href="#returns">returns policy</a> applies.</p></details>
-      <details><summary>Where do you ship?</summary><p>The USA and the UK first. In the US you get the patch kit. In the UK you get the DIN-rail device. Shipping details [TBC].</p></details>
+      <details><summary>Can I buy it now? Will I be charged?</summary><p>Not yet. This is a waitlist only, and no payment is taken. Joining commits you to nothing. We'll email you about the launch.</p></details>
+      <details><summary>Where will Last Spark be available?</summary><p>We're starting with the USA and the United Kingdom. In the US, the product is a patch kit. In the UK, it's the DIN-rail device. We'll write with more detail in the waitlist email.</p></details>
       <details><summary>Does it replace my smoke alarm or breakers?</summary><p>No. Adds to your smoke alarm, doesn’t replace it. Keep your smoke alarms, breakers and RCDs, and keep testing them. Last Spark adds protection inside the box, where they can't reach.</p></details>
     </div>
   </div>
@@ -772,7 +799,7 @@ label:has(.packsel){display:none!important}
   <div class="wrap sec">
     <h2 id="final-title">For the nights everyone’s asleep.</h2>
     <div class="ctas"><button type="button" class="btn btn-fire" data-reserve="">Join the waitlist</button><a class="btn btn-line" href="#pro">For electricians</a></div>
-    <p class="preorder"><b>No payment now.</b> We'll email you first when pre-orders open.</p>
+    <p class="preorder"><b>No payment now.</b> We'll email you about the launch.</p>
   </div>
 </section>
 
@@ -781,10 +808,10 @@ label:has(.packsel){display:none!important}
   <div class="wrap">
     <h2 id="pol-title" style="font-size:clamp(36px,4vw,56px);margin-bottom:36px">Policies</h2>
     <div class="legal-grid">
-      <div id="shipping"><h3>Shipping</h3><p>Shipping details [TBC]. Full shipping policy to be published before launch.</p></div>
+      <div id="shipping"><h3>Shipping</h3><p>This waitlist does not include shipping or delivery. A shipping policy will be published if we start taking orders.</p></div>
       <div id="returns"><h3>Returns</h3><p>Placeholder. Full returns policy to be published before launch.</p></div>
-      <div id="privacy"><h3>Privacy</h3><p>Placeholder. Full privacy policy to be published before launch.</p></div>
-      <div id="terms"><h3>Terms</h3><p>Placeholder. Full terms, including waitlist and pre-order terms, to be published before launch.</p></div>
+      <div id="privacy"><h3>Privacy</h3><p>Read our <a href="privacy.html">privacy policy</a>. It covers how we use waitlist emails.</p></div>
+      <div id="terms"><h3>Terms</h3><p>Placeholder. Full terms, including the waitlist, to be published before we start taking orders.</p></div>
       <div id="safety"><h3>Safety notice</h3><p>Install by a qualified electrician only. Does not replace breakers, RCDs, smoke alarms, inspections or any legal requirement. After any discharge, have the panel inspected before restoring power.</p></div>
     </div>
   </div>
@@ -812,44 +839,56 @@ label:has(.packsel){display:none!important}
   </g>
   <path fill="#733729" d="M7012.40,2311.93 Q7078.34,2470.28 7239.82,2536.22 Q7078.34,2602.16 7012.40,2760.52 Q6946.46,2602.16 6784.99,2536.22 Q6946.46,2470.28 7012.40,2311.93 Z"/>
 </svg><p style="margin-top:14px;max-width:34ch">Automatic fire suppression for the inside of your electrical panel.</p></div>
-      <div><h4>Product</h4><a href="#how">How it works</a><a href="#films">Films</a><a href="#shop">Shop</a><a href="#faq">FAQ</a></div>
-      <div><h4>Policies</h4><a href="#shipping">Shipping</a><a href="#returns">Returns</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#safety">Safety notice</a></div>
+      <div><h4>Product</h4><a href="#how">How it works</a><a href="#films">Films</a><a href="#shop">Waitlist</a><a href="#faq">FAQ</a></div>
+      <div><h4>Policies</h4><a href="#shipping">Shipping</a><a href="#returns">Returns</a><a href="privacy.html">Privacy</a><a href="#terms">Terms</a><a href="#safety">Safety notice</a></div>
       <div><h4>Contact</h4><p>[Contact email: to be added]</p><p class="small" style="margin-top:6px">Placeholder until launch.</p><a href="#pro" style="margin-top:8px">Last Spark Pro</a><a href="#landlords">Landlords</a></div>
     </div>
     <div class="fine"><span>© <span id="yr">2026</span> Last Spark</span><span>All videos on this site are AI simulations or product renders, not recordings of real tests.</span></div>
   </div>
 </footer>
 
-<!-- WAITLIST DIALOG: opened by every [data-reserve] button. Front-end only until FORMS_LIVE. -->
+<!-- WAITLIST DIALOG: opened by every [data-reserve] button. -->
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
-  <div class="drawer-head"><h2 id="drawer-title">Reserve my spot</h2><button type="button" class="x" id="dlgclose" aria-label="Close">×</button></div>
-  <form class="drawer-body" id="dlgform" novalidate>
-    <p class="notice"><b>No payment now.</b> We'll email you first when pre-orders open.</p>
+  <div class="drawer-head"><h2 id="drawer-title">Join the waitlist</h2><button type="button" class="x" id="dlgclose" aria-label="Close">×</button></div>
+  <form class="drawer-body wl" id="dlgform" novalidate>
+    <p class="notice"><b>No payment now.</b> We'll email you about the launch.</p>
     <div id="dlgpick" class="pick"></div>
-    <label class="field">Email<input type="email" id="d-mail" autocomplete="email" required placeholder="you@example.com"></label>
-    <label class="field">WhatsApp number (optional)<input type="tel" id="d-wa" autocomplete="tel" placeholder="+1 555 000 0000"></label>
-    <label class="field">Country<select id="d-country"><option>United States</option><option>United Kingdom</option><option>Other</option></select></label>
-    <label class="field">Product you're interested in<select id="d-pack" class="packsel"></select></label>
+    <label class="field" for="d-mail">Email
+      <input type="email" id="d-mail" name="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="d-mail-err">
+      <span class="ferr" id="d-mail-err" hidden></span>
+    </label>
+    <label class="field" for="d-country">Country <span class="opt">(optional)</span>
+      <select id="d-country" name="country" autocomplete="country-name">
+        <option value="">Country (optional)</option>
+        <option>United States</option>
+        <option>United Kingdom</option>
+        <option>Other</option>
+      </select>
+    </label>
+    <label class="consent" for="d-consent">
+      <input type="checkbox" id="d-consent" name="consent" value="yes" required aria-describedby="d-consent-err">
+      <span>I agree to receive emails from Last Spark about the launch. I can unsubscribe anytime.</span>
+    </label>
+    <span class="ferr" id="d-consent-err" hidden></span>
     <button class="btn btn-fire" type="submit">Join the waitlist</button>
-    <p class="formout" id="dlgout" aria-live="polite"></p>
-    <p class="small">We'll only use your email (and WhatsApp, if you add it) to tell you about Last Spark launching. Unsubscribe any time.</p>
+    <p class="form-note">Read our <a href="privacy.html">privacy policy</a>.</p>
+    <p class="formout" id="dlgout" role="status" aria-live="polite"></p>
   </form>
 </aside>
 
 <script>
 (() => {
   /* ===== EDIT ME ===== */
-  const SHIP_DATE = 'Early 2027';     // target shown in the FAQ ("We're aiming for ...")
-  const FORMS_LIVE = false;           // set true once forms are wired to a real endpoint (see FORMS comments)
-  // SHOPIFY: map each id to a Shopify product/variant id when pre-orders open.
-  // US = microcapsule patch kits (panel patches + outlet patches). UK = DIN-rail device.
+  const LAUNCH_PRICE = 39.90;          // planned launch price in USD. Not yet confirmed by the owner. Change this one number.
+  const WAITLIST_ENDPOINT = '';        // Formspree or Getform URL, e.g. 'https://formspree.io/f/xxxx'. Leave empty to disable submissions.
+  // US = microcapsule patch kits. UK = DIN-rail device.
   const CATALOG = {
     USD: [
       {id:'us-unit', name:'Last Spark', units:1, price:null, sub:'One unit'}  // US patch price not approved
     ],
     GBP: [
-      {id:'uk-unit', name:'Last Spark', units:1, price:39.90, currency:'USD', sub:'One unit'}  // approved unit price is USD; GBP TBC
+      {id:'uk-unit', name:'Last Spark', units:1, price:LAUNCH_PRICE, currency:'USD', sub:'One unit'}
     ]
   };
   const TRADE_LIVE = false;           // trade pricing not approved yet: table and calculator stay hidden
@@ -863,8 +902,9 @@ label:has(.packsel){display:none!important}
 
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $$('[data-ship]').forEach(el => el.textContent = SHIP_DATE);
   $$('[data-activation-c]').forEach(el => el.textContent = ACTIVATION_C + '°C');
+  const launchPriceTxt = 'Planned launch price $' + LAUNCH_PRICE.toFixed(2);
+  $$('[data-launch-price]').forEach(el => el.textContent = launchPriceTxt);
   $('#yr').textContent = new Date().getFullYear();
   const store = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 
@@ -873,7 +913,7 @@ label:has(.packsel){display:none!important}
   const fmtCur = (n, c) => new Intl.NumberFormat(c==='GBP'?'en-GB':'en-US',{style:'currency',currency:c,minimumFractionDigits:n%1?2:0,maximumFractionDigits:2}).format(n);
   const fmt = n => fmtCur(n, cur);
   const price = p => p.price;
-  const priceTxt = p => p.price==null ? 'Price TBC' : fmtCur(p.price, p.currency || cur);
+  const priceTxt = p => p.price==null ? 'Price TBC' : launchPriceTxt;
   const products = () => CATALOG[cur];
   const units = p => p.units || p.panel; // per-unit price is per device (UK) or per panel patch (US)
   const patches = p => { // SVG of panel patches (big squares) and outlet patches (small)
@@ -905,18 +945,18 @@ label:has(.packsel){display:none!important}
         <h3 id="pk-${p.id}">${p.name}</h3>
         <p class="pack-sub">${p.sub}</p>
         ${cur==='USD' ? patches({panel:1,outlet:0}) : rail(p.units)}
-        <div class="price num">${priceTxt(p)}</div>
+        ${p.price==null?'':'<p class="price-kicker">Planned launch price</p>'}
+        <div class="price num">${p.price==null?'Price TBC':fmtCur(p.price, p.currency || 'USD')}</div>
         <p class="per">${perLine(p)}</p>
-        <button class="btn ${p.hot?'btn-fire':'btn-dark'}" type="button" data-reserve="${p.id}">Reserve my spot<span class="sr">: ${p.name}</span></button>
-        <p class="preorder"><b>No payment now.</b> We'll email you first when pre-orders open.</p>
+        <button class="btn ${p.hot?'btn-fire':'btn-dark'}" type="button" data-reserve="${p.id}">Join the waitlist<span class="sr">: ${p.name}</span></button>
+        <p class="preorder"><b>No payment now.</b> We'll email you about the launch.</p>
       </article>`).join('');
     if (TRADE_LIVE) $('#tradebody').innerHTML = TRADES[cur].map(t => `<tr><td class="big">${t.name}</td><td class="r num">${t.units}</td><td class="r num">${fmt(price(t))}</td><td class="r num">${fmt(+(price(t)/t.units).toFixed(2))}</td></tr>`).join('');
     $('#gbpnote').hidden = cur!=='GBP';
-    $$('.packsel').forEach(s => { const v = s.value; s.innerHTML = '<option value="">Not sure yet</option>' + products().map(p=>`<option value="${p.id}">${p.name}</option>`).join(''); if ([...s.options].some(o=>o.value===v)) s.value = v; });
     const country = cur==='GBP' ? 'United Kingdom' : 'United States';
     ['#wl-country','#d-country','#f-country'].forEach(id => { const s = $(id); if (s && !s.dataset.touched) s.value = country; });
   };
-  ['#wl-country','#d-country','#f-country'].forEach(id => $(id).addEventListener('change', e => e.target.dataset.touched = '1'));
+  ['#wl-country','#d-country','#f-country'].forEach(id => { const el=$(id); if (el) el.addEventListener('change', e => e.target.dataset.touched = '1'); });
 
   const calc = () => { if (!TRADE_LIVE) return; const box = TRADES[cur][1]; const unit = price(box)/box.units; const n = Math.max(0, +$('#c-units').value||0); const sell = Math.max(0, +$('#c-sell').value||0); const m = n*(sell-unit);
     $('#c-cost').textContent = fmt(+unit.toFixed(2)); $('#c-month').textContent = fmt(Math.round(m)); $('#c-year').textContent = fmt(Math.round(m*12)); };
@@ -924,48 +964,95 @@ label:has(.packsel){display:none!important}
   const setCur = c => { cur = CATALOG[c] ? c : 'USD'; store.set('ls-cur',cur); document.body.classList.toggle('m-us', cur==='USD'); document.body.classList.toggle('m-uk', cur==='GBP'); $$('[data-cur]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.cur===cur)); renderPacks(); calc(); };
   $$('[data-cur]').forEach(b => b.addEventListener('click', () => setCur(b.dataset.cur)));
 
-  // waitlist dialog (SHOPIFY: when pre-orders open, pack buttons become Buy Buttons instead)
+  // waitlist dialog
   let lastFocus = null;
   const drawer = $('#drawer'), scrim = $('#scrim');
-  const showPick = id => { const p = products().find(x=>x.id===id); $('#dlgpick').innerHTML = p ? `<b>${p.name}</b><span>${p.sub}, ${priceTxt(p)} at launch</span>` : ''; };
+  const showPick = id => { const p = products().find(x=>x.id===id); $('#dlgpick').innerHTML = p ? `<b>${p.name}</b><span>${p.sub}${p.price==null ? '' : ', ' + launchPriceTxt}</span>` : ''; };
   const openDlg = id => {
     lastFocus = document.activeElement;
-    $('#d-pack').value = id || ''; showPick(id); $('#dlgout').textContent = '';
+    showPick(id);
+    const out = $('#dlgout');
+    out.textContent = ''; out.className = 'formout';
     drawer.classList.add('on'); scrim.classList.add('on'); drawer.setAttribute('aria-hidden','false');
     setTimeout(()=>$('#d-mail').focus(), 60);
   };
   const closeDlg = () => { drawer.classList.remove('on'); scrim.classList.remove('on'); drawer.setAttribute('aria-hidden','true'); lastFocus && lastFocus.focus(); };
-  $('#d-pack').addEventListener('change', e => showPick(e.target.value));
   $('#dlgclose').addEventListener('click', closeDlg);
   scrim.addEventListener('click', closeDlg);
   document.addEventListener('keydown', e => {
     if (!drawer.classList.contains('on')) return;
     if (e.key==='Escape') closeDlg();
-    if (e.key==='Tab') { const f=[...drawer.querySelectorAll('button,input,select,a[href]')]; const a=f[0], z=f[f.length-1];
+    if (e.key==='Tab') { const f=[...drawer.querySelectorAll('button,input,select,textarea,a[href]')]; const a=f[0], z=f[f.length-1];
       if (e.shiftKey && document.activeElement===a){e.preventDefault();z.focus();} else if(!e.shiftKey && document.activeElement===z){e.preventDefault();a.focus();} }
   });
   document.addEventListener('click', e => { const r = e.target.closest('[data-reserve]'); if (r) openDlg(r.dataset.reserve); });
 
-  // forms (front-end only)
   const okMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-  const thanks = "You're on the list. No payment taken. We'll email you first when pre-orders open.";
-  const preview = 'The waitlist opens at launch. This preview does not send anything yet.';
-  const waitlist = (mailSel, outSel, data) => {
-    const v = $(mailSel).value.trim(), out = $(outSel);
-    if (!okMail(v)) { out.textContent = 'Enter an email address like name@example.com.'; $(mailSel).focus(); return; }
-    // FORMS: POST {email, country, pack} (data) to your email provider here, then set FORMS_LIVE = true.
-    out.textContent = FORMS_LIVE ? thanks : preview;
+  if (!WAITLIST_ENDPOINT) {
+    console.warn('Last Spark: WAITLIST_ENDPOINT is empty. Set it to your Formspree or Getform URL to collect sign-ups. Submissions are disabled until then.');
+  }
+  const setFieldError = (input, errEl, msg) => {
+    if (!input) return;
+    input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    if (errEl) { errEl.textContent = msg || ''; errEl.hidden = !msg; }
   };
-  $('#dlgform').addEventListener('submit', e => { e.preventDefault(); waitlist('#d-mail','#dlgout',{country:$('#d-country').value,pack:$('#d-pack').value,whatsapp:$('#d-wa').value.trim()}); });
-  $('#wlform').addEventListener('submit', e => { e.preventDefault(); waitlist('#wl-mail','#wlout',{country:$('#wl-country').value,pack:$('#wl-pack').value}); });
+  const bindWaitlist = form => {
+    if (!form) return;
+    const mail = form.querySelector('input[name="email"]');
+    const country = form.querySelector('select[name="country"], input[name="country"]');
+    const consent = form.querySelector('input[name="consent"]');
+    const mailErr = mail && document.getElementById(mail.getAttribute('aria-describedby') || '');
+    const consentErr = consent && document.getElementById(consent.getAttribute('aria-describedby') || '');
+    const out = form.querySelector('.formout');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      out.textContent = ''; out.className = 'formout';
+      setFieldError(mail, mailErr, '');
+      setFieldError(consent, consentErr, '');
+      let firstBad = null;
+      const email = (mail.value || '').trim();
+      if (!email) { setFieldError(mail, mailErr, 'Enter your email address.'); firstBad = firstBad || mail; }
+      else if (!okMail(email)) { setFieldError(mail, mailErr, 'Enter an email address like name@example.com.'); firstBad = firstBad || mail; }
+      if (!consent.checked) { setFieldError(consent, consentErr, 'Tick the box to agree to launch emails. You can unsubscribe anytime.'); firstBad = firstBad || consent; }
+      if (firstBad) { out.textContent = 'Please check the highlighted fields.'; out.className = 'formout is-error'; firstBad.focus(); return; }
+      if (!WAITLIST_ENDPOINT) {
+        out.textContent = 'The waitlist is temporarily unavailable. Please try again later.';
+        out.className = 'formout is-unavailable';
+        return;
+      }
+      try {
+        const res = await fetch(WAITLIST_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            email,
+            country: (country && country.value) || '',
+            consent: 'yes',
+            timestamp: new Date().toISOString()
+          })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        out.textContent = "You're on the waitlist. We'll email you about the launch.";
+        out.className = 'formout is-ok';
+        form.reset();
+        setFieldError(mail, mailErr, '');
+        setFieldError(consent, consentErr, '');
+      } catch (err) {
+        out.textContent = "We couldn't add you just now. Please try again.";
+        out.className = 'formout is-error';
+      }
+    });
+  };
+  bindWaitlist($('#wlform'));
+  bindWaitlist($('#dlgform'));
   $('#proform').addEventListener('submit', e => {
     e.preventDefault();
-    const miss = [['#f-name','your name'],['#f-lic','your licence or registration number'],['#f-mail','your email']].filter(([s])=>!$(s).value.trim());
+    const miss = [['#f-name','your name'],['#f-lic','your licence or registration number'],['#f-mail','your email']].filter(([sel])=>!$(sel).value.trim());
     const out = $('#proout');
-    if (miss.length) { out.textContent = 'Add ' + miss.map(m=>m[1]).join(', ') + ' to apply.'; $(miss[0][0]).focus(); return; }
-    if (!okMail($('#f-mail').value.trim())) { out.textContent = 'Enter an email address like name@example.com.'; $('#f-mail').focus(); return; }
-    // FORMS: POST the application to your CRM here, then set FORMS_LIVE = true.
-    out.textContent = FORMS_LIVE ? 'Application sent. We reply by email.' : 'Applications open at launch. This preview does not send anything yet.';
+    if (miss.length) { out.textContent = 'Add ' + miss.map(m=>m[1]).join(', ') + ' to apply.'; out.className = 'formout is-error'; $(miss[0][0]).focus(); return; }
+    if (!okMail($('#f-mail').value.trim())) { out.textContent = 'Enter an email address like name@example.com.'; out.className = 'formout is-error'; $('#f-mail').focus(); return; }
+    out.textContent = 'Trade applications are temporarily unavailable. Please try again later.';
+    out.className = 'formout is-unavailable';
   });
 
   // mobile menu
