@@ -221,11 +221,9 @@ h3{font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.05}
 
 /* device */
 .device-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
-.device-film{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:1;background:#1a1a1c}
-.device-film video,.device-film img{width:100%;height:100%;object-fit:cover}
-.device-film.photo-soon{display:grid;place-items:center;border:1px solid #2e2e32;background:
-  radial-gradient(ellipse at 50% 45%,#26262b 0%,#1a1a1c 70%)}
-.device-film.photo-soon p{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(24px,3vw,40px);color:#8e8b85;letter-spacing:.01em;text-align:center;padding:28px 18px;max-width:18ch;line-height:1.15;overflow-wrap:normal;hyphens:manual;text-wrap:pretty}
+.device-photo{margin:0}
+.device-photo picture,.device-photo img{display:block;width:100%;height:auto}
+.device-photo img{border-radius:28px;background:#fff;object-fit:contain}
 .specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:40px 0 0;border-top:1px solid var(--a-line)}
 .specs div{padding:22px 0;border-bottom:1px solid var(--a-line)}
 .specs div:nth-child(odd){padding-inline-end:20px}
@@ -423,6 +421,37 @@ label:has(.packsel){display:none!important}
 .light .formout.is-ok .wl-share-btn{color:var(--aerosol)}
 .wl-copied{font-size:14px;font-weight:600}
 
+/* reels gallery (hidden unless REELS_GALLERY_LIVE and REELS has entries) */
+.see{border-top:1px solid var(--line);padding-block:clamp(40px,5vw,56px)}
+.see[hidden]{display:none}
+.see-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:clamp(16px,2.5vw,24px)}
+.see-h{font:700 clamp(28px,3.2vw,40px)/1.2 "Fira Sans",system-ui,sans-serif;margin:0;letter-spacing:0;text-wrap:balance}
+.see-nav{display:none;gap:8px;flex:none}
+.see-nav.is-on{display:flex}
+.see-btn{inline-size:44px;block-size:44px;border-radius:50%;border:1px solid var(--line);background:var(--graphite);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.see-btn:hover{border-color:var(--ink)}
+.see-btn:disabled{opacity:.35;cursor:default}
+.see-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .see-btn svg{transform:scaleX(-1)}
+.see-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;padding-block:4px 8px}
+.see-track::-webkit-scrollbar{display:none}
+.see-track.is-single{justify-content:center}
+.see-card{flex:0 0 min(78vw,320px);margin:0;scroll-snap-align:start;scroll-snap-stop:always}
+.see-track.is-single .see-card{scroll-snap-align:center}
+.see-frame{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 18px 48px rgba(0,0,0,.4);border:1px solid var(--line)}
+.see-frame video{width:100%;height:100%;object-fit:cover;display:block}
+.see-card figcaption{margin-top:12px;font:400 15px/1.4 "Fira Sans",system-ui,sans-serif;color:var(--mute);text-wrap:pretty}
+@media (min-width:761px){
+  .see-card{flex-basis:320px}
+}
+@media (max-width:760px){
+  .see{padding-block:40px}
+  .see-nav{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+  .see-track{scroll-behavior:auto}
+}
+
 </style>
 </head>
 <body>
@@ -574,9 +603,12 @@ label:has(.packsel){display:none!important}
 <!-- DEVICE -->
 <section class="sec light" id="device" aria-labelledby="device-title">
   <div class="wrap device-grid">
-    <div data-i18n-attr="aria-label:photoSoonA" class="device-film photo-soon" role="img" aria-label="Product photo coming soon">
-      <p data-i18n="photoSoon">Product photo coming soon</p>
-    </div>
+    <figure class="device-photo">
+      <picture>
+        <source srcset="media/product-dimensions.webp" type="image/webp">
+        <img src="media/product-dimensions.jpg" width="1176" height="838" alt="Last Spark module dimensions" data-i18n-attr="alt:devPhotoAlt">
+      </picture>
+    </figure>
     <div>
       <h2 data-i18n="devH" id="device-title">Small enough to sit beside your breakers.</h2>
       <p data-i18n="devLine" class="dev-line">Small enough to forget. There when it matters.</p>
@@ -800,6 +832,19 @@ label:has(.packsel){display:none!important}
   </div>
 </section>
 
+
+<section class="sec see" id="see" aria-labelledby="see-title" hidden>
+  <div class="wrap">
+    <div class="see-head">
+      <h2 data-i18n="seeH" id="see-title" class="see-h">See Last Spark</h2>
+      <div class="see-nav" id="seenav" hidden>
+        <button type="button" class="see-btn" data-see-dir="-1" data-i18n-attr="aria-label:seePrev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button type="button" class="see-btn" data-see-dir="1" data-i18n-attr="aria-label:seeNext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="see-track" id="seetrack" tabindex="0"></div>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -860,17 +905,15 @@ label:has(.packsel){display:none!important}
 <script>
 (() => {
   /* ===== EDIT ME =====
-     Shopify checkout is off by default. To switch it on:
-     1. Set SHOPIFY_LIVE = true.
-     2. Set SHOPIFY_CHECKOUT_URL to a full cart or checkout link,
-        OR set SHOPIFY_DOMAIN (e.g. 'your-shop.myshopify.com') and SHOPIFY_VARIANT_ID
-        so the site can open https://DOMAIN/cart/VARIANT_ID:1.
-     SHOPIFY_STOREFRONT_TOKEN and SHOPIFY_PRODUCT_ID are reserved; this page uses a
-     cart permalink, not the Buy Button SDK.
-     When live and configured, the pack card, the header, hero and main CTAs,
-     and the main waitlist buttons become "Buy now" and open that link. The
-     waitlist form stays as a fallback. If SHOPIFY_LIVE is false, or the URL is
-     incomplete, nothing changes visually.
+     Checkout is off by default. The live store will be WordPress.com / WooCommerce.
+     To switch it on:
+     1. Set CHECKOUT_LIVE = true.
+     2. Set CHECKOUT_URL to the full WordPress.com / WooCommerce checkout or product URL.
+     When both are set, every CTA becomes "Shop now" (header pill) or
+     "Shop now · $39.90 + shipping" (hero, shop, waitlist and other buttons) and
+     opens CHECKOUT_URL. The waitlist form and the "No payment now" reassurance
+     are hidden. If CHECKOUT_LIVE is false, or CHECKOUT_URL is empty, nothing
+     changes visually: Early access and the waitlist stay as they are.
   */
   const LAUNCH_PRICE = 39.90;          // launch price in USD, excluding shipping. Change this one number.
   // Which link brought the visitor (utm_source / utm_campaign / utm_content), kept for the session.
@@ -885,13 +928,14 @@ label:has(.packsel){display:none!important}
   const WAITLIST_ENDPOINT = '';        // Formspree or Getform URL, e.g. 'https://formspree.io/f/xxxx'. Leave empty to disable submissions.
   const REEL_SRC = '';                 // Owner-approved How-section clip is media/reel-1.mp4. Set REEL_SRC='media/reel-1.mp4' to show it. Leave empty to render nothing (no request, no 404).
   const REEL_POSTER = '';              // Optional poster, e.g. 'media/reel-1.jpg'. Unused while REEL_SRC is empty.
-  const SHOPIFY_LIVE = false;          // true: Buy now on pack card, header, hero and main CTAs, when a checkout URL can be built.
-  const SHOPIFY_DOMAIN = '';           // e.g. 'your-shop.myshopify.com' (no https). Used with SHOPIFY_VARIANT_ID.
-  const SHOPIFY_STOREFRONT_TOKEN = ''; // reserved; not used while checkout is a cart permalink.
-  const SHOPIFY_PRODUCT_ID = '';       // reserved; the cart permalink needs the variant id, not the product id.
-  const SHOPIFY_VARIANT_ID = '';       // Shopify variant id for https://DOMAIN/cart/VARIANT_ID:1
-  const SHOPIFY_CHECKOUT_URL = '';     // optional full cart or checkout URL; if set, this is used instead of the permalink.
-  // One product: the DIN-rail module. Price is shown excluding shipping. Waitlist by default; Shopify stays off until SHOPIFY_LIVE is set (see the comment at the top of this script).
+  const REELS_GALLERY_LIVE = false;    // true: show the footer reels gallery when REELS has entries. Leave false to keep it hidden (no video request).
+  // Approved gallery clips only. title is the on-screen caption; name is the owner's label.
+  const REELS = [
+    { src: 'media/reels/reel-01.mp4', poster: 'media/reels/reel-01.jpg', title: 'Reel 1', name: 'Reel 1: fire starts, rises to 170°, white smoke' }
+  ];
+  const CHECKOUT_LIVE = false;         // true: Shop now on every CTA, linking to CHECKOUT_URL. Leave false to keep Early access / waitlist.
+  const CHECKOUT_URL = '';             // WordPress.com / WooCommerce checkout or product URL. Required when CHECKOUT_LIVE is true.
+  // One product: the DIN-rail module. Price is shown excluding shipping. Waitlist by default; checkout stays off until CHECKOUT_LIVE and CHECKOUT_URL are set (see the comment at the top of this script).
   const PRODUCTS = [
     {id:'unit', name:'Last Spark', units:1, price:LAUNCH_PRICE, sub:'One unit'}
   ];
@@ -914,15 +958,9 @@ label:has(.packsel){display:none!important}
   const paintAct = () => $$('[data-activation-c]').forEach(el => el.textContent = actTxt(el.getAttribute('data-activation-c') === 'cap'));
   paintAct();
   const launchPriceTxt = () => t('j_priceShip', '${price} + shipping').replace('${price}', '$' + LAUNCH_PRICE.toFixed(2));
-  const shopifyUrl = () => {
-    if (SHOPIFY_CHECKOUT_URL) return SHOPIFY_CHECKOUT_URL;
-    const domain = (SHOPIFY_DOMAIN || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
-    const variant = (SHOPIFY_VARIANT_ID || '').trim();
-    if (domain && variant) return 'https://' + domain + '/cart/' + encodeURIComponent(variant) + ':1';
-    return '';
-  };
-  const shopifyOn = () => !!(SHOPIFY_LIVE && shopifyUrl());
-  const buyLabel = () => t('buyNow', 'Buy now');
+  const checkoutUrl = () => (CHECKOUT_URL || '').trim();
+  const checkoutOn = () => !!(CHECKOUT_LIVE && checkoutUrl());
+  const shopNowLabel = () => t('shopNow', 'Shop now');
 
   $('#yr').textContent = new Date().getFullYear();
   const store = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
@@ -948,10 +986,10 @@ label:has(.packsel){display:none!important}
         <div class="price num">${fmtCur(p.price)}</div>
         <p class="per">${t('j_plusShip','+ shipping')}</p>
         <p class="per">${t('j_device1','1 device')}</p>
-        ${shopifyOn()
-          ? `<a class="btn btn-dark" href="${shopifyUrl()}">${buyLabel()}<span class="sr">: ${p.name}</span></a>`
+        ${checkoutOn()
+          ? `<a class="btn btn-dark" href="${checkoutUrl()}">${shopNowLabel()} · <span class="cta-price" dir="ltr">${launchPriceTxt()}</span><span class="sr">: ${p.name}</span></a>`
           : `<button class="btn btn-dark" type="button" data-reserve="${p.id}">${t('join','Join the waitlist')}<span class="sr">: ${p.name}</span></button>`}
-        ${shopifyOn() ? '' : `<p class="preorder">${t('preorder','<b>No payment now.</b> We\'ll email you when it ships. No spam.')}</p>`}
+        ${checkoutOn() ? '' : `<p class="preorder">${t('preorder','<b>No payment now.</b> We\'ll email you when it ships. No spam.')}</p>`}
       </article>`).join('');
     if (TRADE_LIVE) $('#tradebody').innerHTML = TRADES.map(t => `<tr><td class="big">${t.name}</td><td class="r num">${t.units}</td><td class="r num">${fmt(price(t))}</td><td class="r num">${fmt(+(price(t)/t.units).toFixed(2))}</td></tr>`).join('');
   };
@@ -985,7 +1023,7 @@ label:has(.packsel){display:none!important}
   document.addEventListener('click', e => {
     const r = e.target.closest('[data-reserve]');
     if (!r) return;
-    if (shopifyOn()) { e.preventDefault(); location.href = shopifyUrl(); return; }
+    if (checkoutOn()) { e.preventDefault(); location.href = checkoutUrl(); return; }
     openDlg(r.dataset.reserve);
   });
 
@@ -1219,14 +1257,26 @@ label:has(.packsel){display:none!important}
   };
 
   const paintJoinPrice = () => {
-    const on = shopifyOn();
-    const label = on ? buyLabel() : t('earlyAccessCta','Get early access');
+    const on = checkoutOn();
+    const label = on ? shopNowLabel() : t('earlyAccessCta','Get early access');
     const price = launchPriceTxt();
     $$('[data-join-price]').forEach(el => {
       el.replaceChildren();
       if (on) {
-        el.append(document.createTextNode(label));
-        el.setAttribute('aria-label', label);
+        const lab = document.createElement('span');
+        lab.className = 'cta-label';
+        lab.textContent = label;
+        const wrap = document.createElement('span');
+        wrap.className = 'cta-price-wrap';
+        wrap.append(document.createTextNode('· '));
+        const pr = document.createElement('span');
+        pr.className = 'cta-price';
+        pr.dir = 'ltr';
+        pr.textContent = price;
+        wrap.append(pr);
+        el.append(lab, wrap);
+        el.setAttribute('aria-label', label + ' · ' + price);
+        if (checkoutUrl()) el.setAttribute('data-checkout-href', checkoutUrl());
         return;
       }
       const lab = document.createElement('span');
@@ -1245,21 +1295,25 @@ label:has(.packsel){display:none!important}
     });
   };
   const paintShopCtas = () => {
-    const on = shopifyOn();
+    const on = checkoutOn();
     paintJoinPrice();
     if (!on) return;
-    const label = buyLabel();
+    const short = shopNowLabel();
+    const long = short + ' · ' + launchPriceTxt();
     $$('[data-reserve], [data-quick-join]').forEach(el => {
       if (el.hasAttribute('data-join-price')) return;
-      el.textContent = label;
+      const isHeader = el.classList.contains('nav-join') || el.classList.contains('btn-sm') || el.closest('.nav');
+      el.textContent = isHeader ? short : long;
     });
-    $$('.preorder').forEach(el => {
-      if (el.closest('#waitlist, form.wl')) return;
-      el.hidden = true;
-    });
+    $$('.preorder, [data-i18n="shopLede"], [data-i18n="wlP"], [data-i18n="noticePay"]').forEach(el => { el.hidden = true; });
+    const wl = $('#waitlist');
+    if (wl) wl.hidden = true;
+    $$('form.wl').forEach(f => { f.hidden = true; });
+    const shopTitle = $('#shop-title');
+    if (shopTitle) shopTitle.textContent = short;
   };
   const quickJoin = () => {
-    if (shopifyOn()) { location.href = shopifyUrl(); return; }
+    if (checkoutOn()) { location.href = checkoutUrl(); return; }
     const target = $('#waitlist') || $('#wlform') || $('#shop');
     if (!target) return;
     const mail = $('#wl-mail');
@@ -1295,8 +1349,102 @@ label:has(.packsel){display:none!important}
     $$('.formout').forEach(o => { o.replaceChildren(); o.className = 'formout'; });
     $$('.ferr').forEach(e => { e.textContent = ''; e.hidden = true; });
     syncHero();
+    renderReelsGallery();
   });
+
+  const reelTitle = (item, i) => t('reel' + (i + 1) + 'T', item.title || '');
+  const renderReelsGallery = () => {
+    const section = $('#see');
+    const track = $('#seetrack');
+    const nav = $('#seenav');
+    if (!section || !track) return;
+    const show = REELS_GALLERY_LIVE && REELS.length > 0;
+    section.hidden = !show;
+    if (nav) {
+      nav.hidden = !show || REELS.length < 2;
+      nav.classList.toggle('is-on', show && REELS.length > 1);
+    }
+    if (!show) {
+      track.replaceChildren();
+      return;
+    }
+    const keep = track.querySelectorAll('.see-card').length === REELS.length;
+    if (keep) {
+      REELS.forEach((item, i) => {
+        const cap = track.querySelectorAll('figcaption')[i];
+        const vid = track.querySelectorAll('video')[i];
+        const label = reelTitle(item, i);
+        if (cap) cap.textContent = label;
+        if (vid) vid.setAttribute('aria-label', label);
+      });
+      return;
+    }
+    track.replaceChildren();
+    track.classList.toggle('is-single', REELS.length === 1);
+    REELS.forEach((item, i) => {
+      const fig = document.createElement('figure');
+      fig.className = 'see-card';
+      const frame = document.createElement('div');
+      frame.className = 'see-frame';
+      const v = document.createElement('video');
+      v.setAttribute('controls', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('muted', '');
+      v.muted = true;
+      v.preload = 'metadata';
+      v.playsInline = true;
+      if (item.poster) v.poster = item.poster;
+      v.setAttribute('aria-label', reelTitle(item, i));
+      v.dataset.src = item.src;
+      frame.appendChild(v);
+      const cap = document.createElement('figcaption');
+      cap.textContent = reelTitle(item, i);
+      fig.append(frame, cap);
+      track.appendChild(fig);
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const v = en.target;
+        if (v.dataset.src && !v.querySelector('source')) {
+          const s = document.createElement('source');
+          s.src = v.dataset.src;
+          s.type = 'video/mp4';
+          v.appendChild(s);
+          v.load();
+        }
+        io.unobserve(v);
+      });
+    }, { rootMargin: '200px', threshold: 0.01 });
+    track.querySelectorAll('video').forEach((v) => io.observe(v));
+  };
+
+  const seetrack = $('#seetrack');
+  if (seetrack) {
+    seetrack.addEventListener('play', (e) => {
+      if (e.target && e.target.tagName === 'VIDEO') {
+        seetrack.querySelectorAll('video').forEach((v) => { if (v !== e.target) v.pause(); });
+      }
+    }, true);
+  }
+  const seenav = $('#seenav');
+  if (seenav) {
+    seenav.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-see-dir]');
+      if (!btn || !seetrack) return;
+      const card = seetrack.querySelector('.see-card');
+      if (!card) return;
+      const styles = getComputedStyle(seetrack);
+      const gap = parseFloat(styles.columnGap || styles.gap) || 18;
+      const w = card.getBoundingClientRect().width + gap;
+      const rtl = document.documentElement.dir === 'rtl';
+      const dir = Number(btn.getAttribute('data-see-dir')) || 0;
+      seetrack.scrollBy({ left: w * dir * (rtl ? -1 : 1), behavior: 'smooth' });
+    });
+  }
+
   renderHowReel();
+  renderReelsGallery();
   renderPacks();
   paintShopCtas();
   calc();
