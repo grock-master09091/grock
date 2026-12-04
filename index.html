@@ -384,6 +384,11 @@ input[aria-invalid="true"],select[aria-invalid="true"],.consent:has(input[aria-i
 @media (max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
 
 /* faq */
+#faq{position:relative;overflow:hidden;background:var(--soot)}
+#faq .faq-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+#faq .faq-bg picture,#faq .faq-bg img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+#faq .faq-overlay{position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.65);pointer-events:none}
+#faq .faq-grid{position:relative;z-index:2}
 .faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px)}
 details{border-bottom:1px solid var(--line)}
 details:first-child{border-top:1px solid var(--line)}
@@ -846,6 +851,13 @@ label:has(.packsel){display:none!important}
 
 <!-- FAQ -->
 <section class="sec" id="faq" aria-labelledby="faq-title">
+  <div class="faq-bg" aria-hidden="true">
+    <picture>
+      <source srcset="media/faq-bg.webp" type="image/webp">
+      <img src="media/faq-bg.jpg" alt="" width="1500" height="1810">
+    </picture>
+  </div>
+  <div class="faq-overlay" aria-hidden="true"></div>
   <div class="wrap faq-grid">
     <h2 data-i18n="faq_h" id="faq-title">Questions people ask.</h2>
     <div>
@@ -853,11 +865,6 @@ label:has(.packsel){display:none!important}
       <details><summary data-i18n="faq2q">How long does it last?</summary><p data-i18n="faq2a">Service life is not yet confirmed. We will publish it once it has been verified.</p></details>
       <details><summary data-i18n="faq3q">Will it fit my electrical panel?</summary><p data-i18n="faq3a">Check your electrical panel before you join the waitlist, or ask your electrician.</p></details>
       <details><summary data-i18n="faq4q">Will it damage my electrics?</summary><p data-i18n="faq4a">It's designed for electrical enclosures. After any activation, have an electrician inspect the panel before turning the power back on.</p></details>
-      <details><summary data-i18n="faq5q">Is it certified?</summary><p data-i18n="faq5a">Not yet. We are not claiming any certification. We will publish test details when we have them.</p></details>
-      <details><summary data-i18n="faq6q">Are the fires in your videos real?</summary><p data-i18n="faq6a">No. Every film on this page is an AI simulation, made to show how the device works. None of them is a recording of a real test. We'll add footage of real lab tests once our first batch has been through lab testing.</p></details>
-      <details><summary data-i18n="faq7q">Can I buy it now? Will I be charged?</summary><p data-i18n="faq7a">Not yet. This is a waitlist only, and no payment is taken. Joining commits you to nothing. We'll email you about the launch.</p></details>
-      <details><summary data-i18n="faq8q">Where will Last Spark be available?</summary><p data-i18n="faq8a">Availability by country is still to be confirmed. We'll tell everyone on the waitlist by email.</p></details>
-      <details><summary data-i18n="faq9q">Does it replace my smoke alarm or breakers?</summary><p data-i18n="faq9a">No. Adds to your smoke alarm, doesn’t replace it. Keep your smoke alarms, breakers and RCDs, and keep testing them. Last Spark sits inside the box, where they can't reach.</p></details>
     </div>
   </div>
 </section>
