@@ -97,7 +97,14 @@ textarea{min-height:110px;padding:14px 16px;resize:vertical}
 input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="true"]{outline:2px solid #e25d4a;outline-offset:2px}
 .order-actions{display:grid;gap:12px;margin-top:6px}
 .order-note{font-size:15px;color:var(--mute);line-height:1.45;max-width:46ch}
-.order-actions .btn{justify-self:start;border:0}
+.order-actions .btn-fire{justify-self:start;border:0}
+.order-fallback{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.order-fallback p{margin:0;font-size:15px;color:var(--mute);max-width:46ch}
+.order-fallback a{color:var(--spark-text);text-decoration:underline}
+.order-copy{border:1.5px solid var(--line);background:transparent;color:var(--ink);min-height:40px;padding:0 16px;font-size:15px}
+.order-copy:hover{border-color:var(--ink)}
+.order-copied{font-size:14px;color:#9cd4ad}
+.order-copied[hidden]{display:none!important}
 .formout{min-height:1.5em;font-size:15px}
 .formout.is-ok{color:#9cd4ad}
 .formout.is-error{color:#e25d4a}
@@ -192,6 +199,11 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
       <div class="order-actions">
         <p data-i18n="or_note" class="order-note">This is an order request. You won't be charged now. We'll email you to confirm payment and shipping.</p>
         <button data-i18n="or_submit" class="btn btn-fire" type="submit">Place order</button>
+        <div class="order-fallback">
+          <p data-i18n-html="or_fallback">No email opened? Write to us at <a href="mailto:last.spark.org@gmail.com">last.spark.org@gmail.com</a>.</p>
+          <button data-i18n="or_copy" class="btn btn-sm order-copy" id="or-copy" type="button">Copy order details</button>
+          <p class="order-copied" id="or-copied" role="status" hidden></p>
+        </div>
         <p class="formout" id="or-out" role="status"></p>
       </div>
     </form>
@@ -267,6 +279,8 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
   document.addEventListener('ls-lang', () => {
     updateSubtotal();
     if (out) { out.textContent = ''; out.className = 'formout'; }
+    const copied = document.getElementById('or-copied');
+    if (copied) { copied.hidden = true; copied.textContent = ''; }
   });
   updateSubtotal();
 
@@ -306,24 +320,62 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
     });
     return ok;
   };
-  const mailtoHref = data => {
-    const lines = [
-      'Type: ORDER',
-      'Name: ' + data.name,
-      'Email: ' + data.email,
-      'Phone: ' + data.phone,
-      'Country: ' + data.country,
-      'City: ' + data.city,
-      'Street: ' + data.street,
-      'Postal code: ' + data.postal,
-      'Quantity: ' + data.quantity,
-      'Unit price: ' + money(data.unitPrice),
-      'Subtotal: ' + money(data.subtotal),
-      'Shipping: to be confirmed',
-      'Notes: ' + (data.notes || '')
-    ];
-    return 'mailto:' + ORDER_MAIL + '?subject=' + encodeURIComponent('Last Spark order request') + '&body=' + encodeURIComponent(lines.join('\n'));
+  const orderBody = data => [
+    'Type: ORDER',
+    'Name: ' + data.name,
+    'Email: ' + data.email,
+    'Phone: ' + data.phone,
+    'Country: ' + data.country,
+    'City: ' + data.city,
+    'Street: ' + data.street,
+    'Postal code: ' + data.postal,
+    'Quantity: ' + data.quantity,
+    'Unit price: ' + money(data.unitPrice),
+    'Subtotal: ' + money(data.subtotal),
+    'Shipping: to be confirmed',
+    'Notes: ' + (data.notes || '')
+  ].join('\n');
+  const mailtoHref = data => 'mailto:' + ORDER_MAIL + '?subject=' + encodeURIComponent('Last Spark order request') + '&body=' + encodeURIComponent(orderBody(data));
+  const copyFallback = text => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
   };
+  const copyText = async text => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* fall through */ }
+    }
+    return copyFallback(text);
+  };
+  let copiedTimer = 0;
+  const copiedEl = document.getElementById('or-copied');
+  const showCopied = () => {
+    if (!copiedEl) return;
+    copiedEl.textContent = t('or_copied', 'Copied');
+    copiedEl.hidden = false;
+    if (copiedTimer) clearTimeout(copiedTimer);
+    copiedTimer = setTimeout(() => { copiedEl.hidden = true; copiedEl.textContent = ''; }, 3000);
+  };
+  const copyBtn = document.getElementById('or-copy');
+  if (copyBtn) copyBtn.addEventListener('click', async () => {
+    if (copiedEl) { copiedEl.hidden = true; copiedEl.textContent = ''; }
+    const data = collect();
+    if (!valid(data)) {
+      const bad = form && form.querySelector('[aria-invalid="true"]');
+      if (bad) bad.focus();
+      return;
+    }
+    const ok = await copyText(orderBody(data));
+    if (ok) showCopied();
+  });
   const showOk = () => {
     if (!out) return;
     out.className = 'formout is-ok';
