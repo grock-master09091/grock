@@ -635,9 +635,9 @@ label:has(.packsel){display:none!important}
 <!-- DEVICE -->
 <section class="sec light" id="device" aria-labelledby="device-title">
   <div class="wrap device-grid">
-    <figure class="device-photo" id="devgal" dir="rtl" aria-roledescription="carousel" data-i18n-attr="aria-label:devGalLabel" aria-label="Product photos">
+    <figure class="device-photo" id="devgal" aria-roledescription="carousel" data-i18n-attr="aria-label:devGalLabel" aria-label="Product photos">
       <div class="dev-gal-frame">
-        <div class="dev-gal-track" id="devgaltrack" dir="rtl" tabindex="0">
+        <div class="dev-gal-track" id="devgaltrack" tabindex="0">
       <div class="dev-gal-slide">
         <picture>
           <source srcset="media/product-dimensions.webp" type="image/webp">
@@ -890,12 +890,12 @@ label:has(.packsel){display:none!important}
   <div class="wrap">
     <div class="see-head">
       <h2 data-i18n="seeH" id="see-title" class="see-h">See Last Spark</h2>
-      <div class="see-nav" id="seenav" dir="rtl" hidden>
+      <div class="see-nav" id="seenav" hidden>
         <button type="button" class="see-btn" data-see-dir="-1" data-i18n-attr="aria-label:seePrev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
         <button type="button" class="see-btn" data-see-dir="1" data-i18n-attr="aria-label:seeNext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
-    <div class="see-track" id="seetrack" dir="rtl" tabindex="0"></div>
+    <div class="see-track" id="seetrack" tabindex="0"></div>
   </div>
 </section>
 
@@ -1433,6 +1433,9 @@ label:has(.packsel){display:none!important}
     if (!root || !track) return;
     const slides = [...track.querySelectorAll('.dev-gal-slide')];
     if (!slides.length) return;
+    const pageDir = document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';
+    root.dir = pageDir;
+    track.dir = pageDir;
     const rtl = () => getComputedStyle(track).direction === 'rtl';
     const currentIndex = () => {
       const box = track.getBoundingClientRect();
@@ -1529,7 +1532,10 @@ label:has(.packsel){display:none!important}
       slides.forEach(s => io.observe(s));
     }
     slides[0].dataset.loaded = '1';
-    goTo(currentIndex(), false);
+    const fromDots = dotsWrap
+      ? [...dotsWrap.querySelectorAll('.dev-gal-dot')].findIndex(d => d.getAttribute('aria-current') === 'true')
+      : -1;
+    goTo(fromDots >= 0 ? fromDots : currentIndex(), false);
   };
 
   document.addEventListener('ls-lang', () => {
@@ -1629,6 +1635,9 @@ label:has(.packsel){display:none!important}
     const track = $('#seetrack');
     const nav = $('#seenav');
     if (!section || !track) return;
+    const pageDir = document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';
+    track.dir = pageDir;
+    if (nav) nav.dir = pageDir;
     const items = visibleReels();
     const show = REELS_GALLERY_LIVE && items.length > 0;
     section.hidden = !show;
@@ -1649,11 +1658,13 @@ label:has(.packsel){display:none!important}
     });
     if (keep) {
       cards.forEach(card => {
-        card.dir = document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';
+        card.dir = pageDir;
         const vid = card.querySelector('video');
         if (vid) vid.setAttribute('aria-label', reelLabel());
       });
       paintReelSound(track);
+      const first = cards[0];
+      if (first) first.scrollIntoView({ inline: 'start', block: 'nearest', behavior: 'auto' });
       return;
     }
     if (reelLoadIO) reelLoadIO.disconnect();
@@ -1663,7 +1674,7 @@ label:has(.packsel){display:none!important}
     items.forEach(item => {
       const fig = document.createElement('figure');
       fig.className = 'see-card';
-      fig.dir = document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';
+      fig.dir = pageDir;
       const frame = document.createElement('div');
       frame.className = 'see-frame';
       const v = document.createElement('video');
