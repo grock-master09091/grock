@@ -221,9 +221,30 @@ h3{font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15}
 
 /* device */
 .device-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
-.device-photo{margin:0}
-.device-photo picture,.device-photo img{display:block;width:100%;height:auto}
-.device-photo img{border-radius:28px;background:#fff;object-fit:contain}
+.device-photo{margin:0;max-width:min(100%,540px);width:100%}
+.dev-gal-frame{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:#111}
+.dev-gal-track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none}
+.dev-gal-track::-webkit-scrollbar{display:none}
+.dev-gal-slide{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;background:#111}
+.dev-gal-slide:first-child{background:#fff}
+.dev-gal-slide picture,.dev-gal-slide img{display:block;width:100%;height:100%;object-fit:contain}
+.dev-gal-arrows{display:none;position:absolute;inset:0;pointer-events:none;z-index:2}
+.dev-gal-btn{pointer-events:auto;position:absolute;top:50%;translate:0 -50%;inline-size:44px;block-size:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(19,19,21,.62);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.dev-gal-btn:hover{background:rgba(19,19,21,.82)}
+.dev-gal-btn:disabled{opacity:.35;cursor:default}
+.dev-gal-btn[data-dev-gal-dir="-1"]{inset-inline-start:10px}
+.dev-gal-btn[data-dev-gal-dir="1"]{inset-inline-end:10px}
+.dev-gal-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .dev-gal-btn svg{transform:scaleX(-1)}
+.dev-gal-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.dev-gal-dot{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:#c4bfb6;cursor:pointer}
+.dev-gal-dot[aria-current="true"]{background:var(--spark);width:18px}
+@media (min-width:901px){
+  .dev-gal-arrows{display:block}
+}
+@media (prefers-reduced-motion:reduce){
+  .dev-gal-track{scroll-behavior:auto}
+}
 .specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:40px 0 0;border-top:1px solid var(--a-line)}
 .specs div{padding:22px 0;border-bottom:1px solid var(--a-line)}
 .specs div:nth-child(odd){padding-inline-end:20px}
@@ -608,11 +629,52 @@ label:has(.packsel){display:none!important}
 <!-- DEVICE -->
 <section class="sec light" id="device" aria-labelledby="device-title">
   <div class="wrap device-grid">
-    <figure class="device-photo">
-      <picture>
-        <source srcset="media/product-dimensions.webp" type="image/webp">
-        <img src="media/product-dimensions.jpg" width="1176" height="838" alt="Last Spark module dimensions" data-i18n-attr="alt:devPhotoAlt">
-      </picture>
+    <figure class="device-photo" id="devgal" aria-roledescription="carousel" data-i18n-attr="aria-label:devGalLabel" aria-label="Product photos">
+      <div class="dev-gal-frame">
+        <div class="dev-gal-track" id="devgaltrack" tabindex="0">
+      <div class="dev-gal-slide">
+        <picture>
+          <source srcset="media/product-dimensions.webp" type="image/webp">
+          <img src="media/product-dimensions.jpg" width="1176" height="838" alt="Last Spark module dimensions" data-i18n-attr="alt:devPhotoAlt">
+        </picture>
+      </div>
+      <div class="dev-gal-slide">
+        <picture>
+          <source data-srcset="media/spec/spec-01-automatic-sensing.webp" type="image/webp">
+          <img data-src="media/spec/spec-01-automatic-sensing.jpg" width="1080" height="1080" alt="Last Spark module. On-screen text: Automatic sensing. Thermal trigger activates at 170°C. No manual action needed." data-i18n-attr="alt:devSpecAlt1" loading="lazy">
+        </picture>
+      </div>
+      <div class="dev-gal-slide">
+        <picture>
+          <source data-srcset="media/spec/spec-02-hero.webp" type="image/webp">
+          <img data-src="media/spec/spec-02-hero.jpg" width="1080" height="1080" alt="Last Spark module. On-screen text: Small enough to forget. There when it matters." data-i18n-attr="alt:devSpecAlt2" loading="lazy">
+        </picture>
+      </div>
+      <div class="dev-gal-slide">
+        <picture>
+          <source data-srcset="media/spec/spec-03-features.webp" type="image/webp">
+          <img data-src="media/spec/spec-03-features.jpg" width="1080" height="1080" alt="Last Spark module. On-screen text: Automatic fire-safety module. Automatic sensing, Activates at 170°C, Compact size, Easy to install." data-i18n-attr="alt:devSpecAlt3" loading="lazy">
+        </picture>
+      </div>
+      <div class="dev-gal-slide">
+        <picture>
+          <source data-srcset="media/spec/spec-04-engine-bay.webp" type="image/webp">
+          <img data-src="media/spec/spec-04-engine-bay.jpg" width="1080" height="1080" alt="Last Spark module in an engine bay, next to a car battery. On-screen text: Put it wherever you want. Even engine bays and battery boxes." data-i18n-attr="alt:devSpecAlt4" loading="lazy">
+        </picture>
+      </div>
+      <div class="dev-gal-slide">
+        <picture>
+          <source data-srcset="media/spec/spec-05-temperature-range.webp" type="image/webp">
+          <img data-src="media/spec/spec-05-temperature-range.jpg" width="1080" height="1080" alt="Last Spark module between ice and a fire. On-screen text: Built for extremes. Operating range -50°C to 90°C." data-i18n-attr="alt:devSpecAlt5" loading="lazy">
+        </picture>
+      </div>
+        </div>
+        <div class="dev-gal-arrows">
+          <button type="button" class="dev-gal-btn" data-dev-gal-dir="-1" data-i18n-attr="aria-label:devGalPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button type="button" class="dev-gal-btn" data-dev-gal-dir="1" data-i18n-attr="aria-label:devGalNext" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="dev-gal-dots" id="devgaldots"></div>
     </figure>
     <div>
       <h2 data-i18n="devH" id="device-title">Small enough to sit beside your breakers.</h2>
@@ -1355,6 +1417,113 @@ label:has(.packsel){display:none!important}
   });
 
   // language change: refresh everything the script writes itself
+
+  const bindDevGallery = () => {
+    const root = $('#devgal');
+    const track = $('#devgaltrack');
+    const dotsWrap = $('#devgaldots');
+    if (!root || !track) return;
+    const slides = [...track.querySelectorAll('.dev-gal-slide')];
+    if (!slides.length) return;
+    const rtl = () => document.documentElement.dir === 'rtl';
+    const currentIndex = () => {
+      const box = track.getBoundingClientRect();
+      const mid = box.left + box.width / 2;
+      let best = 0, bestDist = Infinity;
+      slides.forEach((s, i) => {
+        const r = s.getBoundingClientRect();
+        const d = Math.abs((r.left + r.width / 2) - mid);
+        if (d < bestDist) { bestDist = d; best = i; }
+      });
+      return best;
+    };
+    const loadSlide = slide => {
+      if (!slide || slide.dataset.loaded === '1') return;
+      slide.querySelectorAll('source[data-srcset]').forEach(s => {
+        s.srcset = s.dataset.srcset;
+        s.removeAttribute('data-srcset');
+      });
+      slide.querySelectorAll('img[data-src]').forEach(img => {
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+      });
+      slide.dataset.loaded = '1';
+    };
+    const loadAround = i => {
+      loadSlide(slides[i]);
+      loadSlide(slides[i - 1]);
+      loadSlide(slides[i + 1]);
+    };
+    const paint = () => {
+      const i = currentIndex();
+      loadAround(i);
+      slides.forEach((s, n) => s.classList.toggle('is-on', n === i));
+      if (dotsWrap) {
+        dotsWrap.querySelectorAll('.dev-gal-dot').forEach((dot, n) => {
+          if (n === i) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
+      }
+      root.querySelectorAll('[data-dev-gal-dir]').forEach(btn => {
+        const dir = Number(btn.getAttribute('data-dev-gal-dir')) || 0;
+        btn.disabled = (dir < 0 && i === 0) || (dir > 0 && i === slides.length - 1);
+      });
+    };
+    const goTo = (i, smooth) => {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      loadAround(i);
+      const behavior = (smooth && !reduce) ? 'smooth' : 'auto';
+      slides[i].scrollIntoView({ inline: 'start', block: 'nearest', behavior });
+      paint();
+    };
+    if (dotsWrap && dotsWrap.childElementCount !== slides.length) {
+      dotsWrap.replaceChildren();
+      slides.forEach((_, n) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dev-gal-dot';
+        b.setAttribute('aria-label', t('devGalPhoto', 'Photo') + ' ' + (n + 1));
+        b.addEventListener('click', () => goTo(n, true));
+        dotsWrap.appendChild(b);
+      });
+    } else if (dotsWrap) {
+      dotsWrap.querySelectorAll('.dev-gal-dot').forEach((dot, n) => {
+        dot.setAttribute('aria-label', t('devGalPhoto', 'Photo') + ' ' + (n + 1));
+      });
+    }
+    if (!track.dataset.galBound) {
+      track.dataset.galBound = '1';
+      root.addEventListener('click', e => {
+        const btn = e.target.closest('[data-dev-gal-dir]');
+        if (!btn || !root.contains(btn)) return;
+        const dir = Number(btn.getAttribute('data-dev-gal-dir')) || 0;
+        goTo(currentIndex() + dir, true);
+      });
+      track.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
+        e.preventDefault();
+        const visual = rtl() ? -1 : 1;
+        if (e.key === 'Home') goTo(0, true);
+        else if (e.key === 'End') goTo(slides.length - 1, true);
+        else goTo(currentIndex() + (e.key === 'ArrowRight' ? visual : -visual), true);
+      });
+      let scrollWait = 0;
+      track.addEventListener('scroll', () => {
+        if (scrollWait) clearTimeout(scrollWait);
+        scrollWait = setTimeout(paint, 60);
+      }, { passive: true });
+      if (typeof ResizeObserver === 'function') {
+        new ResizeObserver(() => goTo(currentIndex(), false)).observe(track);
+      }
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) loadSlide(en.target); });
+      }, { root: track, threshold: 0.01, rootMargin: '0px 80% 0px 80%' });
+      slides.forEach(s => io.observe(s));
+    }
+    slides[0].dataset.loaded = '1';
+    goTo(currentIndex(), false);
+  };
+
   document.addEventListener('ls-lang', () => {
     paintAct();
     renderPacks();
@@ -1365,6 +1534,7 @@ label:has(.packsel){display:none!important}
     $$('.ferr').forEach(e => { e.textContent = ''; e.hidden = true; });
     syncHero();
     renderReelsGallery();
+    bindDevGallery();
   });
 
   const visibleReels = () => REELS_SHOW_ALL ? REELS.slice() : REELS.filter(item => !item.requiresCheckout || CHECKOUT_LIVE);
@@ -1539,6 +1709,7 @@ label:has(.packsel){display:none!important}
 
   renderHowReel();
   renderReelsGallery();
+  bindDevGallery();
   renderPacks();
   paintShopCtas();
   calc();
