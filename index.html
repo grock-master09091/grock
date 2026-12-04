@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){try{var L={he:1,ar:1,es:1,fr:1,de:1,pt:1,it:1},q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],l=L[q]?q:localStorage.getItem('ls-lang');if(L[l]){var d=document.documentElement;d.lang=l;d.dir=(l==='he'||l==='ar')?'rtl':'ltr'}}catch(e){}})();</script>
+<script>(function(){try{var L={en:1,he:1,ar:1,es:1,fr:1,de:1,pt:1,it:1},q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],l=L[q]?q:'en';var d=document.documentElement;d.lang=l;d.dir=(l==='he'||l==='ar')?'rtl':'ltr'}catch(e){}})();</script>
 <title>Last Spark | A DIN-rail module for your electrical panel</title>
 <meta name="description" content="A small module that sits on the DIN rail or attaches with the adhesive back, inside your electrical panel, next to the breakers. No app. Join the waitlist.">
 <meta property="og:type" content="website">
@@ -237,13 +237,14 @@ h3{font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15}
 .dev-gal-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 [dir=rtl] .dev-gal-btn svg{transform:scaleX(-1)}
 .dev-gal-dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
-.dev-gal-dot{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:#c4bfb6;cursor:pointer}
+.dev-gal-dot{width:8px;height:8px;padding:0;border:0;border-radius:999px;background:#c4bfb6;cursor:pointer;transition:width .2s ease,background-color .2s ease}
 .dev-gal-dot[aria-current="true"]{background:var(--spark);width:18px}
 @media (min-width:901px){
   .dev-gal-arrows{display:block}
 }
 @media (prefers-reduced-motion:reduce){
   .dev-gal-track{scroll-behavior:auto}
+  .dev-gal-dot{transition:none}
 }
 .specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:40px 0 0;border-top:1px solid var(--a-line)}
 .specs div{padding:22px 0;border-bottom:1px solid var(--a-line)}
@@ -1461,8 +1462,8 @@ label:has(.packsel){display:none!important}
       loadSlide(slides[i - 1]);
       loadSlide(slides[i + 1]);
     };
-    const paint = () => {
-      const i = currentIndex();
+    const paint = (forced) => {
+      const i = (forced == null) ? currentIndex() : forced;
       loadAround(i);
       slides.forEach((s, n) => s.classList.toggle('is-on', n === i));
       if (dotsWrap) {
@@ -1481,7 +1482,7 @@ label:has(.packsel){display:none!important}
       loadAround(i);
       const behavior = (smooth && !reduce) ? 'smooth' : 'auto';
       slides[i].scrollIntoView({ inline: 'start', block: 'nearest', behavior });
-      paint();
+      paint(i);
     };
     if (dotsWrap && dotsWrap.childElementCount !== slides.length) {
       dotsWrap.replaceChildren();
@@ -1514,10 +1515,10 @@ label:has(.packsel){display:none!important}
         else if (e.key === 'End') goTo(slides.length - 1, true);
         else goTo(currentIndex() + (e.key === 'ArrowRight' ? visual : -visual), true);
       });
-      let scrollWait = 0;
+      let scrollTick = 0;
       track.addEventListener('scroll', () => {
-        if (scrollWait) clearTimeout(scrollWait);
-        scrollWait = setTimeout(paint, 60);
+        if (scrollTick) return;
+        scrollTick = requestAnimationFrame(() => { scrollTick = 0; paint(); });
       }, { passive: true });
       if (typeof ResizeObserver === 'function') {
         new ResizeObserver(() => goTo(currentIndex(), false)).observe(track);
