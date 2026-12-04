@@ -75,7 +75,7 @@ h3{font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15}
 .light .preorder b{color:var(--a-ink)}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--soot) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--soot) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
 .nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
 .brand{display:block;flex:none}
 .brand img,.brand svg{height:34px;width:auto;display:block}
@@ -89,46 +89,32 @@ h3{font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15}
   .menubtn{display:inline-flex;align-items:center;flex:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font:600 15px "Fira Sans",sans-serif;cursor:pointer}
   .nav-join{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--spark);color:#140804;font:600 14px/1 "Fira Sans",sans-serif;cursor:pointer;white-space:nowrap}
   .nav-join:hover{background:var(--spark-hi)}
-  .nav-links.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:64px;margin:0;background:var(--soot);border-bottom:1px solid var(--line);padding:8px var(--pad) 16px}
+  .nav-links.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:calc(64px + env(safe-area-inset-top,0px));margin:0;background:var(--soot);border-bottom:1px solid var(--line);padding:8px var(--pad) 16px}
   .nav-links.open a{padding:14px 0;font-size:19px;color:var(--ink);border-bottom:1px solid var(--line)}
 }
 @media (max-width:420px){.brand img,.brand svg{height:28px}.nav .wrap{gap:10px}.menubtn,.nav-join{padding:0 11px}}
 
 /* hero */
-.hero{position:relative;padding:clamp(28px,4vw,48px) 0 clamp(48px,6vw,80px);overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 58%,rgba(255,90,54,.16),transparent 70%);pointer-events:none}
-.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto 1fr auto;column-gap:clamp(20px,2.2vw,36px);min-height:calc(100svh - 64px - 80px);max-height:960px;padding-inline:clamp(20px,5vw,48px)}
-.hero h1{display:contents}
-.hero .l1,.hero .l2{font-size:clamp(36px,4.4vw,56px);line-height:.98;letter-spacing:-.01em;display:block}
-.hero .l1{grid-column:1;grid-row:1;text-align:end;align-self:start;padding-top:2vh}
-.hero .l2{grid-column:3;grid-row:2;align-self:end;color:var(--spark)}
-.hero-film{grid-column:2;grid-row:1/4;position:relative;height:min(calc(100svh - 150px),860px);min-height:520px;aspect-ratio:9/16;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 120px -20px rgba(255,90,54,.28)}
-.hero-film video,.hero-film img{width:100%;height:100%;object-fit:cover}
-.hero-film .hero-fallback{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.hero-film video{position:relative;z-index:1;background:transparent}
-.hero-film.no-video video,.hero-film.no-video .pause{display:none}
-.hero-film .pause{position:absolute;z-index:2;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(10,10,12,.62);backdrop-filter:blur(6px);color:#fff;cursor:pointer;display:grid;place-items:center}
-.hero-film .cap{position:absolute;z-index:2;left:14px;right:70px;bottom:16px;font-size:13px;line-height:1.35;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8);text-align:start;unicode-bidi:isolate}
-.hero-side{grid-column:1;grid-row:2/4;align-self:end;justify-self:end;text-align:end;max-width:30ch}
+.hero{position:relative;overflow:hidden;background:var(--soot);padding:clamp(36px,5vw,72px) 0 clamp(64px,8vw,120px)}
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block}
+.hero-overlay{position:absolute;inset:0;z-index:1;background:rgba(0,0,0,.6);pointer-events:none}
+.hero-fade{position:absolute;left:0;right:0;bottom:0;height:min(48%,280px);z-index:2;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--soot))}
+.hero-grid{position:relative;z-index:3;display:grid;gap:clamp(20px,3vw,32px);max-width:720px}
+.hero h1{display:block;margin:0;max-width:14ch}
+.hero .l1,.hero .l2{display:block;text-align:start;font-size:clamp(32px,6.4vw,52px);line-height:1.08;letter-spacing:-.01em;padding:0;text-wrap:pretty}
+.hero-side{text-align:start;max-width:46ch}
 .hero-side p{font-size:clamp(17px,1.3vw,19px);color:var(--mute)}
-.hero-act{grid-column:3;grid-row:3;align-self:end;display:grid;gap:16px;padding-top:28px}
+.hero-act{display:grid;gap:16px}
 .hero-act .ctas{display:flex;flex-wrap:wrap;gap:10px}
-.hero-cta{display:none}
 .hero-join{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.4em;row-gap:2px;white-space:normal;max-width:100%;height:auto;min-height:52px;padding-block:12px}
 .cta-label{text-wrap:pretty;text-align:center}
 .cta-price-wrap{white-space:nowrap;unicode-bidi:isolate}
 .cta-price{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
 #shop,#waitlist,#wlform{scroll-margin-top:80px}
 @media (max-width:1000px){
-  .hero-grid{display:block;min-height:0;max-height:none}
-  .hero h1{display:block;margin-bottom:16px}
-  .hero .l1,.hero .l2{text-align:start;font-size:clamp(36px,9.2vw,48px);line-height:1.08;padding:0;text-wrap:pretty}
-  .hero-cta{display:grid;gap:12px;margin:0 0 22px;justify-items:start}
-  .hero-cta .hero-join{width:100%}
-  .hero-film{height:auto;min-height:0;width:100%;aspect-ratio:4/5;max-height:72svh;border-radius:22px;margin-inline:auto}
-  .hero-film video,.hero-film img{object-position:50% 62%}
-  .hero-side{text-align:start;margin-top:24px;max-width:46ch}
-  .hero-act{padding-top:20px}
+  .hero-act .ctas{width:100%}
+  .hero-act .hero-join{width:100%}
 }
 
 /* pillars + audience (v3) */
@@ -527,16 +513,13 @@ label:has(.packsel){display:none!important}
 
 <!-- HERO -->
 <section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="media/hero-poster.jpg" alt="" width="720" height="1280" fetchpriority="high">
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-fade" aria-hidden="true"></div>
   <div class="wrap hero-grid">
     <h1 id="hero-title"><span data-i18n="h1l1" class="l1">The one place</span> <span data-i18n="h1l2" class="l2">you never look.</span></h1>
-    <div class="hero-cta">
-      <button type="button" class="btn btn-fire hero-join" data-quick-join data-join-price>Get early access · $39.90 + shipping</button>
-      <p data-i18n-html="preorder" class="preorder"><b>No payment now.</b> We'll email you when it ships. No spam.</p>
-    </div>
-    <div class="hero-film">
-      <img class="hero-fallback" data-i18n-attr="alt:heroVid" src="media/hero-poster.jpg" alt="The Last Spark device fitted on the DIN rail inside a grey electrical panel." width="720" height="1280" fetchpriority="high">
-      <p data-i18n="cap" class="cap">Last Spark, fitted inside the panel.</p>
-    </div>
     <div class="hero-side">
       <p data-i18n="heroSide">A small module that sits on the DIN rail or attaches with the adhesive back, inside your electrical panel, next to the breakers. No app.</p>
       <p data-i18n="forNights" class="for-nights">For the nights everyone’s asleep.</p>
@@ -1032,6 +1015,17 @@ label:has(.packsel){display:none!important}
   const L18 = window.LS_I18N || {t:(k,d)=>d};
   const t = (k, d) => L18.t(k, d);   // translation lookup, English default
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  // Scroll a carousel track only. scrollIntoView also moves the page vertically on iOS Safari.
+  const scrollTrackTo = (track, slide, behavior) => {
+    if (!track || !slide) return;
+    const tr = track.getBoundingClientRect();
+    const sl = slide.getBoundingClientRect();
+    const rtl = getComputedStyle(track).direction === 'rtl';
+    const delta = rtl ? (sl.right - tr.right) : (sl.left - tr.left);
+    const left = track.scrollLeft + delta;
+    if (typeof track.scrollTo === 'function') track.scrollTo({ left: left, behavior: behavior || 'auto' });
+    else track.scrollLeft = left;
+  };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Visible activation temperature: the number, or a neutral phrase when SHOW_ACTIVATION_TEMP is false
   const actTxt = cap => SHOW_ACTIVATION_TEMP ? ACTIVATION_C + '°C' : (cap ? t('j_highTempCap','High temperature') : t('j_highTemp','a high temperature'));
@@ -1484,7 +1478,7 @@ label:has(.packsel){display:none!important}
       i = Math.max(0, Math.min(slides.length - 1, i));
       loadAround(i);
       const behavior = (smooth && !reduce) ? 'smooth' : 'auto';
-      slides[i].scrollIntoView({ inline: 'start', block: 'nearest', behavior });
+      scrollTrackTo(track, slides[i], behavior);
       paint(i);
     };
     if (dotsWrap && dotsWrap.childElementCount !== slides.length) {
@@ -1663,8 +1657,7 @@ label:has(.packsel){display:none!important}
         if (vid) vid.setAttribute('aria-label', reelLabel());
       });
       paintReelSound(track);
-      const first = cards[0];
-      if (first) first.scrollIntoView({ inline: 'start', block: 'nearest', behavior: 'auto' });
+      if (cards[0]) scrollTrackTo(track, cards[0], 'auto');
       return;
     }
     if (reelLoadIO) reelLoadIO.disconnect();
