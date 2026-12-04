@@ -440,6 +440,11 @@ label:has(.packsel){display:none!important}
 .see-track.is-single .see-card{scroll-snap-align:center}
 .see-frame{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 18px 48px rgba(0,0,0,.4);border:1px solid var(--line)}
 .see-frame video{width:100%;height:100%;object-fit:cover;display:block}
+.see-frame video{cursor:pointer}
+.see-sound{position:absolute;z-index:2;inset-inline-end:10px;bottom:10px;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:rgba(12,10,10,.72);color:#fff;display:grid;place-items:center;cursor:pointer}
+.see-sound:hover{background:rgba(12,10,10,.88)}
+.see-sound svg{width:22px;height:22px;fill:currentColor;display:block}
+
 @media (min-width:761px){
   .see-card{flex-basis:320px}
 }
@@ -476,6 +481,7 @@ label:has(.packsel){display:none!important}
   <path fill="#733729" d="M7012.40,2311.93 Q7078.34,2470.28 7239.82,2536.22 Q7078.34,2602.16 7012.40,2760.52 Q6946.46,2602.16 6784.99,2536.22 Q6946.46,2470.28 7012.40,2311.93 Z"/>
 </svg></a>
     <nav data-i18n-attr="aria-label:navMain" class="nav-links" id="navlinks" aria-label="Main">
+      <a data-i18n="shopNow" data-shop-nav hidden href="order.html">Shop now</a>
       <a data-i18n="nav_how" href="#how">How it works</a>
       <a data-i18n="nav_wait" href="#shop">Waitlist</a>
       <a data-i18n="nav_pro" href="#pro">For business</a>
@@ -938,6 +944,7 @@ label:has(.packsel){display:none!important}
   ];
   const CHECKOUT_LIVE = false;         // true: Shop now on every CTA, linking to CHECKOUT_URL. Leave false to keep Early access / waitlist.
   const CHECKOUT_URL = '';             // WordPress.com / WooCommerce checkout or product URL. Required when CHECKOUT_LIVE is true.
+  const ORDER_PREVIEW = true;         // true: show Shop now first in the Menu, linking to order.html, even when CHECKOUT_LIVE is false. Leave false to hide it.
   // One product: the DIN-rail module. Price is shown excluding shipping. Waitlist by default; checkout stays off until CHECKOUT_LIVE and CHECKOUT_URL are set (see the comment at the top of this script).
   const PRODUCTS = [
     {id:'unit', name:'Last Spark', units:1, price:LAUNCH_PRICE, sub:'One unit'}
@@ -1297,7 +1304,12 @@ label:has(.packsel){display:none!important}
       el.setAttribute('aria-label', label + ' · ' + price);
     });
   };
+  const orderNavOn = () => CHECKOUT_LIVE || ORDER_PREVIEW;
+  const paintOrderNav = () => {
+    $$('[data-shop-nav]').forEach(el => { el.hidden = !orderNavOn(); });
+  };
   const paintShopCtas = () => {
+    paintOrderNav();
     const on = checkoutOn();
     paintJoinPrice();
     if (!on) return;
@@ -1357,6 +1369,83 @@ label:has(.packsel){display:none!important}
 
   const visibleReels = () => REELS_SHOW_ALL ? REELS.slice() : REELS.filter(item => !item.requiresCheckout || CHECKOUT_LIVE);
   const reelLabel = () => t('seeVid', 'Last Spark video');
+  let reelSoundOn = false;
+  let reelLoadIO = null;
+  let reelPlayIO = null;
+  const soundSvg = on => on
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6L7 10H3zm13.5 2a3.5 3.5 0 0 0-1.8-3.06v6.12A3.5 3.5 0 0 0 16.5 12zM14 4.13v2.06c2.89.86 5 3.54 5 6.81s-2.11 5.95-5 6.81v2.06c4.01-.91 7-4.49 7-8.87s-2.99-7.96-7-8.87z"/></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>';
+  const ensureReelSrc = v => {
+    if (v.dataset.src && !v.querySelector('source')) {
+      const s = document.createElement('source');
+      s.src = v.dataset.src;
+      s.type = 'video/mp4';
+      v.appendChild(s);
+      v.load();
+    }
+  };
+  const paintReelSound = track => {
+    if (!track) return;
+    track.querySelectorAll('video').forEach(v => {
+      v.muted = !reelSoundOn;
+      if (reelSoundOn) v.removeAttribute('muted');
+      else v.setAttribute('muted', '');
+    });
+    track.querySelectorAll('.see-sound').forEach(btn => {
+      btn.setAttribute('aria-label', reelSoundOn ? t('seeMute', 'Mute') : t('seeUnmute', 'Unmute'));
+      btn.setAttribute('aria-pressed', reelSoundOn ? 'true' : 'false');
+      btn.innerHTML = soundSvg(reelSoundOn);
+    });
+  };
+  const playReel = v => {
+    if (!v || reduce) return;
+    const track = v.closest('#seetrack') || $('#seetrack');
+    if (track) track.querySelectorAll('video').forEach(other => { if (other !== v) other.pause(); });
+    v.muted = !reelSoundOn;
+    if (reelSoundOn) v.removeAttribute('muted');
+    else v.setAttribute('muted', '');
+    v.loop = true;
+    v.playsInline = true;
+    ensureReelSrc(v);
+    const go = () => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    if (v.readyState >= 2) go();
+    else v.addEventListener('canplay', go, { once: true });
+  };
+  const bindReelCard = (frame, v) => {
+    v.setAttribute('playsinline', '');
+    v.setAttribute('webkit-playsinline', '');
+    v.setAttribute('muted', '');
+    v.muted = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.preload = 'metadata';
+    v.removeAttribute('controls');
+    v.setAttribute('aria-label', reelLabel());
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'see-sound';
+    btn.setAttribute('aria-label', t('seeUnmute', 'Unmute'));
+    btn.setAttribute('aria-pressed', 'false');
+    btn.innerHTML = soundSvg(false);
+    btn.addEventListener('click', ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      reelSoundOn = !reelSoundOn;
+      paintReelSound(v.closest('#seetrack') || $('#seetrack'));
+      if (reelSoundOn && !v.paused) playReel(v);
+    });
+    v.addEventListener('click', ev => {
+      ev.preventDefault();
+      if (v.paused) {
+        delete v.dataset.userPaused;
+        playReel(v);
+      } else {
+        v.pause();
+        v.dataset.userPaused = '1';
+      }
+    });
+    frame.appendChild(btn);
+  };
   const renderReelsGallery = () => {
     const section = $('#see');
     const track = $('#seetrack');
@@ -1370,67 +1459,68 @@ label:has(.packsel){display:none!important}
       nav.classList.toggle('is-on', show && items.length > 1);
     }
     if (!show) {
+      if (reelLoadIO) reelLoadIO.disconnect();
+      if (reelPlayIO) reelPlayIO.disconnect();
       track.replaceChildren();
       return;
     }
     const cards = [...track.querySelectorAll('.see-card')];
     const keep = cards.length === items.length && items.every((item, i) => {
-      const v = cards[i].querySelector('video');
-      return v && v.dataset.src === item.src;
+      const vid = cards[i].querySelector('video');
+      return vid && vid.dataset.src === item.src;
     });
     if (keep) {
-      cards.forEach((card) => {
+      cards.forEach(card => {
         const vid = card.querySelector('video');
         if (vid) vid.setAttribute('aria-label', reelLabel());
       });
+      paintReelSound(track);
       return;
     }
+    if (reelLoadIO) reelLoadIO.disconnect();
+    if (reelPlayIO) reelPlayIO.disconnect();
     track.replaceChildren();
     track.classList.toggle('is-single', items.length === 1);
-    items.forEach((item) => {
+    items.forEach(item => {
       const fig = document.createElement('figure');
       fig.className = 'see-card';
       const frame = document.createElement('div');
       frame.className = 'see-frame';
       const v = document.createElement('video');
-      v.setAttribute('controls', '');
-      v.setAttribute('playsinline', '');
-      v.setAttribute('muted', '');
-      v.muted = true;
-      v.preload = 'metadata';
-      v.playsInline = true;
       if (item.poster) v.poster = item.poster;
-      v.setAttribute('aria-label', reelLabel());
       v.dataset.src = item.src;
       frame.appendChild(v);
+      bindReelCard(frame, v);
       fig.append(frame);
       track.appendChild(fig);
     });
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
+    paintReelSound(track);
+    reelLoadIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
         if (!en.isIntersecting) return;
-        const v = en.target;
-        if (v.dataset.src && !v.querySelector('source')) {
-          const s = document.createElement('source');
-          s.src = v.dataset.src;
-          s.type = 'video/mp4';
-          v.appendChild(s);
-          v.load();
-        }
-        io.unobserve(v);
+        ensureReelSrc(en.target);
+        reelLoadIO.unobserve(en.target);
       });
     }, { rootMargin: '200px', threshold: 0.01 });
-    track.querySelectorAll('video').forEach((v) => io.observe(v));
+    reelPlayIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        const v = en.target;
+        if (en.isIntersecting && en.intersectionRatio >= 0.6) {
+          if (v.dataset.userPaused === '1' || reduce) return;
+          playReel(v);
+        } else {
+          v.pause();
+          delete v.dataset.userPaused;
+        }
+      });
+    }, { threshold: 0.6 });
+    track.querySelectorAll('video').forEach(v => {
+      reelLoadIO.observe(v);
+      reelPlayIO.observe(v);
+    });
   };
 
   const seetrack = $('#seetrack');
-  if (seetrack) {
-    seetrack.addEventListener('play', (e) => {
-      if (e.target && e.target.tagName === 'VIDEO') {
-        seetrack.querySelectorAll('video').forEach((v) => { if (v !== e.target) v.pause(); });
-      }
-    }, true);
-  }
   const seenav = $('#seenav');
   if (seenav) {
     seenav.addEventListener('click', (e) => {
