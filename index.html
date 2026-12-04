@@ -3,7 +3,7 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var L={en:1,he:1,ar:1,es:1,fr:1,de:1,pt:1,it:1},q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],l=L[q]?q:'en';var d=document.documentElement;d.lang=l;d.dir=(l==='he'||l==='ar')?'rtl':'ltr'}catch(e){}})();</script>
 <title>Last Spark | A DIN-rail module for your electrical panel</title>
 <meta name="description" content="A small module that sits on the DIN rail or attaches with the adhesive back, inside your electrical panel, next to the breakers. No app. Join the waitlist.">
@@ -40,7 +40,8 @@
   --display:"Anton","Impact","Arial Narrow",sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px;-webkit-text-size-adjust:100%;overflow-x:clip}
+html{-webkit-text-size-adjust:100%}
+section[id]{scroll-margin-top:72px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--soot);color:var(--ink);font:400 17px/1.55 "Fira Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img,video{display:block;max-width:100%}
@@ -75,7 +76,7 @@ h3{font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15}
 .light .preorder b{color:var(--a-ink)}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--soot) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--soot) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
 .nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
 .brand{display:block;flex:none}
 .brand img,.brand svg{height:34px;width:auto;display:block}
@@ -89,7 +90,7 @@ h3{font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15}
   .menubtn{display:inline-flex;align-items:center;flex:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font:600 15px "Fira Sans",sans-serif;cursor:pointer}
   .nav-join{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--spark);color:#140804;font:600 14px/1 "Fira Sans",sans-serif;cursor:pointer;white-space:nowrap}
   .nav-join:hover{background:var(--spark-hi)}
-  .nav-links.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:calc(64px + env(safe-area-inset-top,0px));margin:0;background:var(--soot);border-bottom:1px solid var(--line);padding:8px var(--pad) 16px}
+  .nav-links.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:64px;margin:0;background:var(--soot);border-bottom:1px solid var(--line);padding:8px var(--pad) 16px}
   .nav-links.open a{padding:14px 0;font-size:19px;color:var(--ink);border-bottom:1px solid var(--line)}
 }
 @media (max-width:420px){.brand img,.brand svg{height:28px}.nav .wrap{gap:10px}.menubtn,.nav-join{padding:0 11px}}
