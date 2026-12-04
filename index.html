@@ -401,7 +401,7 @@ details a{color:var(--spark)}
 @media (max-width:900px){.faq-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* final */
-.final{position:relative;overflow:hidden;min-height:min(86svh,820px);display:grid;align-items:end}
+.final{position:relative;overflow:hidden}
 .final video,.final .final-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42}
 .final::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--soot) 0%,rgba(19,19,21,.25) 40%,var(--soot) 100%)}
 .final .wrap{position:relative;z-index:1;width:100%}
@@ -634,9 +634,9 @@ label:has(.packsel){display:none!important}
 <!-- DEVICE -->
 <section class="sec light" id="device" aria-labelledby="device-title">
   <div class="wrap device-grid">
-    <figure class="device-photo" id="devgal" aria-roledescription="carousel" data-i18n-attr="aria-label:devGalLabel" aria-label="Product photos">
+    <figure class="device-photo" id="devgal" dir="rtl" aria-roledescription="carousel" data-i18n-attr="aria-label:devGalLabel" aria-label="Product photos">
       <div class="dev-gal-frame">
-        <div class="dev-gal-track" id="devgaltrack" tabindex="0">
+        <div class="dev-gal-track" id="devgaltrack" dir="rtl" tabindex="0">
       <div class="dev-gal-slide">
         <picture>
           <source srcset="media/product-dimensions.webp" type="image/webp">
@@ -897,12 +897,12 @@ label:has(.packsel){display:none!important}
   <div class="wrap">
     <div class="see-head">
       <h2 data-i18n="seeH" id="see-title" class="see-h">See Last Spark</h2>
-      <div class="see-nav" id="seenav" hidden>
+      <div class="see-nav" id="seenav" dir="rtl" hidden>
         <button type="button" class="see-btn" data-see-dir="-1" data-i18n-attr="aria-label:seePrev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
         <button type="button" class="see-btn" data-see-dir="1" data-i18n-attr="aria-label:seeNext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
     </div>
-    <div class="see-track" id="seetrack" tabindex="0"></div>
+    <div class="see-track" id="seetrack" dir="rtl" tabindex="0"></div>
   </div>
 </section>
 </main>
@@ -1420,7 +1420,7 @@ label:has(.packsel){display:none!important}
     if (!root || !track) return;
     const slides = [...track.querySelectorAll('.dev-gal-slide')];
     if (!slides.length) return;
-    const rtl = () => document.documentElement.dir === 'rtl';
+    const rtl = () => getComputedStyle(track).direction === 'rtl';
     const currentIndex = () => {
       const box = track.getBoundingClientRect();
       const mid = box.left + box.width / 2;
@@ -1636,6 +1636,7 @@ label:has(.packsel){display:none!important}
     });
     if (keep) {
       cards.forEach(card => {
+        card.dir = document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';
         const vid = card.querySelector('video');
         if (vid) vid.setAttribute('aria-label', reelLabel());
       });
@@ -1649,6 +1650,7 @@ label:has(.packsel){display:none!important}
     items.forEach(item => {
       const fig = document.createElement('figure');
       fig.className = 'see-card';
+      fig.dir = document.documentElement.dir === 'rtl' ? 'rtl' : 'ltr';
       const frame = document.createElement('div');
       frame.className = 'see-frame';
       const v = document.createElement('video');
@@ -1696,7 +1698,7 @@ label:has(.packsel){display:none!important}
       const styles = getComputedStyle(seetrack);
       const gap = parseFloat(styles.columnGap || styles.gap) || 18;
       const w = card.getBoundingClientRect().width + gap;
-      const rtl = document.documentElement.dir === 'rtl';
+      const rtl = getComputedStyle(seetrack).direction === 'rtl';
       const dir = Number(btn.getAttribute('data-see-dir')) || 0;
       seetrack.scrollBy({ left: w * dir * (rtl ? -1 : 1), behavior: 'smooth' });
     });
