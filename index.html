@@ -538,6 +538,67 @@ label:has(.packsel){display:none!important}
 </section>
 
 <!-- PILLARS + AUDIENCES (Shaul's framework v2, approved by Roei) -->
+<section class="sec light" id="device" aria-labelledby="device-title">
+  <div class="wrap device-grid">
+    <figure class="device-photo" id="devgal" aria-roledescription="carousel" data-i18n-attr="aria-label:devGalLabel" aria-label="Product photos">
+      <div class="dev-gal-frame">
+        <div class="dev-gal-track" id="devgaltrack" tabindex="0">
+      <div class="dev-gal-slide">
+        <picture>
+          <source srcset="media/product-dimensions.webp" type="image/webp">
+          <img src="media/product-dimensions.jpg" width="1200" height="1200" alt="Last Spark module dimensions" data-i18n-attr="alt:devPhotoAlt">
+        </picture>
+      </div>
+      <div class="dev-gal-slide">
+        <picture>
+          <source data-srcset="media/install-instructions.webp" type="image/webp">
+          <img data-src="media/install-instructions.jpg" width="1080" height="1066" alt="Installation instructions: adhesive back or DIN rail." data-i18n-attr="alt:devInstallAlt" loading="lazy">
+        </picture>
+      </div>
+      <div class="dev-gal-slide">
+        <picture>
+          <source data-srcset="media/spec/spec-01-automatic-sensing.webp" type="image/webp">
+          <img data-src="media/spec/spec-01-automatic-sensing.jpg" width="1080" height="1080" alt="Last Spark module. On-screen text: Thermal trigger at 170°C. Activates on its own. No manual action needed." data-i18n-attr="alt:devSpecAlt1" loading="lazy">
+        </picture>
+      </div>
+      <div class="dev-gal-slide">
+        <picture>
+          <source data-srcset="media/agent-size.webp" type="image/webp">
+          <img data-src="media/agent-size.jpg" width="1080" height="1080" alt="Agent amount by size: 10 g, 20 g, 30 g and coverage volume." data-i18n-attr="alt:devAgentSizeAlt" loading="lazy">
+        </picture>
+      </div>
+      <div class="dev-gal-slide">
+        <picture>
+          <source data-srcset="media/spec/spec-02-hero.webp" type="image/webp">
+          <img data-src="media/spec/spec-02-hero.jpg" width="1080" height="1080" alt="Last Spark module. On-screen text: Small enough to forget. There when it matters." data-i18n-attr="alt:devSpecAlt2" loading="lazy">
+        </picture>
+      </div>
+      <div class="dev-gal-slide">
+        <picture>
+          <source data-srcset="media/spec/spec-03-features.webp" type="image/webp">
+          <img data-src="media/spec/spec-03-features.jpg" width="1080" height="1080" alt="Last Spark module. On-screen text: Automatic aerosol module. Activates at 170°C, Compact size, DIN rail or adhesive." data-i18n-attr="alt:devSpecAlt3" loading="lazy">
+        </picture>
+      </div>
+        </div>
+        <div class="dev-gal-arrows">
+          <button type="button" class="dev-gal-btn" data-dev-gal-dir="-1" data-i18n-attr="aria-label:devGalPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button type="button" class="dev-gal-btn" data-dev-gal-dir="1" data-i18n-attr="aria-label:devGalNext" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="dev-gal-dots" id="devgaldots"></div>
+    </figure>
+    <div>
+      <h2 data-i18n="devH" id="device-title">Small enough to sit beside your breakers.</h2>
+      <p data-i18n="devLine" class="dev-line">Small enough to forget. There when it matters.</p>
+      <p data-i18n="devLede" class="lede" style="margin-top:20px">One red module. It does nothing at all until the one night it has to.</p>
+      <dl class="specs">
+        <div><dt class="stat-num"><span data-activation-c="cap">170°C</span></dt><dd data-i18n="spec3dd">Activation temperature. Triggers by itself, at the device or along its leads</dd></div>
+        <div><dt class="stat-text" data-i18n="notConfirmed">Not yet confirmed</dt><dd data-i18n="devLife">Service life. We will publish it once it is verified.</dd></div>
+      </dl>
+      <p data-i18n-html="devNotes" class="small device-notes">Activation temperature: <span data-activation-c>170°C</span>. Service life follows the manufacturer's specification. We will confirm both against the first batch's lab test report before launch.</p>
+    </div>
+  </div>
+</section>
 <section class="sec pillars" id="pillars" aria-labelledby="pillars-title">
   <div class="wrap">
     <h2 data-i18n="whyLS" id="pillars-title" class="sr">Why Last Spark</h2>
@@ -619,67 +680,6 @@ label:has(.packsel){display:none!important}
 </section>
 
 <!-- DEVICE -->
-<section class="sec light" id="device" aria-labelledby="device-title">
-  <div class="wrap device-grid">
-    <figure class="device-photo" id="devgal" aria-roledescription="carousel" data-i18n-attr="aria-label:devGalLabel" aria-label="Product photos">
-      <div class="dev-gal-frame">
-        <div class="dev-gal-track" id="devgaltrack" tabindex="0">
-      <div class="dev-gal-slide">
-        <picture>
-          <source srcset="media/product-dimensions.webp" type="image/webp">
-          <img src="media/product-dimensions.jpg" width="1200" height="1200" alt="Last Spark module dimensions" data-i18n-attr="alt:devPhotoAlt">
-        </picture>
-      </div>
-      <div class="dev-gal-slide">
-        <picture>
-          <source data-srcset="media/install-instructions.webp" type="image/webp">
-          <img data-src="media/install-instructions.jpg" width="1080" height="1066" alt="Installation instructions: adhesive back or DIN rail." data-i18n-attr="alt:devInstallAlt" loading="lazy">
-        </picture>
-      </div>
-      <div class="dev-gal-slide">
-        <picture>
-          <source data-srcset="media/spec/spec-01-automatic-sensing.webp" type="image/webp">
-          <img data-src="media/spec/spec-01-automatic-sensing.jpg" width="1080" height="1080" alt="Last Spark module. On-screen text: Thermal trigger at 170°C. Activates on its own. No manual action needed." data-i18n-attr="alt:devSpecAlt1" loading="lazy">
-        </picture>
-      </div>
-      <div class="dev-gal-slide">
-        <picture>
-          <source data-srcset="media/agent-size.webp" type="image/webp">
-          <img data-src="media/agent-size.jpg" width="1080" height="1080" alt="Agent amount by size: 10 g, 20 g, 30 g and coverage volume." data-i18n-attr="alt:devAgentSizeAlt" loading="lazy">
-        </picture>
-      </div>
-      <div class="dev-gal-slide">
-        <picture>
-          <source data-srcset="media/spec/spec-02-hero.webp" type="image/webp">
-          <img data-src="media/spec/spec-02-hero.jpg" width="1080" height="1080" alt="Last Spark module. On-screen text: Small enough to forget. There when it matters." data-i18n-attr="alt:devSpecAlt2" loading="lazy">
-        </picture>
-      </div>
-      <div class="dev-gal-slide">
-        <picture>
-          <source data-srcset="media/spec/spec-03-features.webp" type="image/webp">
-          <img data-src="media/spec/spec-03-features.jpg" width="1080" height="1080" alt="Last Spark module. On-screen text: Automatic aerosol module. Activates at 170°C, Compact size, DIN rail or adhesive." data-i18n-attr="alt:devSpecAlt3" loading="lazy">
-        </picture>
-      </div>
-        </div>
-        <div class="dev-gal-arrows">
-          <button type="button" class="dev-gal-btn" data-dev-gal-dir="-1" data-i18n-attr="aria-label:devGalPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-          <button type="button" class="dev-gal-btn" data-dev-gal-dir="1" data-i18n-attr="aria-label:devGalNext" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-        </div>
-      </div>
-      <div class="dev-gal-dots" id="devgaldots"></div>
-    </figure>
-    <div>
-      <h2 data-i18n="devH" id="device-title">Small enough to sit beside your breakers.</h2>
-      <p data-i18n="devLine" class="dev-line">Small enough to forget. There when it matters.</p>
-      <p data-i18n="devLede" class="lede" style="margin-top:20px">One red module. It does nothing at all until the one night it has to.</p>
-      <dl class="specs">
-        <div><dt class="stat-num"><span data-activation-c="cap">170°C</span></dt><dd data-i18n="spec3dd">Activation temperature. Triggers by itself, at the device or along its leads</dd></div>
-        <div><dt class="stat-text" data-i18n="notConfirmed">Not yet confirmed</dt><dd data-i18n="devLife">Service life. We will publish it once it is verified.</dd></div>
-      </dl>
-      <p data-i18n-html="devNotes" class="small device-notes">Activation temperature: <span data-activation-c>170°C</span>. Service life follows the manufacturer's specification. We will confirm both against the first batch's lab test report before launch.</p>
-    </div>
-  </div>
-</section>
 
 <!-- INSTALL / WHAT'S INSIDE -->
 <section class="sec" id="inside" aria-labelledby="inside-title">
