@@ -103,8 +103,8 @@ h3{font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15}
 .hero-fade{position:absolute;left:0;right:0;bottom:0;height:min(48%,280px);z-index:2;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--soot))}
 .hero-grid{position:relative;z-index:3;display:grid;gap:clamp(20px,3vw,32px);max-width:720px}
 .hero h1{display:block;margin:0;max-width:14ch}
-.hero h1{max-width:none}.hero h1 span.l2.l2.l2{color:var(--spark);font-size:clamp(38px,7.4vw,62px)}
 .hero .l1,.hero .l2{display:block;text-align:start;font-size:clamp(32px,6.4vw,52px);line-height:1.08;letter-spacing:-.01em;padding:0;text-wrap:pretty}
+.hero h1{max-width:none}.hero h1 span.l2.l2.l2{color:var(--spark);font-size:clamp(38px,7.4vw,62px)}
 .hero-side{text-align:start;max-width:46ch}
 .hero-side p{font-size:clamp(17px,1.3vw,19px);color:rgba(255,255,255,.9);text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .hero .preorder{color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(0,0,0,.6)}
@@ -704,40 +704,34 @@ label:has(.packsel){display:none!important}
 <!-- COMPARE -->
 <section class="sec" id="compare" aria-labelledby="cmp-title">
   <div class="wrap">
-    <h2 data-i18n="cmpH" id="cmp-title">Adds a layer. Replaces nothing.</h2>
-    <p data-i18n="cmpLede" class="lede" style="margin-top:20px">Breakers cut power. Smoke alarms wake people up. Last Spark does something different: it sits inside the panel and releases its agent when heat builds up.</p>
+    <h2 data-i18n="cmpH2" id="cmp-title">The missing layer is inside the panel.</h2>
+    <p data-i18n="cmpLede2" class="lede" style="margin-top:20px">Breakers cut power. Smoke alarms wake people up. Last Spark is the layer inside the closed panel: it releases its agent when heat builds up.</p>
     <div class="cmp-wrap" role="region" aria-labelledby="cmp-title" tabindex="0">
       <table class="cmp">
         <thead><tr><td></td><th data-i18n="cmpBreaker" scope="col">Breaker / RCD</th><th data-i18n="cmpSmoke" scope="col">Smoke alarm</th><th scope="col" class="ls">Last Spark</th></tr></thead>
         <tbody>
           <tr>
-            <th data-i18n="cmpR1" scope="row">Cuts power on an electrical fault</th>
+            <th data-i18n="cmpA1" scope="row">Fits inside the electrical panel</th>
             <td data-i18n-attr="data-col:cmpBreaker" data-col="Breaker / RCD" class="y"><span data-i18n="yes">Yes</span></td>
             <td data-i18n-attr="data-col:cmpSmoke" data-col="Smoke alarm" class="n"><span data-i18n="no">No</span></td>
-            <td data-col="Last Spark" class="ls n"><span data-i18n="no">No</span></td>
+            <td data-col="Last Spark" class="ls y"><span data-i18n="yes">Yes</span></td>
           </tr>
           <tr>
-            <th data-i18n="cmpR2" scope="row">Warns people in the house</th>
-            <td data-i18n-attr="data-col:cmpBreaker" data-col="Breaker / RCD" class="n"><span data-i18n="no">No</span></td>
-            <td data-i18n-attr="data-col:cmpSmoke" data-col="Smoke alarm" class="y"><span data-i18n="yes">Yes</span></td>
-            <td data-col="Last Spark" class="ls n"><span data-i18n="no">No</span></td>
-          </tr>
-          <tr>
-            <th data-i18n="cmpR3" scope="row">Releases its agent inside the closed panel when heat builds up.</th>
+            <th data-i18n-html="cmpA3" scope="row">Triggers at <span data-activation-c>170°C</span></th>
             <td data-i18n-attr="data-col:cmpBreaker" data-col="Breaker / RCD" class="n"><span data-i18n="no">No</span></td>
             <td data-i18n-attr="data-col:cmpSmoke" data-col="Smoke alarm" class="n"><span data-i18n="no">No</span></td>
             <td data-col="Last Spark" class="ls y"><span data-i18n="yes">Yes</span></td>
           </tr>
           <tr>
-            <th data-i18n="cmpR4" scope="row">Works with nobody home</th>
-            <td data-i18n-attr="data-col:cmpBreaker" data-col="Breaker / RCD"><span data-i18n="partly">Partly</span></td>
+            <th data-i18n="cmpA4" scope="row">Releases an aerosol cloud inside the closed panel</th>
+            <td data-i18n-attr="data-col:cmpBreaker" data-col="Breaker / RCD" class="n"><span data-i18n="no">No</span></td>
             <td data-i18n-attr="data-col:cmpSmoke" data-col="Smoke alarm" class="n"><span data-i18n="no">No</span></td>
             <td data-col="Last Spark" class="ls y"><span data-i18n="yes">Yes</span></td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p data-i18n="cmpNote" class="small cmp-note">Adds to your smoke alarm, doesn’t replace it. Keep your breakers, RCDs and smoke alarms, and keep testing them. Last Spark works alongside them.</p>
+    <p data-i18n="cmpNote2" class="small cmp-note">Keep your breaker and smoke alarm, and keep testing them. Add the layer inside the panel.</p>
   </div>
 </section>
 
