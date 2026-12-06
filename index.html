@@ -6,15 +6,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var L={en:1,he:1,ar:1,es:1,fr:1,de:1,pt:1,it:1},q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],l=L[q]?q:'en';var d=document.documentElement;d.lang=l;d.dir=(l==='he'||l==='ar')?'rtl':'ltr'}catch(e){}})();</script>
 <title>Last Spark | A DIN-rail module for your electrical panel</title>
-<meta name="description" content="A small module that sits on the DIN rail or attaches with the adhesive back, inside your electrical panel, next to the breakers. No app. Join the waitlist.">
+<meta name="description" content="A small module that sits on the DIN rail or attaches with the adhesive back, inside your electrical panel, next to the breakers. Join early access.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Last Spark | A DIN-rail module for your electrical panel">
-<meta property="og:description" content="A small module that sits on the DIN rail or attaches with the adhesive back, inside your electrical panel, next to the breakers. No app. Join the waitlist.">
-<!-- At launch: make og:image an absolute URL on the real domain, and un-comment the canonical link below (no domain yet). -->
-<meta property="og:image" content="media/hero-poster.jpg">
-<!-- <link rel="canonical" href="https://YOUR-DOMAIN/"> -->
+<meta property="og:description" content="A small module that sits on the DIN rail or attaches with the adhesive back, inside your electrical panel, next to the breakers. Join early access.">
+<meta property="og:image" content="https://grock-master09091.github.io/grock/media/product-white-logo.jpg">
 <meta name="theme-color" content="#131315">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://grock-master09091.github.io/grock/">
+<meta property="og:url" content="https://grock-master09091.github.io/grock/">
+<meta property="og:image" content="https://grock-master09091.github.io/grock/media/product-white-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Last Spark | A DIN-rail module for your electrical panel">
+<meta name="twitter:description" content="A small module that sits on the DIN rail or attaches with the adhesive back, inside your electrical panel, next to the breakers. Join early access.">
+<meta name="twitter:image" content="https://grock-master09091.github.io/grock/media/product-white-logo.jpg">
 <link rel="preload" as="font" type="font/woff" href="fonts/anton.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="fonts/fira-400.woff" crossorigin>
 <link rel="preload" as="image" href="media/hero-poster.jpg">
@@ -113,7 +120,8 @@ h3{font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15}
 .hero-join{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.4em;row-gap:2px;white-space:normal;max-width:100%;height:auto;min-height:52px;padding-block:12px}
 .cta-label{text-wrap:pretty;text-align:center}
 .cta-price-wrap{white-space:nowrap;unicode-bidi:isolate}
-.cta-price{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
+.cta-price{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;unicode-bidi:isolate}
+@media (max-width:640px){.cta-price-wrap,.cta-price{white-space:normal;text-align:center}}
 #shop,#waitlist,#wlform{scroll-margin-top:80px}
 @media (max-width:1000px){
   .hero-act .ctas{width:100%}
@@ -472,6 +480,8 @@ label:has(.packsel){display:none!important}
   .see-track{scroll-behavior:auto}
 }
 
+.foot-osek{margin-top:28px;font-size:13px;line-height:1.5;color:var(--mute);max-width:70ch}
+.foot-osek[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -497,7 +507,7 @@ label:has(.packsel){display:none!important}
   <path fill="#733729" d="M7012.40,2311.93 Q7078.34,2470.28 7239.82,2536.22 Q7078.34,2602.16 7012.40,2760.52 Q6946.46,2602.16 6784.99,2536.22 Q6946.46,2470.28 7012.40,2311.93 Z"/>
 </svg></a>
     <nav data-i18n-attr="aria-label:navMain" class="nav-links" id="navlinks" aria-label="Main">
-      <a data-i18n="shopNow" data-shop-nav hidden href="order.html">Shop now</a>
+      <a data-i18n="shopNow" data-shop-nav hidden href="order.html">Get early access</a>
       <a data-i18n="nav_how" href="#how">How it works</a>
       <a data-i18n="nav_wait" href="#shop">Waitlist</a>
       <a data-i18n="nav_pro" href="#pro">For business</a>
@@ -525,14 +535,13 @@ label:has(.packsel){display:none!important}
     <h1 id="hero-title"><span data-i18n="h1l1" class="l1">The one place</span> <span data-i18n="h1l2" class="l2">you never look.</span></h1>
     <div class="hero-side">
       <p data-i18n="heroSide">A small module that sits on the DIN rail or attaches with the adhesive back, inside your electrical panel, next to the breakers. No app.</p>
-      <p data-i18n="forNights" class="for-nights">For the nights everyone’s asleep.</p>
     </div>
     <div class="hero-act">
       <div class="ctas">
-        <button type="button" class="btn btn-fire hero-join" data-quick-join data-join-price>Get early access · $39.90 + shipping</button>
+        <button type="button" class="btn btn-fire hero-join" data-quick-join data-join-price>Get early access · $39.90 + shipping, final price confirmed by email</button>
         <a data-i18n="nav_pro" class="btn btn-line" href="#pro">For business</a>
       </div>
-      <p data-i18n-html="preorder" class="preorder"><b>No payment now.</b> We'll email you when it ships. No spam.</p>
+      <p data-i18n-html="preorder" class="preorder"><b>No payment now.</b> We'll email you before any charge. No spam.</p>
     </div>
   </div>
 </section>
@@ -563,12 +572,6 @@ label:has(.packsel){display:none!important}
       </div>
       <div class="dev-gal-slide">
         <picture>
-          <source data-srcset="media/agent-size.webp" type="image/webp">
-          <img data-src="media/agent-size.jpg" width="1080" height="1080" alt="Agent amount by size: 10 g, 20 g, 30 g and coverage volume." data-i18n-attr="alt:devAgentSizeAlt" loading="lazy">
-        </picture>
-      </div>
-      <div class="dev-gal-slide">
-        <picture>
           <source data-srcset="media/spec/spec-02-hero.webp" type="image/webp">
           <img data-src="media/spec/spec-02-hero.jpg" width="1080" height="1080" alt="Last Spark module. On-screen text: Small enough to forget. There when it matters." data-i18n-attr="alt:devSpecAlt2" loading="lazy">
         </picture>
@@ -593,7 +596,7 @@ label:has(.packsel){display:none!important}
       <p data-i18n="devLede" class="lede" style="margin-top:20px">One red module. It does nothing at all until the one night it has to.</p>
       <dl class="specs">
         <div><dt class="stat-num"><span data-activation-c="cap">170°C</span></dt><dd data-i18n="spec3dd">Activation temperature. Triggers by itself, at the device or along its leads</dd></div>
-        <div><dt class="stat-text" data-i18n="notConfirmed">Not yet confirmed</dt><dd data-i18n="devLife">Service life. We will publish it once it is verified.</dd></div>
+        <div hidden><dt class="stat-text" data-i18n="notConfirmed">Not yet confirmed</dt><dd data-i18n="devLife">Service life. We will publish it once it is verified.</dd></div>
       </dl>
       <p data-i18n-html="devNotes" class="small device-notes">Activation temperature: <span data-activation-c>170°C</span>. Service life follows the manufacturer's specification. We will confirm both against the first batch's lab test report before launch.</p>
     </div>
@@ -601,52 +604,20 @@ label:has(.packsel){display:none!important}
 </section>
 <section class="sec pillars" id="pillars" aria-labelledby="pillars-title">
   <div class="wrap">
-    <h2 data-i18n="whyLS" id="pillars-title" class="sr">Why Last Spark</h2>
+    <h2 data-i18n="whyLS" id="pillars-title">Why Last Spark</h2>
     <div class="pillar-grid">
       <div class="pillar"><span class="k">1</span><h3 data-i18n="p1h">Works on its own.</h3><p data-i18n="p1p">No app.</p></div>
-      <div class="pillar"><span class="k">2</span><h3 data-i18n="p2h">Sits inside your electrical panel, right where it matters.</h3><p data-i18n="p2p">On the DIN rail or with the sticker on the back.</p></div>
-      <div class="pillar"><span class="k">3</span><h3 data-i18n="p3h">Sits quietly in your panel, every night.</h3><p data-i18n="p3p">No payment now.</p></div>
+      <div class="pillar"><span class="k">2</span><h3 data-i18n-html="p2h">Triggers by itself at <span data-activation-c>170°C</span>.</h3></div>
+      <div class="pillar"><span class="k">3</span><h3 data-i18n="p3h">Made to look like it was always there.</h3></div>
     </div>
     <div class="aud">
-      <div><b data-i18n="audParents">Parents and homeowners</b><p data-i18n="forNights">For the nights everyone’s asleep.</p></div>
+      <div><b data-i18n="audParents">Parents and homeowners</b></div>
       <div><b data-i18n="audPro">Businesses & organizations</b><p data-i18n="audProP">Schools, offices, shops, and building and property managers.</p></div>
     </div>
     <p data-i18n="addon" class="addon">Adds to your smoke alarm, doesn’t replace it.</p>
   </div>
 </section>
 
-<!-- FACTS: short official headline figures only, each copied from the linked source. English is the binding version. -->
-<section class="sec facts" id="facts" aria-labelledby="facts-title">
-  <div class="wrap">
-    <h2 data-i18n="factsH" id="facts-title" class="facts-h">Read the official figures</h2>
-    <div class="fact-list">
-      <div class="fact">
-        <p class="fact-stat" data-i18n="statMHCLG">3,410 Wiring &amp; fuse‑box home fires</p>
-        <a href="https://assets.publishing.service.gov.uk/media/6a7c8fde154113c988fd98ae/FIRE0602.xlsx" target="_blank" rel="noopener" class="fact-src" data-i18n="srcMHCLG">MHCLG, England 2025/26</a>
-      </div>
-      <div class="fact">
-        <p class="fact-stat" data-i18n="statMoney">$2.4 billion Yearly electrical fire damage</p>
-        <a href="https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-electrical-fires" target="_blank" rel="noopener" class="fact-src" data-i18n="srcNFPA">NFPA, US 2020–2024 annual average</a>
-      </div>
-      <div class="fact">
-        <p class="fact-stat" data-i18n="statNFPA">46,652 Home electrical fires a year</p>
-        <a href="https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/home-electrical-fires" target="_blank" rel="noopener" class="fact-src" data-i18n="srcNFPA">NFPA, US 2020–2024 annual average</a>
-      </div>
-      <div class="fact">
-        <p class="fact-stat" data-i18n="statUSFA">255 Electrical home‑fire deaths</p>
-        <a href="https://www.usfa.fema.gov/data-insights/nfirs/archive/residential-fires/electrical.html" target="_blank" rel="noopener" class="fact-src" data-i18n="srcUSFA">USFA, US 2024</a>
-      </div>
-      <div class="fact">
-        <p class="fact-stat" data-i18n="statLFB">1,505 Fuse‑board fires</p>
-        <a href="https://www.london-fire.gov.uk/media/7174/foi-response-69391.pdf" target="_blank" rel="noopener" class="fact-src" data-i18n="srcLFB">London Fire Brigade, London 2014–2022 (2022 partial)</a>
-      </div>
-      <div class="fact">
-        <p class="fact-stat" data-i18n="statIL">4,451 Fires from electrical failure</p>
-        <a href="https://library.mevaker.gov.il/sites/DigitalLibrary/Documents/2024/2024.07-75A/2024.07-75A-203-Fire.pdf" target="_blank" rel="noopener" class="fact-src" data-i18n="srcIL">State Comptroller of Israel, investigated fires 2020–2022</a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- HOW IT WORKS: scroll-scrubbed on capable devices, static three steps otherwise -->
 <section id="how" aria-labelledby="how-title">
@@ -665,14 +636,14 @@ label:has(.packsel){display:none!important}
       </div>
       <div class="stage-text">
         <div class="dots"><span class="on"></span><span></span><span></span></div>
-        <article class="on"><h3 data-i18n="s1h">On the DIN rail or with the sticker on the back.</h3><p data-i18n="howS1p">Fits on the DIN rail, or sticks on with the adhesive on its back, next to your breakers.</p></article>
-        <article><h3 data-i18n="s2h">It needs no app.</h3><p data-i18n-html="howS2p">When the device or its blue thermal leads reach their activation point (<span data-activation-c>170°C</span>), it triggers by itself. Nobody has to be awake.</p></article>
+        <article class="on"><h3 data-i18n="s1h">Clips on the DIN rail or sticks on.</h3><p data-i18n="howS1p">Fits on the DIN rail, or sticks on with the adhesive on its back, next to your breakers.</p></article>
+        <article><h3 data-i18n-html="s2h">Triggers by itself at <span data-activation-c>170°C</span>.</h3><p data-i18n="howS2p">When the device or its thermal leads reach their activation point, it triggers by itself.</p></article>
         <article><h3 data-i18n="s3h">It stays there, ready for the worst night.</h3><p data-i18n="s3p">Designed to release its agent inside the closed panel when heat builds up.</p></article>
       </div>
     </div>
     <ol class="wrap how-steps" style="list-style:none">
-      <li><figure><img data-i18n-attr="alt:alt1" src="media/step-1.jpg" alt="The grey electrical panel with its door open and the narrow red Last Spark device fitted beside the breakers" width="432" height="720" loading="lazy"></figure><span data-i18n="step1" class="step-n">Step 1</span><h3 data-i18n="s1h">On the DIN rail or with the sticker on the back.</h3><p data-i18n="howS1p">Fits on the DIN rail, or sticks on with the adhesive on its back, next to your breakers.</p></li>
-      <li><figure><img data-i18n-attr="alt:alt2" src="media/step-2.jpg" alt="Sparks and a low flame inside the open electrical panel, beside the narrow red Last Spark device on the DIN rail" width="432" height="720" loading="lazy"></figure><span data-i18n="step2" class="step-n">Step 2</span><h3 data-i18n="s2h">It needs no app.</h3><p data-i18n-html="howS2p">When the device or its blue thermal leads reach their activation point (<span data-activation-c>170°C</span>), it triggers by itself. Nobody has to be awake.</p></li>
+      <li><figure><img data-i18n-attr="alt:alt1" src="media/step-1.jpg" alt="The grey electrical panel with its door open and the narrow red Last Spark device fitted beside the breakers" width="432" height="720" loading="lazy"></figure><span data-i18n="step1" class="step-n">Step 1</span><h3 data-i18n="s1h">Clips on the DIN rail or sticks on.</h3><p data-i18n="howS1p">Fits on the DIN rail, or sticks on with the adhesive on its back, next to your breakers.</p></li>
+      <li><figure><img data-i18n-attr="alt:alt2" src="media/step-2.jpg" alt="Sparks and a low flame inside the open electrical panel, beside the narrow red Last Spark device on the DIN rail" width="432" height="720" loading="lazy"></figure><span data-i18n="step2" class="step-n">Step 2</span><h3 data-i18n-html="s2h">Triggers by itself at <span data-activation-c>170°C</span>.</h3><p data-i18n="howS2p">When the device or its thermal leads reach their activation point, it triggers by itself.</p></li>
       <li><figure><img data-i18n-attr="alt:alt3" src="media/step-3.jpg" alt="Haze inside an open electrical panel, the Last Spark module on the DIN rail, no flame" width="432" height="720" loading="lazy"></figure><span data-i18n="step3" class="step-n">Step 3</span><h3 data-i18n="s3h">It stays there, ready for the worst night.</h3><p data-i18n="s3p">Designed to release its agent inside the closed panel when heat builds up.</p></li>
     </ol>
   </div>
@@ -685,7 +656,7 @@ label:has(.packsel){display:none!important}
 <section class="sec" id="inside" aria-labelledby="inside-title">
   <div class="wrap install-grid" style="grid-template-columns:minmax(0,760px)">
     <div>
-      <h2 data-i18n="instH" id="inside-title">On the DIN rail or with the sticker on the back.</h2>
+      <h2 data-i18n="instH" id="inside-title">Clips on the DIN rail or sticks on.</h2>
       <p data-i18n="instLede" class="lede" style="margin-top:20px">Fits on the DIN rail, or sticks on with the adhesive on its back, next to your breakers. Installation inside an electrical panel must follow your local electrical rules, and where required, be done by a qualified electrician.</p>
       <ul class="parts">
         <li><b data-i18n="part1b">Hot aerosol generator</b><span data-i18n="part1s">A solid compound that turns into a fine aerosol when triggered.</span></li>
@@ -735,28 +706,15 @@ label:has(.packsel){display:none!important}
   </div>
 </section>
 
-<!-- WHY LAST SPARK -->
-<section class="sec why" id="why" aria-labelledby="why-title">
-  <div class="wrap why-wrap">
-    <h2 data-i18n="whyH" id="why-title" class="why-h">Why Last Spark</h2>
-    <ul class="why-list">
-      <li data-i18n-html="why1"><b>A brand, not a part number.</b> One clear product, explained in your language.</li>
-      <li data-i18n-html="why2"><b>Simple to understand.</b> It sits beside your breakers and releases at <span data-activation-c>170°C</span>. That's it.</li>
-      <li data-i18n-html="why3"><b>Designed to belong in your panel.</b> Clean, compact, and made to look like it was always there.</li>
-      <li data-i18n-html="why4"><b>$39.90 + shipping.</b></li>
-    </ul>
-  </div>
-</section>
 
 <!-- SHOP -->
 <section class="sec light" id="shop" aria-labelledby="shop-title">
   <div class="wrap">
     <div class="shop-head">
       <div>
-        <h2 data-i18n="shopH" id="shop-title">Join the waitlist.</h2>
-                <p data-i18n="shopLede" class="lede" style="margin-top:20px">No payment now. We'll email you when it ships. No spam.</p>
+        <h2 data-i18n="shopH" id="shop-title">Join early access.</h2>
+        <p data-i18n="shopLede" class="lede" style="margin-top:20px">Your panel is closed tonight. Be first when Last Spark ships.</p>
       </div>
-      <p data-i18n-html="preorder" class="preorder"><b>No payment now.</b> We'll email you when it ships. No spam.</p>
     </div>
     <!-- Pack cards open the waitlist dialog. Prices come from LAUNCH_PRICE in the script. -->
     <div class="packs" id="packs" style="grid-template-columns:minmax(0,420px)"></div>
@@ -764,7 +722,7 @@ label:has(.packsel){display:none!important}
     <div class="waitlist" id="waitlist">
       <div>
         <h3 data-i18n="wlH3">Leave your email.</h3>
-        <p data-i18n="wlP" class="small" style="margin-top:10px">No payment now. We'll email you when it ships. No spam.</p>
+        <p data-i18n-html="preorder" class="preorder small" style="margin-top:10px"><b>No payment now.</b> We'll email you before any charge. No spam.</p>
       </div>
       <form id="wlform" class="wl" novalidate>
         <div class="wl-form">
@@ -772,10 +730,14 @@ label:has(.packsel){display:none!important}
             <input type="email" id="wl-mail" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="wl-mail-err">
             <span class="ferr" id="wl-mail-err" hidden></span>
           </label>
-          <button data-i18n="join" class="btn btn-dark" type="submit">Join the waitlist</button>
+          <button data-i18n="join" class="btn btn-dark" type="submit">Join early access</button>
           <label class="consent" for="wl-consent">
             <input type="checkbox" id="wl-consent" name="consent" value="yes" required aria-describedby="wl-consent-err">
-            <span data-i18n="consent">I agree to receive emails from Last Spark about the launch. I can unsubscribe anytime.</span>
+            <span data-i18n="consent">I agree to be contacted about my reservation. I can cancel anytime.</span>
+          </label>
+          <label class="consent" for="wl-marketing">
+            <input type="checkbox" id="wl-marketing" name="marketing" value="yes">
+            <span data-i18n="mktConsent">Send me marketing updates about Last Spark.</span>
           </label>
           <span class="ferr" id="wl-consent-err" hidden></span>
           <p class="lang-note small" data-i18n="binding">This page is a translation. If anything differs, the English version is the binding version.</p>
@@ -792,7 +754,7 @@ label:has(.packsel){display:none!important}
   <div class="wrap pro-grid">
     <div>
       <h2 data-i18n="proH" id="pro-title">One panel. Hundreds of people.</h2>
-      <p data-i18n="proLede" class="lede" style="margin-top:20px">Schools, offices and buildings run on panels nobody opens. Last Spark sits on the DIN rail or attaches with the adhesive back, right beside the breakers. No app.</p>
+      <p data-i18n="proLede" class="lede" style="margin-top:20px">Schools, offices and buildings run on panels nobody opens. Last Spark sits on the DIN rail or attaches with the adhesive back, right beside the breakers.</p>
       <table class="trade" hidden>
         <thead><tr><th scope="col">Pack</th><th scope="col" class="r">Units</th><th scope="col" class="r">Price</th><th scope="col" class="r">Per unit</th></tr></thead>
         <tbody id="tradebody"></tbody>
@@ -834,8 +796,13 @@ label:has(.packsel){display:none!important}
         <label class="field"><span data-i18n="lblEmail">Email</span><input id="f-mail" type="email" required autocomplete="email"></label>
         <label class="field"><span data-i18n="lblPanels">Number of electrical panels</span><select id="f-vol"><option data-i18n="under10" value="Under 10">Under 10</option><option>10–50</option><option>50+</option></select></label>
       </div>
+      <label class="consent" for="pro-marketing">
+        <input type="checkbox" id="pro-marketing" name="marketing" value="yes">
+        <span data-i18n="mktConsent">Send me marketing updates about Last Spark.</span>
+      </label>
       <button data-i18n="sendApp" class="btn btn-fire" type="submit">Request a quote for your organisation</button>
       <p data-i18n="proFormP" class="small">We'll get back to you with pricing for your number of panels.</p>
+      <p data-i18n-html="privRead" class="form-note">Read our <a href="privacy.html">privacy policy</a>.</p>
       <p class="formout" id="proout" aria-live="polite"></p>
       <p class="small" style="margin-top:12px"><a href="mailto:last.spark.org@gmail.com" data-i18n="footEmail">last.spark.org@gmail.com</a></p>
     </form>
@@ -845,9 +812,8 @@ label:has(.packsel){display:none!important}
 <!-- FINAL -->
 <section class="final" aria-labelledby="final-title">
   <div class="wrap sec">
-    <h2 data-i18n="forNights" id="final-title">For the nights everyone’s asleep.</h2>
-    <div class="ctas"><button data-i18n="join" type="button" class="btn btn-fire" data-reserve="">Join the waitlist</button><a data-i18n="nav_pro" class="btn btn-line" href="#pro">For business</a></div>
-    <p data-i18n-html="preorder" class="preorder"><b>No payment now.</b> We'll email you when it ships. No spam.</p>
+    <h2 data-i18n="shopH" id="final-title">Join early access.</h2>
+    <div class="ctas"><button data-i18n="join" type="button" class="btn btn-fire" data-reserve="">Join early access</button><a data-i18n="nav_pro" class="btn btn-line" href="#pro">For business</a></div>
   </div>
 </section>
 
@@ -871,7 +837,7 @@ label:has(.packsel){display:none!important}
       <div id="shipping"><h3 data-i18n="shipping">Shipping</h3><p data-i18n="shipP">Shipping cost will be confirmed by email.</p></div>
       <div id="returns"><h3 data-i18n="returns">Returns</h3><p data-i18n-html="retP">Read our <a href="returns.html">returns and terms</a>.</p></div>
       <div id="privacy"><h3 data-i18n="privacyShort">Privacy</h3><p data-i18n-html="privPolicies">Read our <a href="privacy.html">privacy policy</a>. It covers how we use waitlist and quote-form details.</p></div>
-      <div id="terms"><h3 data-i18n="terms">Terms</h3><p data-i18n="termsP">Not yet confirmed. Full terms, including the waitlist, will be published before we start taking orders.</p></div>
+      <div id="terms"><h3 data-i18n="terms">Terms</h3><p data-i18n="termsP">Signing up is a reservation and means we'll email you updates about Last Spark. You can cancel at any time. Full terms apply before any payment, and we'll send them to you then.</p></div>
       <div id="safety"><h3 data-i18n="safety">Safety notice</h3><p data-i18n="safetyP">Installation inside an electrical panel must follow your local electrical rules, and where required, be done by a qualified electrician. Does not replace breakers, RCDs, smoke alarms, inspections or any legal requirement. After any discharge, have the panel inspected before restoring power.</p></div>
     </div>
   </div>
@@ -893,7 +859,7 @@ label:has(.packsel){display:none!important}
     <div>
       <details><summary data-i18n="faq1q">Do I need an electrician to fit it?</summary><p data-i18n="faq1a">Installation inside an electrical panel must follow your local electrical rules, and where required, be done by a qualified electrician. It fits on the DIN rail, or sticks on with the adhesive on its back, next to your breakers.</p></details>
       <details><summary data-i18n="faq2q">How long does it last?</summary><p data-i18n="faq2a">Service life is not yet confirmed. We will publish it once it has been verified.</p></details>
-      <details><summary data-i18n="faq3q">Will it fit my electrical panel?</summary><p data-i18n="faq3a">Check your electrical panel before you join the waitlist, or ask your electrician.</p></details>
+      <details><summary data-i18n="faq3q">Will it fit my electrical panel?</summary><p data-i18n="faq3a">It measures 73 × 65 mm and fits standard DIN-rail panels, or sticks on with its adhesive back.</p></details>
       <details><summary data-i18n="faq4q">Will it damage my electrics?</summary><p data-i18n="faq4a">It's designed for electrical enclosures. After any activation, have an electrician inspect the panel before turning the power back on.</p></details>
     </div>
   </div>
@@ -924,6 +890,7 @@ label:has(.packsel){display:none!important}
       <div><h4 data-i18n="footContact">Contact</h4><a href="mailto:last.spark.org@gmail.com" data-i18n="footEmail">last.spark.org@gmail.com</a></div>
       <div><h4 data-i18n="polH">Policies</h4><a data-i18n="privacyShort" href="privacy.html">Privacy</a><a data-i18n="returns" href="returns.html">Returns</a><a data-i18n="shipping" href="#shipping">Shipping</a><a data-i18n="terms" href="#terms">Terms</a><a data-i18n="safety" href="#safety">Safety notice</a></div>
     </div>
+    <p class="foot-osek" data-osek-line hidden>Last Spark · Authorized dealer (Osek Murshe) No. <span data-osek-no></span> · last.spark.org@gmail.com</p>
     <div class="fine"><span>© <span id="yr">2026</span> Last Spark</span><span data-i18n="footFine">All videos on this site are product renders, not recordings of real tests.</span></div>
   </div>
 </footer>
@@ -931,10 +898,10 @@ label:has(.packsel){display:none!important}
 <!-- WAITLIST DIALOG: opened by every [data-reserve] button. -->
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
-  <div class="drawer-head"><h2 data-i18n="join" id="drawer-title">Join the waitlist</h2><button data-i18n-attr="aria-label:close" type="button" class="x" id="dlgclose" aria-label="Close">×</button></div>
+  <div class="drawer-head"><h2 data-i18n="join" id="drawer-title">Join early access</h2><button data-i18n-attr="aria-label:close" type="button" class="x" id="dlgclose" aria-label="Close">×</button></div>
   <form class="drawer-body wl" id="dlgform" novalidate>
     <div class="wl-form">
-    <p data-i18n-html="noticePay" class="notice"><b>No payment now.</b> We'll email you when it ships. No spam.</p>
+    <p data-i18n-html="noticePay" class="notice"><b>No payment now.</b> We'll email you before any charge. No spam.</p>
     <div id="dlgpick" class="pick"></div>
     <label class="field" for="d-mail"><span data-i18n="lblEmail">Email</span>
       <input type="email" id="d-mail" name="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="d-mail-err">
@@ -942,11 +909,15 @@ label:has(.packsel){display:none!important}
     </label>
     <label class="consent" for="d-consent">
       <input type="checkbox" id="d-consent" name="consent" value="yes" required aria-describedby="d-consent-err">
-      <span data-i18n="consent">I agree to receive emails from Last Spark about the launch. I can unsubscribe anytime.</span>
+      <span data-i18n="consent">I agree to be contacted about my reservation. I can cancel anytime.</span>
+    </label>
+    <label class="consent" for="d-marketing">
+      <input type="checkbox" id="d-marketing" name="marketing" value="yes">
+      <span data-i18n="mktConsent">Send me marketing updates about Last Spark.</span>
     </label>
     <span class="ferr" id="d-consent-err" hidden></span>
     <p class="lang-note small" data-i18n="binding">This page is a translation. If anything differs, the English version is the binding version.</p>
-    <button data-i18n="join" class="btn btn-fire" type="submit">Join the waitlist</button>
+    <button data-i18n="join" class="btn btn-fire" type="submit">Join early access</button>
     </div>
     <p data-i18n-html="privRead" class="form-note">Read our <a href="privacy.html">privacy policy</a>.</p>
     <p class="formout" id="dlgout" role="status" aria-live="polite"></p>
@@ -954,6 +925,7 @@ label:has(.packsel){display:none!important}
 </aside>
 
 
+<script src="site-config.js"></script>
 <script src="i18n.js"></script>
 <script>
 (() => {
@@ -978,7 +950,7 @@ label:has(.packsel){display:none!important}
     } catch (e) { return 'unknown'; }
   }
   lsUtm();
-  const WAITLIST_ENDPOINT = '';        // Formspree or Getform URL, e.g. 'https://formspree.io/f/xxxx'. Leave empty to disable submissions.
+  const WAITLIST_ENDPOINT = '';        // Formspree or Getform URL, e.g. 'https://formspree.io/f/xxxx'. Leave empty to send reservations by email to last.spark.org@gmail.com.
   const REEL_SRC = '';                 // Owner-approved How-section clip is media/reel-1.mp4. Set REEL_SRC='media/reel-1.mp4' to show it. Leave empty to render nothing (no request, no 404).
   const REEL_POSTER = '';              // Optional poster, e.g. 'media/reel-1.jpg'. Unused while REEL_SRC is empty.
   const REELS_GALLERY_LIVE = true;    // true: show the footer reels gallery when REELS has entries. Leave false to keep it hidden (no video request).
@@ -1028,10 +1000,10 @@ label:has(.packsel){display:none!important}
   const actTxt = cap => SHOW_ACTIVATION_TEMP ? ACTIVATION_C + '°C' : (cap ? t('j_highTempCap','High temperature') : t('j_highTemp','a high temperature'));
   const paintAct = () => $$('[data-activation-c]').forEach(el => el.textContent = actTxt(el.getAttribute('data-activation-c') === 'cap'));
   paintAct();
-  const launchPriceTxt = () => t('j_priceShip', '${price} + shipping').replace('${price}', '$' + LAUNCH_PRICE.toFixed(2));
+  const launchPriceTxt = () => t('j_priceShip', '${price} + shipping, final price confirmed by email').replace('${price}', '$' + LAUNCH_PRICE.toFixed(2));
   const checkoutUrl = () => (CHECKOUT_URL || '').trim();
   const checkoutOn = () => !!(CHECKOUT_LIVE && checkoutUrl());
-  const shopNowLabel = () => t('shopNow', 'Shop now');
+  const shopNowLabel = () => t('shopNow', 'Get early access');
 
   $('#yr').textContent = new Date().getFullYear();
   const store = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
@@ -1055,12 +1027,12 @@ label:has(.packsel){display:none!important}
         <p class="pack-sub">${t('j_oneUnit', p.sub)}</p>
         ${rail(p.units)}
         <div class="price num">${fmtCur(p.price)}</div>
-        <p class="per">${t('j_plusShip','+ shipping')}</p>
+        <p class="per">${launchPriceTxt()}</p>
         <p class="per">${t('j_device1','1 device')}</p>
         ${checkoutOn()
           ? `<a class="btn btn-dark" href="${checkoutUrl()}">${shopNowLabel()} · <span class="cta-price" dir="ltr">${launchPriceTxt()}</span><span class="sr">: ${p.name}</span></a>`
-          : `<button class="btn btn-dark" type="button" data-reserve="${p.id}">${t('join','Join the waitlist')}<span class="sr">: ${p.name}</span></button>`}
-        ${checkoutOn() ? '' : `<p class="preorder">${t('preorder','<b>No payment now.</b> We\'ll email you when it ships. No spam.')}</p>`}
+          : `<button class="btn btn-dark" type="button" data-reserve="${p.id}">${t('join','Join early access')}<span class="sr">: ${p.name}</span></button>`}
+        
       </article>`).join('');
     if (TRADE_LIVE) $('#tradebody').innerHTML = TRADES.map(t => `<tr><td class="big">${t.name}</td><td class="r num">${t.units}</td><td class="r num">${fmt(price(t))}</td><td class="r num">${fmt(+(price(t)/t.units).toFixed(2))}</td></tr>`).join('');
   };
@@ -1099,9 +1071,7 @@ label:has(.packsel){display:none!important}
   });
 
   const okMail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-  if (!WAITLIST_ENDPOINT) {
-    console.warn('Last Spark: WAITLIST_ENDPOINT is empty. Set it to your Formspree or Getform URL to collect sign-ups. Submissions are disabled until then.');
-  }
+  const CONTACT_MAIL = 'last.spark.org@gmail.com';
   const setFieldError = (input, errEl, msg) => {
     if (!input) return;
     input.setAttribute('aria-invalid', msg ? 'true' : 'false');
@@ -1192,24 +1162,38 @@ label:has(.packsel){display:none!important}
       const email = (mail.value || '').trim();
       if (!email) { setFieldError(mail, mailErr, t('j_errEmail0','Enter your email address.')); firstBad = firstBad || mail; }
       else if (!okMail(email)) { setFieldError(mail, mailErr, t('j_errEmail1','Enter an email address like name@example.com.')); firstBad = firstBad || mail; }
-      if (!consent.checked) { setFieldError(consent, consentErr, t('j_errConsent','Tick the box to agree to launch emails. You can unsubscribe anytime.')); firstBad = firstBad || consent; }
+      if (!consent.checked) { setFieldError(consent, consentErr, t('j_errConsent','Tick the box to agree to be contacted about your reservation. You can cancel anytime.')); firstBad = firstBad || consent; }
       if (firstBad) { out.textContent = t('j_errCheck','Please check the highlighted fields.'); out.className = 'formout is-error'; firstBad.focus(); return; }
-      if (!WAITLIST_ENDPOINT) {
-        out.textContent = t('j_wlUnavail','The waitlist is temporarily unavailable. Please try again later.');
-        out.className = 'formout is-unavailable';
-        return;
-      }
+      const marketing = form.querySelector('input[name="marketing"]');
+      const mktOn = !!(marketing && marketing.checked);
+      const mktLine = t('j_mktLine','Marketing updates: {yesno}').replace('{yesno}', mktOn ? t('yes','Yes') : t('no','No'));
+      const payload = {
+        email,
+        country: (country && country.value) || '',
+        consent: 'yes',
+        marketing: mktOn ? 'yes' : 'no',
+        source: lsUtm(),
+        timestamp: new Date().toISOString()
+      };
+      const openMailto = () => {
+        const subject = t('j_mailSubj','Last Spark reservation');
+        const body = [
+          t('j_mailIntro','I would like to reserve Last Spark.'),
+          'Email: ' + email,
+          payload.country ? 'Country: ' + payload.country : '',
+          mktLine,
+          'Source: ' + payload.source
+        ].filter(Boolean).join('\n');
+        location.href = 'mailto:' + CONTACT_MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        out.textContent = t('j_mailOpen','Your email app should open with your reservation. If it does not, write to last.spark.org@gmail.com.');
+        out.className = 'formout is-ok';
+      };
+      if (!WAITLIST_ENDPOINT) { openMailto(); return; }
       try {
         const res = await fetch(WAITLIST_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            email,
-            country: (country && country.value) || '',
-            consent: 'yes',
-            source: lsUtm(),
-            timestamp: new Date().toISOString()
-          })
+          body: JSON.stringify(payload)
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         paintWlOk(out);
@@ -1217,8 +1201,7 @@ label:has(.packsel){display:none!important}
         setFieldError(mail, mailErr, '');
         setFieldError(consent, consentErr, '');
       } catch (err) {
-        out.textContent = t('j_wlFail',"We couldn't add you just now. Please try again.");
-        out.className = 'formout is-error';
+        openMailto();
       }
     });
   };
@@ -1230,8 +1213,21 @@ label:has(.packsel){display:none!important}
     const out = $('#proout');
     if (miss.length) { out.textContent = t('j_proAdd','Add {list} to request a quote.').replace('{list}', miss.map(m=>m[1]).join(document.documentElement.lang==='ar' ? '، ' : ', ')); out.className = 'formout is-error'; $(miss[0][0]).focus(); return; }
     if (!okMail($('#f-mail').value.trim())) { out.textContent = t('j_errEmail1','Enter an email address like name@example.com.'); out.className = 'formout is-error'; $('#f-mail').focus(); return; }
-    out.textContent = t('j_proUnavail','Quote requests are temporarily unavailable. Please try again later.');
-    out.className = 'formout is-unavailable';
+    const mktOn = !!(($('#proform') || document).querySelector('input[name="marketing"]') || {}).checked;
+    const mktLine = t('j_mktLine','Marketing updates: {yesno}').replace('{yesno}', mktOn ? t('yes','Yes') : t('no','No'));
+    const body = [
+      t('j_proMailIntro','I would like a quote for Last Spark for my organization.'),
+      'Name: ' + $('#f-name').value.trim(),
+      'Organization: ' + $('#f-co').value.trim(),
+      'Type: ' + (($('#f-type') && $('#f-type').value) || ''),
+      'Country: ' + (($('#f-country') && $('#f-country').value) || ''),
+      'Email: ' + $('#f-mail').value.trim(),
+      'Panels: ' + (($('#f-vol') && $('#f-vol').value) || ''),
+      mktLine
+    ].filter(Boolean).join('\n');
+    location.href = 'mailto:' + CONTACT_MAIL + '?subject=' + encodeURIComponent(t('j_proMailSubj','Last Spark quote request')) + '&body=' + encodeURIComponent(body);
+    out.textContent = t('j_mailOpen','Your email app should open with your reservation. If it does not, write to last.spark.org@gmail.com.');
+    out.className = 'formout is-ok';
   });
 
   // mobile menu
@@ -1342,7 +1338,6 @@ label:has(.packsel){display:none!important}
         wrap.append(document.createTextNode('· '));
         const pr = document.createElement('span');
         pr.className = 'cta-price';
-        pr.dir = 'ltr';
         pr.textContent = price;
         wrap.append(pr);
         el.append(lab, wrap);
@@ -1358,7 +1353,6 @@ label:has(.packsel){display:none!important}
       wrap.append(document.createTextNode('· '));
       const pr = document.createElement('span');
       pr.className = 'cta-price';
-      pr.dir = 'ltr';
       pr.textContent = price;
       wrap.append(pr);
       el.append(lab, wrap);
@@ -1381,7 +1375,7 @@ label:has(.packsel){display:none!important}
       const isHeader = el.classList.contains('nav-join') || el.classList.contains('btn-sm') || el.closest('.nav');
       el.textContent = isHeader ? short : long;
     });
-    $$('.preorder, [data-i18n="shopLede"], [data-i18n="wlP"], [data-i18n="noticePay"]').forEach(el => { el.hidden = true; });
+    $$('.preorder, [data-i18n="noticePay"]').forEach(el => { el.hidden = true; });
     const wl = $('#waitlist');
     if (wl) wl.hidden = true;
     $$('form.wl').forEach(f => { f.hidden = true; });

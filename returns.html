@@ -6,9 +6,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var L={en:1,he:1,ar:1,es:1,fr:1,de:1,pt:1,it:1},q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],l=L[q]?q:'en';var d=document.documentElement;d.lang=l;d.dir=(l==='he'||l==='ar')?'rtl':'ltr'}catch(e){}})();</script>
 <title>Returns &amp; Terms | Last Spark</title>
-<meta name="description" content="Last Spark returns, replacement warranty, price, delivery and installation notes.">
+<meta name="description" content="Last Spark returns, replacement warranty, price, early-access terms and installation notes.">
 <meta name="theme-color" content="#131315">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://grock-master09091.github.io/grock/returns.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Returns & Terms | Last Spark">
+<meta property="og:description" content="Last Spark returns, replacement warranty, price, early-access terms and installation notes.">
+<meta property="og:url" content="https://grock-master09091.github.io/grock/returns.html">
+<meta property="og:image" content="https://grock-master09091.github.io/grock/media/product-white-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Returns & Terms | Last Spark">
+<meta name="twitter:description" content="Last Spark returns, replacement warranty, price, early-access terms and installation notes.">
+<meta name="twitter:image" content="https://grock-master09091.github.io/grock/media/product-white-logo.jpg">
 <link rel="preload" as="font" type="font/woff" href="fonts/anton.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="fonts/fira-400.woff" crossorigin>
 <style>
@@ -76,6 +88,8 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute
 .fine{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 @media (max-width:1000px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.foot{grid-template-columns:minmax(0,1fr)}}
+.foot-osek{margin-top:28px;font-size:13px;line-height:1.5;color:var(--mute);max-width:70ch}
+.foot-osek[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -92,7 +106,7 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute
     </nav>
     <div class="nav-right">
       <div class="lang" id="lang"></div>
-      <a data-i18n="join" class="btn btn-fire btn-sm" href="index.html#waitlist">Join the waitlist</a>
+      <a data-i18n="join" class="btn btn-fire btn-sm" href="index.html#waitlist">Join early access</a>
       <button type="button" class="menubtn" id="menubtn" aria-controls="navlinks" aria-expanded="false">Menu</button>
     </div>
   </div>
@@ -101,17 +115,20 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute
 <main id="main" class="policy">
   <div class="wrap">
     <h1 data-i18n="rt_h1">Returns &amp; Terms</h1>
-    <p data-i18n="rt_lede" class="lede">This page explains our returns, replacement warranty, price, delivery and installation notes. It is written in plain language.</p>
+    <p data-i18n="rt_lede" class="lede">This page explains our returns, replacement warranty, price, early-access terms and installation notes. It is written in plain language.</p>
     <p class="lang-note small" data-i18n="rt_binding">This page is a translation. If anything differs, the English version is the binding version.</p>
-    <p data-i18n="rt_updated" class="updated">Last updated: 3 December 2026.</p>
+    <p data-i18n="rt_updated" class="updated">Last updated: 6 December 2026.</p>
 
     <article>
       <h2 data-i18n="rt_h_ret">Returns</h2>
       <p data-i18n="rt_ret">You can return the product within 30 days of receiving it. We pay the return shipping. Instead of a refund, you receive a new replacement unit. This is our warranty.</p>
       <p data-i18n="rt_rights">Your consumer rights under local law are preserved.</p>
 
-      <h2 data-i18n="rt_h_price">Price and delivery</h2>
-      <p data-i18n="rt_price">The price is $39.90 + shipping. Delivery times: to be updated.</p>
+      <h2 data-i18n="rt_h_price">Price</h2>
+      <p data-i18n="rt_price">The price is $39.90 + shipping, final price confirmed by email. There is no charge now and no commitment. We will confirm the final price, including shipping, by email before any payment.</p>
+
+      <h2 data-i18n="rt_h_terms">Early access terms</h2>
+      <p data-i18n="rt_terms">Signing up is a reservation and means we'll email you updates about Last Spark. You can cancel at any time. Full terms apply before any payment, and we'll send them to you then.</p>
 
       <h2 data-i18n="rt_h_inst">Installation</h2>
       <p data-i18n="rt_inst">Installation inside an electrical panel must follow your local electrical rules, and where required, be done by a qualified electrician.</p>
@@ -148,9 +165,11 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute
         <a data-i18n="safety" href="index.html#safety">Safety notice</a>
       </div>
     </div>
+    <p class="foot-osek" data-osek-line hidden>Last Spark · Authorized dealer (Osek Murshe) No. <span data-osek-no></span> · last.spark.org@gmail.com</p>
     <div class="fine"><span>© <span id="yr">2026</span> Last Spark</span><span data-i18n="rt_fine">This page does not use cookies.</span></div>
   </div>
 </footer>
+<script src="site-config.js"></script>
 <script src="i18n.js"></script>
 <script src="i18n-returns.js"></script>
 <script>

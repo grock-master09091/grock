@@ -5,10 +5,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var L={en:1,he:1,ar:1,es:1,fr:1,de:1,pt:1,it:1},q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],l=L[q]?q:'en';var d=document.documentElement;d.lang=l;d.dir=(l==='he'||l==='ar')?'rtl':'ltr'}catch(e){}})();</script>
-<title>Shop now | Last Spark</title>
-<meta name="description" content="Request a Last Spark order. You will not be charged now.">
+<title>Get early access | Last Spark</title>
+<meta name="description" content="Reserve Last Spark. No charge now, no commitment. The final price, including shipping, is confirmed by email before any payment.">
 <meta name="theme-color" content="#131315">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://grock-master09091.github.io/grock/order.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Get early access | Last Spark">
+<meta property="og:description" content="Reserve Last Spark. No charge now, no commitment. The final price, including shipping, is confirmed by email before any payment.">
+<meta property="og:url" content="https://grock-master09091.github.io/grock/order.html">
+<meta property="og:image" content="https://grock-master09091.github.io/grock/media/product-white-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Get early access | Last Spark">
+<meta name="twitter:description" content="Reserve Last Spark. No charge now, no commitment. The final price, including shipping, is confirmed by email before any payment.">
+<meta name="twitter:image" content="https://grock-master09091.github.io/grock/media/product-white-logo.jpg">
 <link rel="preload" as="font" type="font/woff" href="fonts/anton.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="fonts/fira-400.woff" crossorigin>
 <style>
@@ -113,6 +125,8 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 .order-contact{margin-top:16px;font-size:15px;color:var(--mute)}
 .order-contact a{color:var(--spark-text);text-decoration:underline}
 
+.foot-osek{margin-top:28px;font-size:13px;line-height:1.5;color:var(--mute);max-width:70ch}
+.foot-osek[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -121,7 +135,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
   <div class="wrap">
     <a data-i18n-attr="aria-label:brandHome" class="brand" href="index.html#top" aria-label="Last Spark, back to home"><img class="logo" src="media/logo.svg" width="72" height="34" alt="Last Spark"></a>
     <nav data-i18n-attr="aria-label:navPrimary" class="nav-links" id="navlinks" aria-label="Primary">
-      <a data-i18n="shopNow" href="order.html" aria-current="page">Shop now</a>
+      <a data-i18n="shopNow" href="order.html" aria-current="page">Get early access</a>
       <a data-i18n="nav_how" href="index.html#how">How it works</a>
       <a data-i18n="nav_wait" href="index.html#shop">Waitlist</a>
       <a data-i18n="nav_faq" href="index.html#faq">FAQ</a>
@@ -130,7 +144,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
     </nav>
     <div class="nav-right">
       <div class="lang" id="lang"></div>
-      <a data-i18n="join" class="btn btn-fire btn-sm" href="index.html#waitlist">Join the waitlist</a>
+      <a data-i18n="join" class="btn btn-fire btn-sm" href="index.html#waitlist">Join early access</a>
       <button type="button" class="menubtn" id="menubtn" aria-controls="navlinks" aria-expanded="false">Menu</button>
     </div>
   </div>
@@ -138,13 +152,13 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 
 <main id="main" class="policy">
   <div class="wrap">
-    <h1 data-i18n="or_h1">Shop now</h1>
+    <h1 data-i18n="or_h1">Get early access</h1>
 
     <div class="order-sum">
       <img src="media/product-white-logo.webp" width="1200" height="1200" data-i18n-attr="alt:or_photoAlt" alt="Last Spark module dimensions">
       <div>
         <h2 data-i18n="or_product">Last Spark</h2>
-        <p data-i18n="or_price" class="order-price">$39.90 + shipping</p>
+        <p data-i18n="or_price" class="order-price">$39.90 + shipping, final price confirmed by email</p>
         <div class="order-meta">
           <label class="field"><span data-i18n="or_qty">Quantity</span>
             <select id="or-qty" name="quantity" autocomplete="off">
@@ -196,12 +210,17 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
       <label class="field"><span data-i18n="or_notes">Notes</span> <span class="opt" data-i18n="or_opt">(optional)</span>
         <textarea id="or-notes" name="notes" maxlength="1000"></textarea>
       </label>
+      <label class="consent" for="or-marketing" style="display:flex;align-items:flex-start;gap:12px;margin:12px 0;">
+        <input type="checkbox" id="or-marketing" name="marketing" value="yes" style="width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--spark);">
+        <span data-i18n="mktConsent">Send me marketing updates about Last Spark.</span>
+      </label>
+      <p data-i18n-html="privRead" class="form-note">Read our <a href="privacy.html">privacy policy</a>.</p>
       <div class="order-actions">
-        <p data-i18n="or_note" class="order-note">This is an order request. You won't be charged now. We'll email you to confirm payment and shipping.</p>
-        <button data-i18n="or_submit" class="btn btn-fire" type="submit">Place order</button>
+        <p data-i18n="or_note" class="order-note">This is a reservation. No charge now, no commitment. We'll confirm the final price, including shipping, by email before any payment.</p>
+        <button data-i18n="or_submit" class="btn btn-fire" type="submit">Reserve</button>
         <div class="order-fallback">
           <p data-i18n-html="or_fallback">No email opened? Write to us at <a href="mailto:last.spark.org@gmail.com">last.spark.org@gmail.com</a>.</p>
-          <button data-i18n="or_copy" class="btn btn-sm order-copy" id="or-copy" type="button">Copy order details</button>
+          <button data-i18n="or_copy" class="btn btn-sm order-copy" id="or-copy" type="button">Copy reservation details</button>
           <p class="order-copied" id="or-copied" role="status" hidden></p>
         </div>
         <p class="formout" id="or-out" role="status"></p>
@@ -242,9 +261,11 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
         <a data-i18n="safety" href="index.html#safety">Safety notice</a>
       </div>
     </div>
+    <p class="foot-osek" data-osek-line hidden>Last Spark · Authorized dealer (Osek Murshe) No. <span data-osek-no></span> · last.spark.org@gmail.com</p>
     <div class="fine"><span>© <span id="yr">2026</span> Last Spark</span><span data-i18n="or_fine">This page does not use cookies.</span></div>
   </div>
 </footer>
+<script src="site-config.js"></script>
 <script src="i18n.js"></script>
 <script src="i18n-order.js"></script>
 <script>
@@ -287,7 +308,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
   const collect = () => {
     const q = Math.min(10, Math.max(1, parseInt(qtyEl.value, 10) || 1));
     return {
-      type: 'ORDER',
+      type: 'RESERVATION',
       name: (document.getElementById('or-name').value || '').trim(),
       email: (document.getElementById('or-email').value || '').trim(),
       phone: (document.getElementById('or-phone').value || '').trim(),
@@ -298,7 +319,8 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
       notes: (document.getElementById('or-notes').value || '').trim(),
       quantity: q,
       unitPrice: UNIT,
-      subtotal: Math.round(q * UNIT * 100) / 100
+      subtotal: Math.round(q * UNIT * 100) / 100,
+      marketing: !!(document.querySelector('#or-marketing') && document.querySelector('#or-marketing').checked) ? 'yes' : 'no'
     };
   };
   const mark = (el, ok) => { if (el) el.setAttribute('aria-invalid', ok ? 'false' : 'true'); };
@@ -321,7 +343,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
     return ok;
   };
   const orderBody = data => [
-    'Type: ORDER',
+    'Type: RESERVATION',
     'Name: ' + data.name,
     'Email: ' + data.email,
     'Phone: ' + data.phone,
@@ -332,10 +354,11 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
     'Quantity: ' + data.quantity,
     'Unit price: ' + money(data.unitPrice),
     'Subtotal: ' + money(data.subtotal),
-    'Shipping: to be confirmed',
+    'Shipping: final price including shipping confirmed by email before any payment',
+    'Marketing updates: ' + (data.marketing || 'no'),
     'Notes: ' + (data.notes || '')
   ].join('\n');
-  const mailtoHref = data => 'mailto:' + ORDER_MAIL + '?subject=' + encodeURIComponent('Last Spark order request') + '&body=' + encodeURIComponent(orderBody(data));
+  const mailtoHref = data => 'mailto:' + ORDER_MAIL + '?subject=' + encodeURIComponent(t('j_mailSubj', 'Last Spark reservation')) + '&body=' + encodeURIComponent(orderBody(data));
   const copyFallback = text => {
     const ta = document.createElement('textarea');
     ta.value = text;
@@ -379,12 +402,12 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
   const showOk = () => {
     if (!out) return;
     out.className = 'formout is-ok';
-    out.textContent = t('or_ok', "Thanks, your order request was received. We'll email you to confirm payment and shipping.");
+    out.textContent = t('or_ok', "Thanks, your reservation was received. We'll email you to confirm the final price, including shipping, before any payment.");
   };
   const showErr = () => {
     if (!out) return;
     out.className = 'formout is-error';
-    out.textContent = t('or_err', 'The order request could not be sent. You can email last.spark.org@gmail.com instead.');
+    out.textContent = t('or_err', 'The reservation could not be sent. You can email last.spark.org@gmail.com instead.');
   };
   if (form) form.addEventListener('submit', async ev => {
     ev.preventDefault();
