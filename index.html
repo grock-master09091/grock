@@ -115,6 +115,7 @@ h3{font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15}
 .hero-side{text-align:start;max-width:46ch}
 .hero-side p{font-size:clamp(17px,1.3vw,19px);color:rgba(255,255,255,.9);text-shadow:0 1px 8px rgba(0,0,0,.6)}
 .hero .preorder{color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.hero .hero-price{margin:12px 0 0;font-size:13px;line-height:1.45;color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(0,0,0,.6);max-width:36ch}
 .hero-act{display:grid;gap:16px}
 .hero-act .ctas{display:flex;flex-wrap:wrap;gap:10px}
 .hero-join{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.4em;row-gap:2px;white-space:normal;max-width:100%;height:auto;min-height:52px;padding-block:12px}
@@ -538,9 +539,10 @@ label:has(.packsel){display:none!important}
     </div>
     <div class="hero-act">
       <div class="ctas">
-        <button type="button" class="btn btn-fire hero-join" data-quick-join data-join-price>Get early access · $39.90 + shipping, final price confirmed by email</button>
+        <button type="button" class="btn btn-fire hero-join" data-quick-join data-i18n="earlyAccessCta">Get early access</button>
         <a data-i18n="nav_pro" class="btn btn-line" href="#pro">For business</a>
       </div>
+      <p class="hero-price" data-hero-price>$39.90 + shipping, final price confirmed by email</p>
       <p data-i18n-html="preorder" class="preorder"><b>No payment now.</b> We'll email you before any charge. No spam.</p>
     </div>
   </div>
@@ -596,7 +598,6 @@ label:has(.packsel){display:none!important}
       <p data-i18n="devLede" class="lede" style="margin-top:20px">One red module. It does nothing at all until the one night it has to.</p>
       <dl class="specs">
         <div><dt class="stat-num"><span data-activation-c="cap">170°C</span></dt><dd data-i18n="spec3dd">Activation temperature. Triggers by itself, at the device or along its leads</dd></div>
-        <div hidden><dt class="stat-text" data-i18n="notConfirmed">Not yet confirmed</dt><dd data-i18n="devLife">Service life. We will publish it once it is verified.</dd></div>
       </dl>
       <p data-i18n-html="devNotes" class="small device-notes">Activation temperature: <span data-activation-c>170°C</span>. Service life follows the manufacturer's specification. We will confirm both against the first batch's lab test report before launch.</p>
     </div>
@@ -755,10 +756,6 @@ label:has(.packsel){display:none!important}
     <div>
       <h2 data-i18n="proH" id="pro-title">One panel. Hundreds of people.</h2>
       <p data-i18n="proLede" class="lede" style="margin-top:20px">Schools, offices and buildings run on panels nobody opens. Last Spark sits on the DIN rail or attaches with the adhesive back, right beside the breakers.</p>
-      <table class="trade" hidden>
-        <thead><tr><th scope="col">Pack</th><th scope="col" class="r">Units</th><th scope="col" class="r">Price</th><th scope="col" class="r">Per unit</th></tr></thead>
-        <tbody id="tradebody"></tbody>
-      </table>
       <ul class="perks">
         <li data-i18n="perk1">Fits standard DIN-rail panels</li>
         <li data-i18n="perk2">Sits beside the breakers</li>
@@ -837,7 +834,7 @@ label:has(.packsel){display:none!important}
       <div id="shipping"><h3 data-i18n="shipping">Shipping</h3><p data-i18n="shipP">Shipping cost will be confirmed by email.</p></div>
       <div id="returns"><h3 data-i18n="returns">Returns</h3><p data-i18n-html="retP">Read our <a href="returns.html">returns and terms</a>.</p></div>
       <div id="privacy"><h3 data-i18n="privacyShort">Privacy</h3><p data-i18n-html="privPolicies">Read our <a href="privacy.html">privacy policy</a>. It covers how we use waitlist and quote-form details.</p></div>
-      <div id="terms"><h3 data-i18n="terms">Terms</h3><p data-i18n="termsP">Signing up is a reservation and means we'll email you updates about Last Spark. You can cancel at any time. Full terms apply before any payment, and we'll send them to you then.</p></div>
+      <div id="terms"><h3 data-i18n="terms">Terms</h3><p data-i18n="termsP">Signing up is a reservation. We'll email you only about your reservation; marketing updates only if you tick the box. You can cancel at any time. Full terms apply before any payment, and we'll send them to you then.</p></div>
       <div id="safety"><h3 data-i18n="safety">Safety notice</h3><p data-i18n="safetyP">Installation inside an electrical panel must follow your local electrical rules, and where required, be done by a qualified electrician. Does not replace breakers, RCDs, smoke alarms, inspections or any legal requirement. After any discharge, have the panel inspected before restoring power.</p></div>
     </div>
   </div>
@@ -859,7 +856,7 @@ label:has(.packsel){display:none!important}
     <div>
       <details><summary data-i18n="faq1q">Do I need an electrician to fit it?</summary><p data-i18n="faq1a">Installation inside an electrical panel must follow your local electrical rules, and where required, be done by a qualified electrician. It fits on the DIN rail, or sticks on with the adhesive on its back, next to your breakers.</p></details>
       <details><summary data-i18n="faq2q">How long does it last?</summary><p data-i18n="faq2a">Service life is not yet confirmed. We will publish it once it has been verified.</p></details>
-      <details><summary data-i18n="faq3q">Will it fit my electrical panel?</summary><p data-i18n="faq3a">It measures 73 × 65 mm and fits standard DIN-rail panels, or sticks on with its adhesive back.</p></details>
+      <details><summary data-i18n="faq3q">Will it fit my electrical panel?</summary><p data-i18n="faq3a">It fits standard DIN-rail panels, or sticks on with its adhesive back.</p></details>
       <details><summary data-i18n="faq4q">Will it damage my electrics?</summary><p data-i18n="faq4a">It's designed for electrical enclosures. After any activation, have an electrician inspect the panel before turning the power back on.</p></details>
     </div>
   </div>
@@ -1034,7 +1031,6 @@ label:has(.packsel){display:none!important}
           : `<button class="btn btn-dark" type="button" data-reserve="${p.id}">${t('join','Join early access')}<span class="sr">: ${p.name}</span></button>`}
         
       </article>`).join('');
-    if (TRADE_LIVE) $('#tradebody').innerHTML = TRADES.map(t => `<tr><td class="big">${t.name}</td><td class="r num">${t.units}</td><td class="r num">${fmt(price(t))}</td><td class="r num">${fmt(+(price(t)/t.units).toFixed(2))}</td></tr>`).join('');
   };
 
   const calc = () => { if (!TRADE_LIVE) return; const box = TRADES[1]; const unit = price(box)/box.units; const n = Math.max(0, +$('#c-units').value||0); const sell = Math.max(0, +$('#c-sell').value||0); const m = n*(sell-unit);
@@ -1324,40 +1320,8 @@ label:has(.packsel){display:none!important}
   };
 
   const paintJoinPrice = () => {
-    const on = checkoutOn();
-    const label = on ? shopNowLabel() : t('earlyAccessCta','Get early access');
     const price = launchPriceTxt();
-    $$('[data-join-price]').forEach(el => {
-      el.replaceChildren();
-      if (on) {
-        const lab = document.createElement('span');
-        lab.className = 'cta-label';
-        lab.textContent = label;
-        const wrap = document.createElement('span');
-        wrap.className = 'cta-price-wrap';
-        wrap.append(document.createTextNode('· '));
-        const pr = document.createElement('span');
-        pr.className = 'cta-price';
-        pr.textContent = price;
-        wrap.append(pr);
-        el.append(lab, wrap);
-        el.setAttribute('aria-label', label + ' · ' + price);
-        if (checkoutUrl()) el.setAttribute('data-checkout-href', checkoutUrl());
-        return;
-      }
-      const lab = document.createElement('span');
-      lab.className = 'cta-label';
-      lab.textContent = label;
-      const wrap = document.createElement('span');
-      wrap.className = 'cta-price-wrap';
-      wrap.append(document.createTextNode('· '));
-      const pr = document.createElement('span');
-      pr.className = 'cta-price';
-      pr.textContent = price;
-      wrap.append(pr);
-      el.append(lab, wrap);
-      el.setAttribute('aria-label', label + ' · ' + price);
-    });
+    $$('[data-hero-price]').forEach(el => { el.textContent = price; });
   };
   const orderNavOn = () => CHECKOUT_LIVE || ORDER_PREVIEW;
   const paintOrderNav = () => {
@@ -1371,10 +1335,11 @@ label:has(.packsel){display:none!important}
     const short = shopNowLabel();
     const long = short + ' · ' + launchPriceTxt();
     $$('[data-reserve], [data-quick-join]').forEach(el => {
-      if (el.hasAttribute('data-join-price')) return;
+      if (el.classList.contains('hero-join') || el.hasAttribute('data-hero-price')) return;
       const isHeader = el.classList.contains('nav-join') || el.classList.contains('btn-sm') || el.closest('.nav');
       el.textContent = isHeader ? short : long;
     });
+    $$('[data-hero-price]').forEach(el => { el.hidden = true; });
     $$('.preorder, [data-i18n="noticePay"]').forEach(el => { el.hidden = true; });
     const wl = $('#waitlist');
     if (wl) wl.hidden = true;
