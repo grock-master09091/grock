@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var L={en:1,he:1,ar:1,es:1,fr:1,de:1,pt:1,it:1},q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],l=L[q]?q:'en';var d=document.documentElement;d.lang=l;d.dir=(l==='he'||l==='ar')?'rtl':'ltr'}catch(e){}})();</script>
-<title>Get early access | Last Spark</title>
+<title>Pre-order | Last Spark</title>
 <meta name="description" content="Pre-order Last Spark. No payment now. We'll email you a payment link when stock is ready. Final price, including shipping, confirmed by email.">
 <meta name="theme-color" content="#131315">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://grock-master09091.github.io/grock/order.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Get early access | Last Spark">
+<meta property="og:title" content="Pre-order | Last Spark">
 <meta property="og:description" content="Pre-order Last Spark. No payment now. We'll email you a payment link when stock is ready. Final price, including shipping, confirmed by email.">
 <meta property="og:url" content="https://grock-master09091.github.io/grock/order.html">
 <meta property="og:image" content="https://grock-master09091.github.io/grock/media/product-white-logo.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Get early access | Last Spark">
+<meta name="twitter:title" content="Pre-order | Last Spark">
 <meta name="twitter:description" content="Pre-order Last Spark. No payment now. We'll email you a payment link when stock is ready. Final price, including shipping, confirmed by email.">
 <meta name="twitter:image" content="https://grock-master09091.github.io/grock/media/product-white-logo.jpg">
 <link rel="preload" as="font" type="font/woff" href="fonts/anton.woff" crossorigin>
@@ -52,7 +52,7 @@ h2{font:700 21px/1.25 "Fira Sans",sans-serif;letter-spacing:0;margin:36px 0 10px
 .btn:disabled{opacity:.55;cursor:wait;pointer-events:none}
 .btn-fire{background:var(--spark);color:#140804}
 .btn-fire:hover{background:var(--spark-hi)}
-.btn-sm{min-height:40px;padding:0 18px;font-size:15px}
+.btn-sm{min-height:40px;padding:0 18px;font-size:15px}.nav .btn-sm,.nav-links a{white-space:normal;line-height:1.2;height:auto;text-align:center}
 .nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--soot) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(255,255,255,.06)}
 .nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
 .brand{display:block;flex:none}
@@ -127,6 +127,8 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 
 .foot-osek{margin-top:28px;font-size:13px;line-height:1.5;color:var(--mute);max-width:70ch}
 .foot-osek[hidden]{display:none!important}
+.h-nopay{margin:.4em 0 1.1em;font:600 15px/1.35 "Fira Sans",sans-serif;color:var(--mute)}
+.btn{white-space:normal;text-align:center;height:auto;}
 </style>
 </head>
 <body>
@@ -135,16 +137,16 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
   <div class="wrap">
     <a data-i18n-attr="aria-label:brandHome" class="brand" href="index.html#top" aria-label="Last Spark, back to home"><img class="logo" src="media/logo.svg" width="72" height="34" alt="Last Spark"></a>
     <nav data-i18n-attr="aria-label:navPrimary" class="nav-links" id="navlinks" aria-label="Primary">
-      <a data-i18n="shopNow" href="order.html" aria-current="page">Get early access</a>
+      <a data-i18n="shopNow" href="order.html" aria-current="page">Pre-order · No payment now</a>
       <a data-i18n="nav_how" href="index.html#how">How it works</a>
-      <a data-i18n="nav_wait" href="index.html#shop">Waitlist</a>
+      <a data-i18n="nav_wait" href="index.html#shop">Pre-order · No payment now</a>
       <a data-i18n="nav_faq" href="index.html#faq">FAQ</a>
       <a data-i18n="privacyShort" href="privacy.html">Privacy</a>
       <a data-i18n="returns" href="returns.html">Returns</a>
     </nav>
     <div class="nav-right">
       <div class="lang" id="lang"></div>
-      <a data-i18n="join" class="btn btn-fire btn-sm" href="index.html#waitlist">Join early access</a>
+      <a data-i18n="join" class="btn btn-fire btn-sm" href="index.html#waitlist">Pre-order · No payment now</a>
       <button type="button" class="menubtn" id="menubtn" aria-controls="navlinks" aria-expanded="false">Menu</button>
     </div>
   </div>
@@ -152,7 +154,8 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 
 <main id="main" class="policy">
   <div class="wrap">
-    <h1 data-i18n="or_h1">Get early access</h1>
+    <h1 data-i18n="or_h1">Pre-order</h1>
+    <p data-i18n="noPayNow" class="h-nopay">No payment now</p>
 
     <div class="order-sum">
       <img src="media/product-white-logo.webp" width="1200" height="1200" data-i18n-attr="alt:or_photoAlt" alt="Last Spark module dimensions">
@@ -217,7 +220,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
       <p data-i18n-html="privRead" class="form-note">Read our <a href="privacy.html">privacy policy</a>.</p>
       <div class="order-actions">
         <p data-i18n="or_note" class="order-note">This is a pre-order. No payment now. We'll email you a payment link when stock is ready. Final price, including shipping, confirmed by email.</p>
-        <button data-i18n="or_submit" class="btn btn-fire" type="submit">Pre-order</button>
+        <button data-i18n="or_submit" class="btn btn-fire" type="submit">Pre-order · No payment now</button>
         <div class="order-fallback">
           <p data-i18n-html="or_fallback">No email opened? Write to us at <a href="mailto:last.spark.org@gmail.com">last.spark.org@gmail.com</a>.</p>
           <button data-i18n="or_copy" class="btn btn-sm order-copy" id="or-copy" type="button">Copy pre-order details</button>
@@ -245,7 +248,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
       <div>
         <h4 data-i18n="footProduct">Product</h4>
         <a data-i18n="nav_how" href="index.html#how">How it works</a>
-        <a data-i18n="nav_wait" href="index.html#shop">Waitlist</a>
+        <a data-i18n="nav_wait" href="index.html#shop">Pre-order · No payment now</a>
         <a data-i18n="nav_faq" href="index.html#faq">FAQ</a>
       </div>
       <div>

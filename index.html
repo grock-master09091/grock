@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var L={en:1,he:1,ar:1,es:1,fr:1,de:1,pt:1,it:1},q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],l=L[q]?q:'en';var d=document.documentElement;d.lang=l;d.dir=(l==='he'||l==='ar')?'rtl':'ltr'}catch(e){}})();</script>
 <title>Last Spark | A DIN-rail module for your electrical panel</title>
-<meta name="description" content="A small module that sits on the DIN rail or attaches with the adhesive back, inside your electrical panel, next to the breakers. Join early access.">
+<meta name="description" content="A small module that sits on the DIN rail or attaches with the adhesive back, inside your electrical panel, next to the breakers. Pre-order. No payment now.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Last Spark | A DIN-rail module for your electrical panel">
-<meta property="og:description" content="A small module that sits on the DIN rail or attaches with the adhesive back, inside your electrical panel, next to the breakers. Join early access.">
+<meta property="og:description" content="A small module that sits on the DIN rail or attaches with the adhesive back, inside your electrical panel, next to the breakers. Pre-order. No payment now.">
 <meta property="og:image" content="https://grock-master09091.github.io/grock/media/product-white-logo.jpg">
 <meta name="theme-color" content="#131315">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="1200">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Last Spark | A DIN-rail module for your electrical panel">
-<meta name="twitter:description" content="A small module that sits on the DIN rail or attaches with the adhesive back, inside your electrical panel, next to the breakers. Join early access.">
+<meta name="twitter:description" content="A small module that sits on the DIN rail or attaches with the adhesive back, inside your electrical panel, next to the breakers. Pre-order. No payment now.">
 <meta name="twitter:image" content="https://grock-master09091.github.io/grock/media/product-white-logo.jpg">
 <link rel="preload" as="font" type="font/woff" href="fonts/anton.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="fonts/fira-400.woff" crossorigin>
@@ -77,7 +77,9 @@ h3{font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15}
 .btn-dark{background:var(--a-ink);color:var(--aerosol)}
 .btn-dark:hover{background:#2c2c30}
 .btn-sm{min-height:40px;padding:0 18px;font-size:15px}
+.nav .btn-sm,.nav-links a{white-space:normal;line-height:1.2;height:auto;text-align:center}
 .preorder{font-size:14px;line-height:1.45;color:var(--mute);max-width:46ch}
+.h-nopay{margin:.35em 0 0;font:600 15px/1.35 "Fira Sans",sans-serif;color:var(--mute)}
 .preorder b{color:var(--ink);font-weight:600}
 .light .preorder,.light .preorder b{color:var(--a-mute)}
 .light .preorder b{color:var(--a-ink)}
@@ -95,7 +97,7 @@ h3{font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15}
 .nav-join{display:none}
 @media (max-width:1060px){.nav-links{display:none}.nav .btn-sm{display:none}
   .menubtn{display:inline-flex;align-items:center;flex:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font:600 15px "Fira Sans",sans-serif;cursor:pointer}
-  .nav-join{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:var(--spark);color:#140804;font:600 14px/1 "Fira Sans",sans-serif;cursor:pointer;white-space:nowrap}
+  .nav-join{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:40px;padding:6px 12px;border:0;border-radius:999px;background:var(--spark);color:#140804;font:600 13px/1.2 "Fira Sans",sans-serif;cursor:pointer;white-space:normal;text-align:center;max-width:11.5em;height:auto}
   .nav-join:hover{background:var(--spark-hi)}
   .nav-links.open{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:64px;margin:0;background:var(--soot);border-bottom:1px solid var(--line);padding:8px var(--pad) 16px}
   .nav-links.open a{padding:14px 0;font-size:19px;color:var(--ink);border-bottom:1px solid var(--line)}
@@ -345,7 +347,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],.consent:has(input[aria-i
 @media (max-width:900px){.packs{grid-template-columns:minmax(0,1fr)}.waitlist{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.wl-form{grid-template-columns:minmax(0,1fr)}}
 
-/* waitlist dialog (slides in from the right) */
+/* pre-order dialog (slides in from the right) */
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
 .scrim.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;z-index:61;top:0;right:0;height:100%;width:min(440px,100%);max-width:100%;min-width:0;box-sizing:border-box;overflow-x:hidden;background:var(--graphite);border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);visibility:hidden}
@@ -436,7 +438,7 @@ label:has(.packsel){display:none!important}
 .how-reel[hidden]{display:none}
 .how-reel video{display:block;width:100%;height:auto;border-radius:18px;background:#000}
 
-/* waitlist success + share */
+/* pre-order success + share */
 .wl.is-success .wl-form,
 .wl.is-success .form-note{display:none}
 .formout.is-ok .wl-ok-msg{margin:0}
@@ -508,16 +510,16 @@ label:has(.packsel){display:none!important}
   <path fill="#733729" d="M7012.40,2311.93 Q7078.34,2470.28 7239.82,2536.22 Q7078.34,2602.16 7012.40,2760.52 Q6946.46,2602.16 6784.99,2536.22 Q6946.46,2470.28 7012.40,2311.93 Z"/>
 </svg></a>
     <nav data-i18n-attr="aria-label:navMain" class="nav-links" id="navlinks" aria-label="Main">
-      <a data-i18n="shopNow" data-shop-nav hidden href="order.html">Get early access</a>
+      <a data-i18n="shopNow" data-shop-nav hidden href="order.html">Pre-order · No payment now</a>
       <a data-i18n="nav_how" href="#how">How it works</a>
-      <a data-i18n="nav_wait" href="#shop">Waitlist</a>
+      <a data-i18n="nav_wait" href="#shop">Pre-order · No payment now</a>
       <a data-i18n="nav_pro" href="#pro">For business</a>
       <a data-i18n="nav_faq" href="#faq">FAQ</a>
     </nav>
     <div class="nav-right">
       <div class="lang" id="lang"></div>
-      <button data-i18n="earlyAccessCta" type="button" class="btn btn-fire btn-sm" data-quick-join>Get early access</button>
-      <button data-i18n="earlyAccess" type="button" class="nav-join" data-quick-join>Early access</button>
+      <button data-i18n="earlyAccessCta" type="button" class="btn btn-fire btn-sm" data-quick-join>Pre-order · No payment now</button>
+      <button data-i18n="earlyAccess" type="button" class="nav-join" data-quick-join>Pre-order · No payment now</button>
       <button type="button" class="menubtn" id="menubtn" aria-controls="navlinks" aria-expanded="false">Menu</button>
     </div>
   </div>
@@ -539,7 +541,7 @@ label:has(.packsel){display:none!important}
     </div>
     <div class="hero-act">
       <div class="ctas">
-        <button type="button" class="btn btn-fire hero-join" data-quick-join data-i18n="earlyAccessCta">Get early access</button>
+        <button type="button" class="btn btn-fire hero-join" data-quick-join data-i18n="earlyAccessCta">Pre-order · No payment now</button>
         <a data-i18n="nav_pro" class="btn btn-line" href="#pro">For business</a>
       </div>
       <p class="hero-price" data-hero-price>$39.90 + shipping, final price confirmed by email</p>
@@ -713,11 +715,12 @@ label:has(.packsel){display:none!important}
   <div class="wrap">
     <div class="shop-head">
       <div>
-        <h2 data-i18n="shopH" id="shop-title">Join early access.</h2>
-        <p data-i18n="shopLede" class="lede" style="margin-top:20px">Your panel is closed tonight. Be first when Last Spark ships.</p>
+        <h2 data-i18n="shopH" id="shop-title">Pre-order</h2>
+        <p data-i18n="noPayNow" class="h-nopay">No payment now</p>
+        <p data-i18n="shopLede" class="lede" style="margin-top:20px">Your panel is closed tonight.</p>
       </div>
     </div>
-    <!-- Pack cards open the waitlist dialog. Prices come from LAUNCH_PRICE in the script. -->
+    <!-- Pack cards open the pre-order dialog. Prices come from LAUNCH_PRICE in the script. -->
     <div class="packs" id="packs" style="grid-template-columns:minmax(0,420px)"></div>
 
     <div class="waitlist" id="waitlist">
@@ -731,10 +734,10 @@ label:has(.packsel){display:none!important}
             <input type="email" id="wl-mail" name="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="wl-mail-err">
             <span class="ferr" id="wl-mail-err" hidden></span>
           </label>
-          <button data-i18n="join" class="btn btn-dark" type="submit">Join early access</button>
+          <button data-i18n="join" class="btn btn-dark" type="submit">Pre-order · No payment now</button>
           <label class="consent" for="wl-consent">
             <input type="checkbox" id="wl-consent" name="consent" value="yes" required aria-describedby="wl-consent-err">
-            <span data-i18n="consent">I agree to be contacted about my reservation. I can cancel anytime.</span>
+            <span data-i18n="consent">I agree to be contacted about my pre-order. I can cancel anytime.</span>
           </label>
           <label class="consent" for="wl-marketing">
             <input type="checkbox" id="wl-marketing" name="marketing" value="yes">
@@ -809,8 +812,9 @@ label:has(.packsel){display:none!important}
 <!-- FINAL -->
 <section class="final" aria-labelledby="final-title">
   <div class="wrap sec">
-    <h2 data-i18n="shopH" id="final-title">Join early access.</h2>
-    <div class="ctas"><button data-i18n="join" type="button" class="btn btn-fire" data-reserve="">Join early access</button><a data-i18n="nav_pro" class="btn btn-line" href="#pro">For business</a></div>
+    <h2 data-i18n="shopH" id="final-title">Pre-order</h2>
+        <p data-i18n="noPayNow" class="h-nopay">No payment now</p>
+    <div class="ctas"><button data-i18n="join" type="button" class="btn btn-fire" data-reserve="">Pre-order · No payment now</button><a data-i18n="nav_pro" class="btn btn-line" href="#pro">For business</a></div>
   </div>
 </section>
 
@@ -833,8 +837,8 @@ label:has(.packsel){display:none!important}
     <div class="legal-grid">
       <div id="shipping"><h3 data-i18n="shipping">Shipping</h3><p data-i18n="shipP">Shipping cost will be confirmed by email.</p></div>
       <div id="returns"><h3 data-i18n="returns">Returns</h3><p data-i18n-html="retP">Read our <a href="returns.html">returns and terms</a>.</p></div>
-      <div id="privacy"><h3 data-i18n="privacyShort">Privacy</h3><p data-i18n-html="privPolicies">Read our <a href="privacy.html">privacy policy</a>. It covers how we use waitlist and quote-form details.</p></div>
-      <div id="terms"><h3 data-i18n="terms">Terms</h3><p data-i18n="termsP">Signing up is a reservation. We'll email you only about your reservation; marketing updates only if you tick the box. You can cancel at any time. Full terms apply before any payment, and we'll send them to you then.</p></div>
+      <div id="privacy"><h3 data-i18n="privacyShort">Privacy</h3><p data-i18n-html="privPolicies">Read our <a href="privacy.html">privacy policy</a>. It covers how we use pre-order and quote-form details.</p></div>
+      <div id="terms"><h3 data-i18n="terms">Terms</h3><p data-i18n="termsP">Signing up is a pre-order. No payment now. We'll email you only about your pre-order; marketing updates only if you tick the box. You can cancel at any time. Full terms apply before any payment, and we'll send them to you then.</p></div>
       <div id="safety"><h3 data-i18n="safety">Safety notice</h3><p data-i18n="safetyP">Installation inside an electrical panel must follow your local electrical rules, and where required, be done by a qualified electrician. Does not replace breakers, RCDs, smoke alarms, inspections or any legal requirement. After any discharge, have the panel inspected before restoring power.</p></div>
     </div>
   </div>
@@ -883,7 +887,7 @@ label:has(.packsel){display:none!important}
   </g>
   <path fill="#733729" d="M7012.40,2311.93 Q7078.34,2470.28 7239.82,2536.22 Q7078.34,2602.16 7012.40,2760.52 Q6946.46,2602.16 6784.99,2536.22 Q6946.46,2470.28 7012.40,2311.93 Z"/>
 </svg><p data-i18n="footTag" style="margin-top:14px;max-width:34ch">A module for the inside of your electrical panel.</p></div>
-      <div><h4 data-i18n="footProduct">Product</h4><a data-i18n="nav_how" href="#how">How it works</a><a data-i18n="nav_wait" href="#shop">Waitlist</a><a data-i18n="nav_faq" href="#faq">FAQ</a></div>
+      <div><h4 data-i18n="footProduct">Product</h4><a data-i18n="nav_how" href="#how">How it works</a><a data-i18n="nav_wait" href="#shop">Pre-order · No payment now</a><a data-i18n="nav_faq" href="#faq">FAQ</a></div>
       <div><h4 data-i18n="footContact">Contact</h4><a href="mailto:last.spark.org@gmail.com" data-i18n="footEmail">last.spark.org@gmail.com</a></div>
       <div><h4 data-i18n="polH">Policies</h4><a data-i18n="privacyShort" href="privacy.html">Privacy</a><a data-i18n="returns" href="returns.html">Returns</a><a data-i18n="shipping" href="#shipping">Shipping</a><a data-i18n="terms" href="#terms">Terms</a><a data-i18n="safety" href="#safety">Safety notice</a></div>
     </div>
@@ -892,10 +896,10 @@ label:has(.packsel){display:none!important}
   </div>
 </footer>
 
-<!-- WAITLIST DIALOG: opened by every [data-reserve] button. -->
+<!-- Pre-order dialog: opened by every [data-reserve] button. -->
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
-  <div class="drawer-head"><h2 data-i18n="join" id="drawer-title">Join early access</h2><button data-i18n-attr="aria-label:close" type="button" class="x" id="dlgclose" aria-label="Close">×</button></div>
+  <div class="drawer-head"><h2 data-i18n="shopH" id="drawer-title">Pre-order</h2><button data-i18n-attr="aria-label:close" type="button" class="x" id="dlgclose" aria-label="Close">×</button></div>
   <form class="drawer-body wl" id="dlgform" novalidate>
     <div class="wl-form">
     <p data-i18n-html="noticePay" class="notice"><b>No payment now.</b> We'll email you before any charge. No spam.</p>
@@ -906,7 +910,7 @@ label:has(.packsel){display:none!important}
     </label>
     <label class="consent" for="d-consent">
       <input type="checkbox" id="d-consent" name="consent" value="yes" required aria-describedby="d-consent-err">
-      <span data-i18n="consent">I agree to be contacted about my reservation. I can cancel anytime.</span>
+      <span data-i18n="consent">I agree to be contacted about my pre-order. I can cancel anytime.</span>
     </label>
     <label class="consent" for="d-marketing">
       <input type="checkbox" id="d-marketing" name="marketing" value="yes">
@@ -914,7 +918,7 @@ label:has(.packsel){display:none!important}
     </label>
     <span class="ferr" id="d-consent-err" hidden></span>
     <p class="lang-note small" data-i18n="binding">This page is a translation. If anything differs, the English version is the binding version.</p>
-    <button data-i18n="join" class="btn btn-fire" type="submit">Join early access</button>
+    <button data-i18n="join" class="btn btn-fire" type="submit">Pre-order · No payment now</button>
     </div>
     <p data-i18n-html="privRead" class="form-note">Read our <a href="privacy.html">privacy policy</a>.</p>
     <p class="formout" id="dlgout" role="status" aria-live="polite"></p>
@@ -932,10 +936,10 @@ label:has(.packsel){display:none!important}
      1. Set CHECKOUT_LIVE = true.
      2. Set CHECKOUT_URL to the full WordPress.com / WooCommerce checkout or product URL.
      When both are set, every CTA becomes "Shop now" (header pill) or
-     "Shop now · $39.90 + shipping" (hero, shop, waitlist and other buttons) and
-     opens CHECKOUT_URL. The waitlist form and the "No payment now" reassurance
+     "Shop now · $39.90 + shipping" (hero, shop, pre-order and other buttons) and
+     opens CHECKOUT_URL. The pre-order form and the "No payment now" reassurance
      are hidden. If CHECKOUT_LIVE is false, or CHECKOUT_URL is empty, nothing
-     changes visually: Early access and the waitlist stay as they are.
+     changes visually: Pre-order and the form stay as they are.
   */
   const LAUNCH_PRICE = 39.90;          // launch price in USD, excluding shipping. Change this one number.
   // Which link brought the visitor (utm_source / utm_campaign / utm_content), kept for the session.
@@ -961,10 +965,10 @@ label:has(.packsel){display:none!important}
     { src: 'media/reels/reel-04.mp4', poster: 'media/reels/reel-04.jpg', name: 'Reel 4: 3:12 AM, your family is asleep, your electrical panel is not', requiresCheckout: true },
     { src: 'media/reels/reel-05.mp4', poster: 'media/reels/reel-05.jpg', name: 'Reel 5: nobody saw it start, same night, same house, one difference', requiresCheckout: true }
   ];
-  const CHECKOUT_LIVE = false;         // true: Shop now on every CTA, linking to CHECKOUT_URL. Leave false to keep Early access / waitlist.
+  const CHECKOUT_LIVE = false;         // true: Shop now on every CTA, linking to CHECKOUT_URL. Leave false to keep Pre-order.
   const CHECKOUT_URL = '';             // WordPress.com / WooCommerce checkout or product URL. Required when CHECKOUT_LIVE is true.
   const ORDER_PREVIEW = true;         // true: show Shop now first in the Menu, linking to order.html, even when CHECKOUT_LIVE is false. Leave false to hide it.
-  // One product: the DIN-rail module. Price is shown excluding shipping. Waitlist by default; checkout stays off until CHECKOUT_LIVE and CHECKOUT_URL are set (see the comment at the top of this script).
+  // One product: the DIN-rail module. Price is shown excluding shipping. Pre-order by default; checkout stays off until CHECKOUT_LIVE and CHECKOUT_URL are set (see the comment at the top of this script).
   const PRODUCTS = [
     {id:'unit', name:'Last Spark', units:1, price:LAUNCH_PRICE, sub:'One unit'}
   ];
@@ -1000,7 +1004,7 @@ label:has(.packsel){display:none!important}
   const launchPriceTxt = () => t('j_priceShip', '${price} + shipping, final price confirmed by email').replace('${price}', '$' + LAUNCH_PRICE.toFixed(2));
   const checkoutUrl = () => (CHECKOUT_URL || '').trim();
   const checkoutOn = () => !!(CHECKOUT_LIVE && checkoutUrl());
-  const shopNowLabel = () => t('shopNow', 'Get early access');
+  const shopNowLabel = () => t('shopNow', "Pre-order \u00b7 No payment now");
 
   $('#yr').textContent = new Date().getFullYear();
   const store = {get:k=>{try{return localStorage.getItem(k)}catch(e){return null}}, set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
@@ -1028,7 +1032,7 @@ label:has(.packsel){display:none!important}
         <p class="per">${t('j_device1','1 device')}</p>
         ${checkoutOn()
           ? `<a class="btn btn-dark" href="${checkoutUrl()}">${shopNowLabel()} · <span class="cta-price" dir="ltr">${launchPriceTxt()}</span><span class="sr">: ${p.name}</span></a>`
-          : `<button class="btn btn-dark" type="button" data-reserve="${p.id}">${t('join','Join early access')}<span class="sr">: ${p.name}</span></button>`}
+          : `<button class="btn btn-dark" type="button" data-reserve="${p.id}">${t('join',"Pre-order \u00b7 No payment now")}<span class="sr">: ${p.name}</span></button>`}
         
       </article>`).join('');
   };
@@ -1037,7 +1041,7 @@ label:has(.packsel){display:none!important}
     $('#c-cost').textContent = fmt(+unit.toFixed(2)); $('#c-month').textContent = fmt(Math.round(m)); $('#c-year').textContent = fmt(Math.round(m*12)); };
   ['#c-units','#c-sell'].forEach(id => $(id).addEventListener('input', calc));
 
-  // waitlist dialog
+  // pre-order dialog
   let lastFocus = null;
   const drawer = $('#drawer'), scrim = $('#scrim');
   const showPick = id => { const p = PRODUCTS.find(x=>x.id===id); $('#dlgpick').innerHTML = p ? `<b>${p.name}</b><span>${t('j_oneUnit', p.sub)}, ${launchPriceTxt()}</span>` : ''; };
@@ -1123,7 +1127,7 @@ label:has(.packsel){display:none!important}
     out.replaceChildren();
     const msg = document.createElement('p');
     msg.className = 'wl-ok-msg';
-    msg.textContent = t('j_youreIn',"You're in. We'll email you about your reservation.");
+    msg.textContent = t("j_youreIn","Your pre-order is in. No payment now. We'll email you a payment link when stock is ready. Final price, including shipping, will be confirmed in that email.");
     const ask = document.createElement('p');
     ask.className = 'wl-share-ask';
     ask.textContent = t('j_wlShare',"Know someone whose panel nobody's opened? Send them this.");
@@ -1158,14 +1162,14 @@ label:has(.packsel){display:none!important}
       const email = (mail.value || '').trim();
       if (!email) { setFieldError(mail, mailErr, t('j_errEmail0','Enter your email address.')); firstBad = firstBad || mail; }
       else if (!okMail(email)) { setFieldError(mail, mailErr, t('j_errEmail1','Enter an email address like name@example.com.')); firstBad = firstBad || mail; }
-      if (!consent.checked) { setFieldError(consent, consentErr, t('j_errConsent','Tick the box to agree to be contacted about your reservation. You can cancel anytime.')); firstBad = firstBad || consent; }
+      if (!consent.checked) { setFieldError(consent, consentErr, t('j_errConsent',"Tick the box to agree to be contacted about your pre-order. You can cancel anytime.")); firstBad = firstBad || consent; }
       if (firstBad) { out.textContent = t('j_errCheck','Please check the highlighted fields.'); out.className = 'formout is-error'; firstBad.focus(); return; }
       const marketing = form.querySelector('input[name="marketing"]');
       const mktOn = !!(marketing && marketing.checked);
       const mktLine = t('j_mktLine','Marketing updates: {yesno}').replace('{yesno}', mktOn ? t('yes','Yes') : t('no','No'));
       const signupAt = new Date().toISOString();
       const lang = document.documentElement.lang || 'en';
-      const subject = t('j_mailSubjEarly','Last Spark early access');
+      const subject = t('j_mailSubjEarly',"Last Spark pre-order");
       const payload = {
         email,
         country: (country && country.value) || '',
@@ -1178,7 +1182,7 @@ label:has(.packsel){display:none!important}
       };
       const openMailto = () => {
         const body = [
-          t('j_mailIntro','I would like to reserve Last Spark.'),
+          t('j_mailIntro',"I would like to pre-order Last Spark."),
           'Email: ' + email,
           payload.country ? 'Country: ' + payload.country : '',
           mktLine,
@@ -1187,7 +1191,7 @@ label:has(.packsel){display:none!important}
           'Source: ' + payload.source
         ].filter(Boolean).join('\n');
         location.href = 'mailto:' + CONTACT_MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-        out.textContent = t('j_mailOpen','Your email app should open with your reservation. If it does not, write to last.spark.org@gmail.com.');
+        out.textContent = t('j_mailOpen',"Your email app should open with your pre-order. If it does not, write to last.spark.org@gmail.com.");
         out.className = 'formout is-ok';
       };
       const submitBtn = form.querySelector('[type="submit"]');
@@ -1221,7 +1225,7 @@ label:has(.packsel){display:none!important}
     const mktLine = t('j_mktLine','Marketing updates: {yesno}').replace('{yesno}', mktOn ? t('yes','Yes') : t('no','No'));
     const signupAt = new Date().toISOString();
     const lang = document.documentElement.lang || 'en';
-    const subject = t('j_mailSubjEarly','Last Spark early access');
+    const subject = t('j_mailSubjEarly',"Last Spark pre-order");
     const fields = {
       name: $('#f-name').value.trim(),
       organization: $('#f-co').value.trim(),
@@ -1248,7 +1252,7 @@ label:has(.packsel){display:none!important}
         'Signup: ' + signupAt
       ].filter(Boolean).join('\n');
       location.href = 'mailto:' + CONTACT_MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      out.textContent = t('j_mailOpen','Your email app should open with your reservation. If it does not, write to last.spark.org@gmail.com.');
+      out.textContent = t('j_mailOpen',"Your email app should open with your pre-order. If it does not, write to last.spark.org@gmail.com.");
       out.className = 'formout is-ok';
     };
     const submitBtn = form.querySelector('[type="submit"]');
