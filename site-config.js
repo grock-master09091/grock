@@ -1,10 +1,11 @@
 /* Last Spark site config.
-   Fill window.LS_BUSINESS_OSEK with the Israeli authorized-dealer (Osek Murshe)
-   number when it is issued, for example '123456789'. The footer identity line
-   ("Last Spark · Authorized dealer (Osek Murshe) No. …") stays hidden while
-   this value is empty. This is the only place to fill it.
+   Fill window.LS_BUSINESS_NAME and window.LS_BUSINESS_OSEK with the dealer
+   name and Israeli authorized-dealer (Osek Murshe) number. The footer
+   identity line stays hidden while the number is empty. This is the only
+   place to fill them.
    Never put a street address in this file. */
-window.LS_BUSINESS_OSEK = '';
+window.LS_BUSINESS_NAME = 'Adam Gorobets';
+window.LS_BUSINESS_OSEK = '329087266';
 /* Web3Forms public access key (client-side). This is the only place the
    key lives. If it is empty, every signup form falls back to mailto
    last.spark.org@gmail.com, so sign-ups are not lost. Do not put the
@@ -13,6 +14,7 @@ window.LS_WEB3FORMS_KEY = "55c7c896-f127-445f-a34c-2a2b1f278786";
 (function () {
   function paintOsek() {
     var n = String(window.LS_BUSINESS_OSEK || '').trim();
+    var name = String(window.LS_BUSINESS_NAME || '').trim();
     var lines = document.querySelectorAll('[data-osek-line]');
     for (var i = 0; i < lines.length; i++) {
       var el = lines[i];
@@ -20,6 +22,8 @@ window.LS_WEB3FORMS_KEY = "55c7c896-f127-445f-a34c-2a2b1f278786";
         el.hidden = true;
         continue;
       }
+      var nameSlot = el.querySelector('[data-osek-name]');
+      if (nameSlot) nameSlot.textContent = name;
       var slot = el.querySelector('[data-osek-no]');
       if (slot) slot.textContent = n;
       el.hidden = false;
