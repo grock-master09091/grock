@@ -49,6 +49,7 @@ h2{font:700 21px/1.25 "Fira Sans",sans-serif;letter-spacing:0;margin:36px 0 10px
 .skip:focus{position:fixed!important;left:12px;top:12px;width:auto;height:auto;clip:auto;z-index:100;background:var(--spark);color:#140804;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:600}
 :focus-visible{outline:3px solid var(--spark);outline-offset:3px;border-radius:4px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1.5px solid transparent;font:600 17px/1 "Fira Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:wait;pointer-events:none}
 .btn-fire{background:var(--spark);color:#140804}
 .btn-fire:hover{background:var(--spark-hi)}
 .btn-sm{min-height:40px;padding:0 18px;font-size:15px}
@@ -280,7 +281,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
     });
   }
 
-  // Same Formspree or Getform URL as index.html. Leave empty to send the order request by mailto.
+  // Sign-ups go through Web3Forms (LS_WEB3FORMS_KEY in site-config.js), with mailto fallback.
   const WAITLIST_ENDPOINT = '';
   const ORDER_MAIL = 'last.spark.org@gmail.com';
   const UNIT = 39.90;
@@ -408,6 +409,11 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
     out.className = 'formout is-error';
     out.textContent = t('or_err', 'The reservation could not be sent. You can email last.spark.org@gmail.com instead.');
   };
+  const showIn = () => {
+    if (!out) return;
+    out.className = 'formout is-ok';
+    out.textContent = t('j_youreIn', "You're in. We'll email you about your reservation.");
+  };
   if (form) form.addEventListener('submit', async ev => {
     ev.preventDefault();
     if (out) { out.textContent = ''; out.className = 'formout'; }
@@ -417,25 +423,49 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
       if (bad) bad.focus();
       return;
     }
-    const payload = Object.assign({ source: 'order', timestamp: new Date().toISOString() }, data);
-    if (WAITLIST_ENDPOINT) {
-      try {
-        const res = await fetch(WAITLIST_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error('fail');
-        showOk();
-        form.reset();
-        updateSubtotal();
-        return;
-      } catch (err) {
-        /* fall through to mailto */
+    const signupAt = new Date().toISOString();
+    const lang = document.documentElement.lang || 'en';
+    const subject = t('j_mailSubjEarly', 'Last Spark early access');
+    const fields = {
+      subject: subject,
+      form: 'reservation',
+      type: data.type,
+      name: data.name,
+      email: data.email,
+      phone: data.phone,
+      country: data.country,
+      city: data.city,
+      street: data.street,
+      postal: data.postal,
+      notes: data.notes,
+      quantity: data.quantity,
+      unit_price: money(data.unitPrice),
+      subtotal: money(data.subtotal),
+      marketing: data.marketing,
+      signup_at: signupAt,
+      language: lang
+    };
+    const openMailto = () => {
+      const body = orderBody(data) + '\nLanguage: ' + lang + '\nSignup: ' + signupAt;
+      window.location.href = 'mailto:' + ORDER_MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      if (out) {
+        out.className = 'formout is-ok';
+        out.textContent = t('j_mailOpen', 'Your email app should open with your reservation. If it does not, write to last.spark.org@gmail.com.');
       }
+    };
+    const submitBtn = form.querySelector('[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const sent = await (window.lsSubmitWeb3Forms ? window.lsSubmitWeb3Forms(fields) : Promise.resolve(false));
+      if (!sent) { openMailto(); return; }
+      showIn();
+      form.reset();
+      updateSubtotal();
+    } catch (err) {
+      openMailto();
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
     }
-    window.location.href = mailtoHref(data);
-    showOk();
   });
 })();
 </script>

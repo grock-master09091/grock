@@ -68,6 +68,7 @@ h3{font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1.5px solid transparent;font:600 17px/1 "Fira Sans",sans-serif;text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s,transform .1s}
+.btn:disabled{opacity:.55;cursor:wait;pointer-events:none}
 .btn:active{transform:scale(.98)}
 .btn-fire{background:var(--spark);color:#140804}
 .btn-fire:hover{background:var(--spark-hi)}
@@ -946,7 +947,7 @@ label:has(.packsel){display:none!important}
     } catch (e) { return 'unknown'; }
   }
   lsUtm();
-  const WAITLIST_ENDPOINT = '';        // Formspree or Getform URL, e.g. 'https://formspree.io/f/xxxx'. Leave empty to send reservations by email to last.spark.org@gmail.com.
+  const WAITLIST_ENDPOINT = '';        // unused: sign-ups go through Web3Forms (LS_WEB3FORMS_KEY in site-config.js), with mailto fallback.
   const REEL_SRC = '';                 // Owner-approved How-section clip is media/reel-1.mp4. Set REEL_SRC='media/reel-1.mp4' to show it. Leave empty to render nothing (no request, no 404).
   const REEL_POSTER = '';              // Optional poster, e.g. 'media/reel-1.jpg'. Unused while REEL_SRC is empty.
   const REELS_GALLERY_LIVE = true;    // true: show the footer reels gallery when REELS has entries. Leave false to keep it hidden (no video request).
@@ -1122,7 +1123,7 @@ label:has(.packsel){display:none!important}
     out.replaceChildren();
     const msg = document.createElement('p');
     msg.className = 'wl-ok-msg';
-    msg.textContent = t('j_wlOk',"You're on the waitlist. There's no launch date yet. We'll email you when there's news.");
+    msg.textContent = t('j_youreIn',"You're in. We'll email you about your reservation.");
     const ask = document.createElement('p');
     ask.className = 'wl-share-ask';
     ask.textContent = t('j_wlShare',"Know someone whose panel nobody's opened? Send them this.");
@@ -1162,67 +1163,108 @@ label:has(.packsel){display:none!important}
       const marketing = form.querySelector('input[name="marketing"]');
       const mktOn = !!(marketing && marketing.checked);
       const mktLine = t('j_mktLine','Marketing updates: {yesno}').replace('{yesno}', mktOn ? t('yes','Yes') : t('no','No'));
+      const signupAt = new Date().toISOString();
+      const lang = document.documentElement.lang || 'en';
+      const subject = t('j_mailSubjEarly','Last Spark early access');
       const payload = {
         email,
         country: (country && country.value) || '',
         consent: 'yes',
         marketing: mktOn ? 'yes' : 'no',
         source: lsUtm(),
-        timestamp: new Date().toISOString()
+        signup_at: signupAt,
+        language: lang,
+        form: form.id || 'waitlist'
       };
       const openMailto = () => {
-        const subject = t('j_mailSubj','Last Spark reservation');
         const body = [
           t('j_mailIntro','I would like to reserve Last Spark.'),
           'Email: ' + email,
           payload.country ? 'Country: ' + payload.country : '',
           mktLine,
+          'Language: ' + lang,
+          'Signup: ' + signupAt,
           'Source: ' + payload.source
         ].filter(Boolean).join('\n');
         location.href = 'mailto:' + CONTACT_MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
         out.textContent = t('j_mailOpen','Your email app should open with your reservation. If it does not, write to last.spark.org@gmail.com.');
         out.className = 'formout is-ok';
       };
-      if (!WAITLIST_ENDPOINT) { openMailto(); return; }
+      const submitBtn = form.querySelector('[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
       try {
-        const res = await fetch(WAITLIST_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const sent = await (window.lsSubmitWeb3Forms ? window.lsSubmitWeb3Forms(Object.assign({
+          subject: subject
+        }, payload)) : Promise.resolve(false));
+        if (!sent) { openMailto(); return; }
         paintWlOk(out);
         form.reset();
         setFieldError(mail, mailErr, '');
         setFieldError(consent, consentErr, '');
       } catch (err) {
         openMailto();
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
     });
   };
   bindWaitlist($('#wlform'));
   bindWaitlist($('#dlgform'));
-  $('#proform').addEventListener('submit', e => {
+  $('#proform').addEventListener('submit', async e => {
     e.preventDefault();
+    const form = $('#proform');
     const miss = [['#f-name',t('j_proName','your name')],['#f-co',t('j_proOrg','your organization name')],['#f-mail',t('j_proMail','your email')]].filter(([sel])=>!$(sel).value.trim());
     const out = $('#proout');
     if (miss.length) { out.textContent = t('j_proAdd','Add {list} to request a quote.').replace('{list}', miss.map(m=>m[1]).join(document.documentElement.lang==='ar' ? '، ' : ', ')); out.className = 'formout is-error'; $(miss[0][0]).focus(); return; }
     if (!okMail($('#f-mail').value.trim())) { out.textContent = t('j_errEmail1','Enter an email address like name@example.com.'); out.className = 'formout is-error'; $('#f-mail').focus(); return; }
-    const mktOn = !!(($('#proform') || document).querySelector('input[name="marketing"]') || {}).checked;
+    const mktOn = !!(form.querySelector('input[name="marketing"]') && form.querySelector('input[name="marketing"]').checked);
     const mktLine = t('j_mktLine','Marketing updates: {yesno}').replace('{yesno}', mktOn ? t('yes','Yes') : t('no','No'));
-    const body = [
-      t('j_proMailIntro','I would like a quote for Last Spark for my organization.'),
-      'Name: ' + $('#f-name').value.trim(),
-      'Organization: ' + $('#f-co').value.trim(),
-      'Type: ' + (($('#f-type') && $('#f-type').value) || ''),
-      'Country: ' + (($('#f-country') && $('#f-country').value) || ''),
-      'Email: ' + $('#f-mail').value.trim(),
-      'Panels: ' + (($('#f-vol') && $('#f-vol').value) || ''),
-      mktLine
-    ].filter(Boolean).join('\n');
-    location.href = 'mailto:' + CONTACT_MAIL + '?subject=' + encodeURIComponent(t('j_proMailSubj','Last Spark quote request')) + '&body=' + encodeURIComponent(body);
-    out.textContent = t('j_mailOpen','Your email app should open with your reservation. If it does not, write to last.spark.org@gmail.com.');
-    out.className = 'formout is-ok';
+    const signupAt = new Date().toISOString();
+    const lang = document.documentElement.lang || 'en';
+    const subject = t('j_mailSubjEarly','Last Spark early access');
+    const fields = {
+      name: $('#f-name').value.trim(),
+      organization: $('#f-co').value.trim(),
+      org_type: (($('#f-type') && $('#f-type').value) || ''),
+      country: (($('#f-country') && $('#f-country').value) || ''),
+      email: $('#f-mail').value.trim(),
+      panels: (($('#f-vol') && $('#f-vol').value) || ''),
+      marketing: mktOn ? 'yes' : 'no',
+      signup_at: signupAt,
+      language: lang,
+      form: 'quote'
+    };
+    const openMailto = () => {
+      const body = [
+        t('j_proMailIntro','I would like a quote for Last Spark for my organization.'),
+        'Name: ' + fields.name,
+        'Organization: ' + fields.organization,
+        fields.org_type ? 'Type: ' + fields.org_type : '',
+        fields.country ? 'Country: ' + fields.country : '',
+        'Email: ' + fields.email,
+        fields.panels ? 'Panels: ' + fields.panels : '',
+        mktLine,
+        'Language: ' + lang,
+        'Signup: ' + signupAt
+      ].filter(Boolean).join('\n');
+      location.href = 'mailto:' + CONTACT_MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      out.textContent = t('j_mailOpen','Your email app should open with your reservation. If it does not, write to last.spark.org@gmail.com.');
+      out.className = 'formout is-ok';
+    };
+    const submitBtn = form.querySelector('[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const sent = await (window.lsSubmitWeb3Forms ? window.lsSubmitWeb3Forms(Object.assign({ subject: subject }, fields)) : Promise.resolve(false));
+      if (!sent) { openMailto(); return; }
+      form.classList.add('is-success');
+      out.className = 'formout is-ok';
+      out.textContent = t('j_youreInPro',"You're in. We'll email you about your quote.");
+      form.reset();
+    } catch (err) {
+      openMailto();
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 
   // mobile menu

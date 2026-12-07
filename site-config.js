@@ -5,6 +5,11 @@
    this value is empty. This is the only place to fill it.
    Never put a street address in this file. */
 window.LS_BUSINESS_OSEK = '';
+/* Web3Forms public access key (client-side). This is the only place the
+   key lives. If it is empty, every signup form falls back to mailto
+   last.spark.org@gmail.com, so sign-ups are not lost. Do not put the
+   key in any other file. */
+window.LS_WEB3FORMS_KEY = "55c7c896-f127-445f-a34c-2a2b1f278786";
 (function () {
   function paintOsek() {
     var n = String(window.LS_BUSINESS_OSEK || '').trim();
@@ -26,3 +31,28 @@ window.LS_BUSINESS_OSEK = '';
     paintOsek();
   }
 })();
+
+window.lsWeb3FormsKey = function () {
+  return String(window.LS_WEB3FORMS_KEY || '').trim();
+};
+window.lsSubmitWeb3Forms = function (fields) {
+  var key = window.lsWeb3FormsKey();
+  if (!key) return Promise.resolve(false);
+  var body = {};
+  if (fields) {
+    Object.keys(fields).forEach(function (k) {
+      if (fields[k] !== undefined && fields[k] !== null) body[k] = fields[k];
+    });
+  }
+  body.access_key = key;
+  return fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(body)
+  }).then(function (res) {
+    if (!res.ok) return false;
+    return res.json().then(function (data) {
+      return !!(data && data.success);
+    }, function () { return false; });
+  }).catch(function () { return false; });
+};
