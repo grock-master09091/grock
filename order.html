@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>(function(){try{var L={en:1,he:1,ar:1,es:1,fr:1,de:1,pt:1,it:1},q=(location.search.match(/[?&]lang=([a-z]{2})/)||[])[1],l=L[q]?q:'en';var d=document.documentElement;d.lang=l;d.dir=(l==='he'||l==='ar')?'rtl':'ltr'}catch(e){}})();</script>
 <title>Get early access | Last Spark</title>
-<meta name="description" content="Reserve Last Spark. No charge now, no commitment. The final price, including shipping, is confirmed by email before any payment.">
+<meta name="description" content="Pre-order Last Spark. No payment now. We'll email you a payment link when stock is ready. Final price, including shipping, confirmed by email.">
 <meta name="theme-color" content="#131315">
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://grock-master09091.github.io/grock/order.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Get early access | Last Spark">
-<meta property="og:description" content="Reserve Last Spark. No charge now, no commitment. The final price, including shipping, is confirmed by email before any payment.">
+<meta property="og:description" content="Pre-order Last Spark. No payment now. We'll email you a payment link when stock is ready. Final price, including shipping, confirmed by email.">
 <meta property="og:url" content="https://grock-master09091.github.io/grock/order.html">
 <meta property="og:image" content="https://grock-master09091.github.io/grock/media/product-white-logo.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1200">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Get early access | Last Spark">
-<meta name="twitter:description" content="Reserve Last Spark. No charge now, no commitment. The final price, including shipping, is confirmed by email before any payment.">
+<meta name="twitter:description" content="Pre-order Last Spark. No payment now. We'll email you a payment link when stock is ready. Final price, including shipping, confirmed by email.">
 <meta name="twitter:image" content="https://grock-master09091.github.io/grock/media/product-white-logo.jpg">
 <link rel="preload" as="font" type="font/woff" href="fonts/anton.woff" crossorigin>
 <link rel="preload" as="font" type="font/woff" href="fonts/fira-400.woff" crossorigin>
@@ -216,11 +216,11 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
       </label>
       <p data-i18n-html="privRead" class="form-note">Read our <a href="privacy.html">privacy policy</a>.</p>
       <div class="order-actions">
-        <p data-i18n="or_note" class="order-note">This is a reservation. No charge now, no commitment. We'll confirm the final price, including shipping, by email before any payment.</p>
-        <button data-i18n="or_submit" class="btn btn-fire" type="submit">Reserve</button>
+        <p data-i18n="or_note" class="order-note">This is a pre-order. No payment now. We'll email you a payment link when stock is ready. Final price, including shipping, confirmed by email.</p>
+        <button data-i18n="or_submit" class="btn btn-fire" type="submit">Pre-order</button>
         <div class="order-fallback">
           <p data-i18n-html="or_fallback">No email opened? Write to us at <a href="mailto:last.spark.org@gmail.com">last.spark.org@gmail.com</a>.</p>
-          <button data-i18n="or_copy" class="btn btn-sm order-copy" id="or-copy" type="button">Copy reservation details</button>
+          <button data-i18n="or_copy" class="btn btn-sm order-copy" id="or-copy" type="button">Copy pre-order details</button>
           <p class="order-copied" id="or-copied" role="status" hidden></p>
         </div>
         <p class="formout" id="or-out" role="status"></p>
@@ -308,7 +308,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
   const collect = () => {
     const q = Math.min(10, Math.max(1, parseInt(qtyEl.value, 10) || 1));
     return {
-      type: 'RESERVATION',
+      type: 'PRE-ORDER',
       name: (document.getElementById('or-name').value || '').trim(),
       email: (document.getElementById('or-email').value || '').trim(),
       phone: (document.getElementById('or-phone').value || '').trim(),
@@ -343,7 +343,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
     return ok;
   };
   const orderBody = data => [
-    'Type: RESERVATION',
+    'Type: PRE-ORDER',
     'Name: ' + data.name,
     'Email: ' + data.email,
     'Phone: ' + data.phone,
@@ -358,7 +358,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
     'Marketing updates: ' + (data.marketing || 'no'),
     'Notes: ' + (data.notes || '')
   ].join('\n');
-  const mailtoHref = data => 'mailto:' + ORDER_MAIL + '?subject=' + encodeURIComponent(t('j_mailSubj', 'Last Spark reservation')) + '&body=' + encodeURIComponent(orderBody(data));
+  const mailtoHref = data => 'mailto:' + ORDER_MAIL + '?subject=' + encodeURIComponent(t('or_mailSubj', 'Last Spark pre-order')) + '&body=' + encodeURIComponent(orderBody(data));
   const copyFallback = text => {
     const ta = document.createElement('textarea');
     ta.value = text;
@@ -402,17 +402,17 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
   const showOk = () => {
     if (!out) return;
     out.className = 'formout is-ok';
-    out.textContent = t('or_ok', "Thanks, your reservation was received. We'll email you to confirm the final price, including shipping, before any payment.");
+    out.textContent = t('or_ok', "Your pre-order is in. No payment now. We'll email you a payment link when stock is ready. Final price, including shipping, will be confirmed in that email.");
   };
   const showErr = () => {
     if (!out) return;
     out.className = 'formout is-error';
-    out.textContent = t('or_err', 'The reservation could not be sent. You can email last.spark.org@gmail.com instead.');
+    out.textContent = t('or_err', "The pre-order could not be sent. You can email last.spark.org@gmail.com instead.");
   };
   const showIn = () => {
     if (!out) return;
     out.className = 'formout is-ok';
-    out.textContent = t('j_youreIn', "You're in. We'll email you about your reservation.");
+    out.textContent = t('or_ok', "Your pre-order is in. No payment now. We'll email you a payment link when stock is ready. Final price, including shipping, will be confirmed in that email.");
   };
   if (form) form.addEventListener('submit', async ev => {
     ev.preventDefault();
@@ -425,10 +425,10 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
     }
     const signupAt = new Date().toISOString();
     const lang = document.documentElement.lang || 'en';
-    const subject = t('j_mailSubjEarly', 'Last Spark early access');
+    const subject = t('or_mailSubj', 'Last Spark pre-order');
     const fields = {
       subject: subject,
-      form: 'reservation',
+      form: 'pre-order',
       type: data.type,
       name: data.name,
       email: data.email,
@@ -450,7 +450,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
       window.location.href = 'mailto:' + ORDER_MAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       if (out) {
         out.className = 'formout is-ok';
-        out.textContent = t('j_mailOpen', 'Your email app should open with your reservation. If it does not, write to last.spark.org@gmail.com.');
+        out.textContent = t('or_mailOpen', "Your email app should open with your pre-order. If it does not, write to last.spark.org@gmail.com.");
       }
     };
     const submitBtn = form.querySelector('[type="submit"]');
