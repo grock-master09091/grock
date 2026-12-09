@@ -568,7 +568,7 @@ label:has(.packsel){display:none!important}
         <button type="button" class="btn btn-fire hero-join" data-quick-join data-i18n="earlyAccessCta">Pre-order · No payment now</button>
         <a data-i18n="nav_pro" class="btn btn-line" href="#pro">For business</a>
       </div>
-      <p class="ship-unavail" data-ship-unavail hidden>Not available in your country yet. We currently ship to the US, UK, Germany and Israel.</p>
+      <p class="ship-unavail" data-ship-unavail hidden>Not available in your country yet.</p>
       <p class="hero-price" data-hero-price>$39.90 + $6.90 shipping. Pre-order price, final price confirmed by email.</p>
       <p data-i18n-html="preorder" class="preorder"><b>No payment now.</b> We'll email you before any charge. No spam.</p>
     </div>
@@ -766,7 +766,7 @@ label:has(.packsel){display:none!important}
         <h3 data-i18n="wlH3">Leave your email.</h3>
         <p data-i18n-html="preorder" class="preorder small" style="margin-top:10px"><b>No payment now.</b> We'll email you before any charge. No spam.</p>
       </div>
-      <p class="ship-unavail" data-ship-unavail hidden style="margin-bottom:14px">Not available in your country yet. We currently ship to the US, UK, Germany and Israel.</p>
+      <p class="ship-unavail" data-ship-unavail hidden style="margin-bottom:14px">Not available in your country yet.</p>
       <form id="wlform" class="wl" novalidate>
         <div class="wl-form">
           <label class="field" for="wl-mail"><span data-i18n="lblEmailAddr">Email address</span>
@@ -947,7 +947,7 @@ label:has(.packsel){display:none!important}
     <div class="wl-form">
     <p data-i18n-html="noticePay" class="notice"><b>No payment now.</b> We'll email you before any charge. No spam.</p>
     <div id="dlgpick" class="pick"></div>
-    <p class="ship-unavail" data-ship-unavail hidden>Not available in your country yet. We currently ship to the US, UK, Germany and Israel.</p>
+    <p class="ship-unavail" data-ship-unavail hidden>Not available in your country yet.</p>
     <label class="field" for="d-country"><span data-i18n="shipCountryLbl">Shipping country</span>
       <select id="d-country" name="country" required aria-describedby="d-country-err"></select>
       <span class="ferr" id="d-country-err" hidden></span>
@@ -1018,6 +1018,7 @@ label:has(.packsel){display:none!important}
   const SHIP_MAP_LIVE = true;          // true: show the "We ship to" world map section after the pre-order section. Leave false: nothing is rendered and ship-map.js is not loaded.
   // Shipping countries on the map (ISO 3166-1 alpha-2) come from COUNTRIES in prices.js, so adding a country there adds it here too.
   const SHIP_COUNTRIES = LP.isos();
+  const SHIP_MAP_DOTS = ['LU', 'IL', 'SI', 'EE'];   // tiny countries that also get a dot on the map
   const CHECKOUT_LIVE = false;         // true: Shop now on every CTA, linking to CHECKOUT_URL. Leave false to keep Pre-order.
   const CHECKOUT_URL = '';             // WordPress.com / WooCommerce checkout or product URL. Required when CHECKOUT_LIVE is true.
   const ORDER_PREVIEW = true;         // true: show Shop now first in the Menu, linking to order.html, even when CHECKOUT_LIVE is false. Leave false to hide it.
@@ -1063,16 +1064,17 @@ label:has(.packsel){display:none!important}
 
   // ---- shipping-country availability ----
   const shipOk = () => LP.available();
-  const unavailMsg = () => t('prUnavail', 'Not available in your country yet. We currently ship to the US, UK, Germany and Israel.');
-  const deliveryMsg = () => t('prDelivery', 'Estimated delivery: 10\u201320 days');
-  const countryName = k => t(k === 'de' ? 'prName_de' : 'prR_' + k, LP.names[k] || k);
+  const unavailMsg = () => t('prUnavail', 'Not available in your country yet.');
+  const deliveryMsg = () => (shipOk() && !LP.current().est) ? t('prDeliveryOrder', 'Delivery time confirmed at order') : t('prDelivery', 'Estimated delivery: 10\u201320 days');
+  const siteLang = () => (window.LS_I18N && window.LS_I18N.lang) || 'en';
+  const countryName = k => LP.name(k, siteLang());
   const regionOptions = (placeholder) => (placeholder ? '<option value="">' + t('prChoose', 'Choose a country') + '</option>' : '') +
-    LP.keys.map(k => '<option value="' + k + '">' + countryName(k) + ' \u00b7 \u2066' + LP.regions[k].code + '\u2069</option>').join('');
+    LP.orderedKeys(siteLang()).map(k => '<option value="' + k + '">' + countryName(k) + ' \u00b7 \u2066' + LP.regions[k].code + '\u2069</option>').join('');
   const fillCountrySelect = (sel, placeholder) => {
     if (!sel) return;
     const keep = sel.value;
     sel.innerHTML = (placeholder ? '<option value="">' + t('shipCountryChoose', 'Choose a shipping country') + '</option>' : '') +
-      LP.keys.map(k => '<option value="' + k + '">' + countryName(k) + '</option>').join('');
+      LP.orderedKeys(siteLang()).map(k => '<option value="' + k + '">' + countryName(k) + '</option>').join('');
     sel.value = LP.isSupportedKey(keep) ? keep : (shipOk() ? LP.key() : '');
   };
   const paintShipAvailability = () => {
@@ -1150,21 +1152,21 @@ label:has(.packsel){display:none!important}
   // "We ship to" map: an inline SVG built from ship-map.js (loaded only when SHIP_MAP_LIVE is true). Wording is about shipping, never "sold in" or stores.
   const drawShipMap = () => {
     const M = window.LS_SHIP_MAP; if (!M) return;
+    const on = new Set(SHIP_COUNTRIES);
     let sec = $('#shipmap');
     if (!sec) {
       sec = document.createElement('section');
       sec.id = 'shipmap'; sec.className = 'sec light shipmap'; sec.setAttribute('aria-labelledby', 'shipmap-title');
       sec.innerHTML = '<div class="wrap"><h2 id="shipmap-title"></h2><svg viewBox="0 0 ' + M.w + ' ' + M.h + '" role="img" id="shipmap-svg" aria-labelledby="shipmap-title"></svg><ul class="ship-legend" id="ship-legend"></ul><p class="est-delivery" id="shipmap-delivery"></p></div>';
       const shop = $('#shop'); if (shop && shop.parentNode) shop.parentNode.insertBefore(sec, shop.nextSibling);
-      const on = new Set(SHIP_COUNTRIES);
       $('#shipmap-svg').innerHTML = Object.keys(M.paths).map(c => '<path d="' + M.paths[c] + '"' + (on.has(c) ? ' class="on" data-c="' + c + '"' : '') + '/>').join('');
     }
     $('#shipmap-title').textContent = t('shipMapH', 'We ship to');
 
-    // a dot marker on every shipping country, so small countries (Israel, UK) are easy to see
+    // a dot marker only on tiny shipping countries, so they are easy to see without cluttering the map
     const svg = $('#shipmap-svg');
     svg.querySelectorAll('circle.mk, circle.mk-ring').forEach(c => c.remove());
-    SHIP_COUNTRIES.forEach(code => {
+    SHIP_MAP_DOTS.filter(code => on.has(code)).forEach(code => {
       const p = svg.querySelector('path[data-c="' + code + '"]'); if (!p) return;
       let bb; try { bb = p.getBBox(); } catch (e) { return; }
       let cx = bb.x + bb.width / 2, cy = bb.y + bb.height / 2;
@@ -1175,9 +1177,9 @@ label:has(.packsel){display:none!important}
       svg.appendChild(ring); svg.appendChild(dot);
     });
     const legend = $('#ship-legend');
-    if (legend) legend.innerHTML = LP.keys.map(k => '<li>' + countryName(k) + '</li>').join('');
+    if (legend) legend.innerHTML = '<li>' + fill(t('shipMapCount', 'We ship to {n} countries'), {n: LP.count}) + '</li>';
     const dl = $('#shipmap-delivery');
-    if (dl) dl.textContent = deliveryMsg();
+    if (dl) dl.textContent = t('shipMapDelivery', 'Estimated delivery: 10–20 days to the US, UK, Germany and Israel. Other countries: delivery time confirmed at order.');
     $('#shipmap-svg').setAttribute('aria-label', t('shipMapAlt', 'World map with the countries we ship to highlighted.'));
   };
   const paintShipMap = () => { if (SHIP_MAP_LIVE && $('#shipmap')) drawShipMap(); };
@@ -1316,7 +1318,7 @@ label:has(.packsel){display:none!important}
       if (!email) { setFieldError(mail, mailErr, t('j_errEmail0','Enter your email address.')); firstBad = firstBad || mail; }
       else if (!okMail(email)) { setFieldError(mail, mailErr, t('j_errEmail1','Enter an email address like name@example.com.')); firstBad = firstBad || mail; }
       if (!consent.checked) { setFieldError(consent, consentErr, t('j_errConsent',"Tick the box to agree to be contacted about your pre-order. You can cancel anytime.")); firstBad = firstBad || consent; }
-      if (country && country.tagName === 'SELECT' && !LP.isSupportedKey(country.value)) { setFieldError(country, countryErr, t('shipCountryErr', 'Choose a shipping country from the list: US, UK, Germany or Israel.')); firstBad = firstBad || country; }
+      if (country && country.tagName === 'SELECT' && !LP.isSupportedKey(country.value)) { setFieldError(country, countryErr, t('shipCountryErr', 'Choose a shipping country from the list.')); firstBad = firstBad || country; }
       if (firstBad) { out.textContent = t('j_errCheck','Please check the highlighted fields.'); out.className = 'formout is-error'; firstBad.focus(); return; }
       const marketing = form.querySelector('input[name="marketing"]');
       const mktOn = !!(marketing && marketing.checked);

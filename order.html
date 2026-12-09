@@ -307,26 +307,27 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
   const regionEl = document.getElementById('or-region');
   const countryEl = document.getElementById('or-country');
   const shipOk = () => LP.available();
-  const countryName = k => t(k === 'de' ? 'prName_de' : 'prR_' + k, LP.names[k] || k);
-  const unavailMsg = () => t('prUnavail', 'Not available in your country yet. We currently ship to the US, UK, Germany and Israel.');
+  const siteLang = () => (window.LS_I18N && window.LS_I18N.lang) || 'en';
+  const countryName = k => LP.name(k, siteLang());
+  const unavailMsg = () => t('prUnavail', 'Not available in your country yet.');
   const updateSubtotal = () => {
     const q = qtyNow();
     qtyEl.value = String(q);
     const r = LP.current();
     const cur = LP.key();
     if (regionEl) {
-      regionEl.innerHTML = (cur ? '' : '<option value="">' + t('prChoose', 'Choose a country') + '</option>') + LP.keys.map(k => '<option value="' + k + '">' + countryName(k) + ' \u00b7 \u2066' + LP.regions[k].code + '\u2069</option>').join('');
+      regionEl.innerHTML = (cur ? '' : '<option value="">' + t('prChoose', 'Choose a country') + '</option>') + LP.orderedKeys(siteLang()).map(k => '<option value="' + k + '">' + countryName(k) + ' \u00b7 \u2066' + LP.regions[k].code + '\u2069</option>').join('');
       regionEl.value = cur;
     }
     if (countryEl) {
       const keep = countryEl.value;
-      countryEl.innerHTML = '<option value="">' + t('shipCountryChoose', 'Choose a shipping country') + '</option>' + LP.keys.map(k => '<option value="' + k + '">' + countryName(k) + '</option>').join('');
+      countryEl.innerHTML = '<option value="">' + t('shipCountryChoose', 'Choose a shipping country') + '</option>' + LP.orderedKeys(siteLang()).map(k => '<option value="' + k + '">' + countryName(k) + '</option>').join('');
       countryEl.value = LP.isSupportedKey(keep) ? keep : (cur || '');
     }
     const ok = !!cur;
     ['.order-price', '#or-subtotal', '#or-shipamt', '#or-total'].forEach(s => { const el = document.querySelector(s); const row = el && (el.closest('p') || el); if (row) row.hidden = !ok; });
     document.querySelectorAll('[data-ship-unavail]').forEach(el => { el.hidden = ok; el.textContent = unavailMsg(); });
-    const dl = document.getElementById('or-delivery'); if (dl) { dl.hidden = !ok; dl.textContent = t('prDelivery', 'Estimated delivery: 10\u201320 days'); }
+    const dl = document.getElementById('or-delivery'); if (dl) { dl.hidden = !ok; dl.textContent = (ok && !r.est) ? t('prDeliveryOrder', 'Delivery time confirmed at order') : t('prDelivery', 'Estimated delivery: 10\u201320 days'); }
     const sub = form && form.querySelector('[type="submit"]'); if (sub) sub.hidden = !ok;
     const priceEl = document.getElementById('or-price');
     if (priceEl) priceEl.textContent = q === 1
@@ -392,7 +393,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
       if (!good) ok = false;
     });
     const cErr = document.getElementById('or-country-err');
-    if (cErr) { const bad = !LP.isSupportedKey(data.countryKey); cErr.textContent = bad ? t('shipCountryErr', 'Choose a shipping country from the list: US, UK, Germany or Israel.') : ''; cErr.hidden = !bad; }
+    if (cErr) { const bad = !LP.isSupportedKey(data.countryKey); cErr.textContent = bad ? t('shipCountryErr', 'Choose a shipping country from the list.') : ''; cErr.hidden = !bad; }
     return ok;
   };
   const orderBody = data => [
