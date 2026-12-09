@@ -990,9 +990,9 @@ label:has(.packsel){display:none!important}
     { src: 'media/reels/reel-04.mp4', poster: 'media/reels/reel-04.jpg', name: 'Reel 4: 3:12 AM, your family is asleep, your electrical panel is not', requiresCheckout: true },
     { src: 'media/reels/reel-05.mp4', poster: 'media/reels/reel-05.jpg', name: 'Reel 5: nobody saw it start, same night, same house, one difference', requiresCheckout: true }
   ];
-  const SHIP_MAP_LIVE = false;         // true: show the "We ship to" world map section after the pre-order section. Leave false: nothing is rendered and ship-map.js is not loaded.
-  // PLACEHOLDER list (ISO 3166-1 alpha-2). NOT the final shipping countries: replace it with the real list before turning SHIP_MAP_LIVE on.
-  const SHIP_COUNTRIES = ['US', 'IL', 'GB', 'DE', 'FR', 'IT', 'ES', 'PT', 'CA', 'AU', 'AE', 'BR'];
+  const SHIP_MAP_LIVE = true;          // true: show the "We ship to" world map section after the pre-order section. Leave false: nothing is rendered and ship-map.js is not loaded.
+  // Verified shipping countries (supplier shipping quotes, Dec 9, 2026). Add a country only with a verified shipping price.
+  const SHIP_COUNTRIES = ['US', 'GB', 'DE', 'IL'];
   const CHECKOUT_LIVE = false;         // true: Shop now on every CTA, linking to CHECKOUT_URL. Leave false to keep Pre-order.
   const CHECKOUT_URL = '';             // WordPress.com / WooCommerce checkout or product URL. Required when CHECKOUT_LIVE is true.
   const ORDER_PREVIEW = true;         // true: show Shop now first in the Menu, linking to order.html, even when CHECKOUT_LIVE is false. Leave false to hide it.
