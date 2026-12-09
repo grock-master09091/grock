@@ -97,6 +97,8 @@ footer{border-top:1px solid var(--line);padding-block:56px 40px;color:var(--mute
 .order-meta{margin-top:16px;display:grid;gap:10px}
 .order-sub{font-size:16px}
 .order-sub b{font-variant-numeric:tabular-nums}
+.order-total{font-size:18px}
+.order-meta .field select{max-width:22rem}
 .order-ship{font-size:15px;color:var(--mute)}
 .order-form{display:grid;gap:14px;margin-top:36px;max-width:36rem}
 .order-form h2{margin:8px 0 2px}
@@ -160,24 +162,23 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
       <img src="media/product-white-logo.webp" width="1200" height="1200" data-i18n-attr="alt:or_photoAlt" alt="Last Spark module dimensions">
       <div>
         <h2 data-i18n="or_product">Last Spark</h2>
-        <p data-i18n="or_price" class="order-price">$39.90 + $6.90 shipping, final price confirmed by email</p>
+        <p class="order-price" id="or-price">$39.90 + $6.90 shipping. Pre-order price, final price confirmed by email.</p>
         <div class="order-meta">
           <label class="field"><span data-i18n="or_qty">Quantity</span>
             <select id="or-qty" name="quantity" autocomplete="off">
             <option value="1" selected>1</option>
             <option value="2">2</option>
             <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-            <option value="6">6</option>
-            <option value="7">7</option>
-            <option value="8">8</option>
-            <option value="9">9</option>
-            <option value="10">10</option>
             </select>
           </label>
+          <label class="field"><span data-i18n="prRegionLbl">Show prices for</span>
+            <select id="or-region" name="region" data-i18n-attr="title:prSelAria"></select>
+          </label>
           <p class="order-sub"><span data-i18n="or_sub">Subtotal</span>: <b id="or-subtotal" dir="ltr">$39.90</b></p>
-          <p data-i18n="or_ship" class="order-ship">Shipping cost will be confirmed by email.</p>
+          <p class="order-sub"><span data-i18n="or_shipLbl">Shipping</span>: <b id="or-shipamt" dir="ltr">$6.90</b></p>
+          <p class="order-sub order-total"><span data-i18n="or_total">Total</span>: <b id="or-total" dir="ltr">$46.80</b></p>
+          <p data-i18n="or_ship" class="order-ship">Shipping shown is for pre-order. Final price confirmed by email.</p>
+          <p class="order-ship" id="or-prenote" hidden></p>
         </div>
       </div>
     </div>
@@ -269,6 +270,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
 </footer>
 <script src="site-config.js"></script>
 <script src="i18n.js"></script>
+<script src="prices.js"></script>
 <script src="i18n-order.js"></script>
 <script>
 (() => {
@@ -286,19 +288,40 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
   // Sign-ups go through Web3Forms (LS_WEB3FORMS_KEY in site-config.js), with mailto fallback.
   const WAITLIST_ENDPOINT = '';
   const ORDER_MAIL = 'last.spark.org@gmail.com';
-  const UNIT = 39.90;
+  const LP = window.LS_PRICES;
   const form = document.getElementById('order-form');
   const qtyEl = document.getElementById('or-qty');
   const subEl = document.getElementById('or-subtotal');
   const out = document.getElementById('or-out');
   const t = (k, d) => (window.LS_I18N ? window.LS_I18N.t(k, d) : d);
-  const money = n => '$' + n.toFixed(2);
+  const money = n => LP.fmt(n);
+  const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => v[k] != null ? v[k] : m);
+  const qtyNow = () => Math.min(3, Math.max(1, parseInt(qtyEl.value, 10) || 1));
+  const regionEl = document.getElementById('or-region');
   const updateSubtotal = () => {
-    const q = Math.min(10, Math.max(1, parseInt(qtyEl.value, 10) || 1));
+    const q = qtyNow();
     qtyEl.value = String(q);
-    if (subEl) subEl.textContent = money(q * UNIT);
+    const r = LP.current();
+    if (regionEl) {
+      const cur = LP.key();
+      regionEl.innerHTML = LP.keys.map(k => '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + t('prR_' + k, LP.names[k]) + ' \u00b7 \u2066' + LP.regions[k].code + '\u2069</option>').join('');
+      regionEl.value = cur;
+    }
+    const priceEl = document.getElementById('or-price');
+    if (priceEl) priceEl.textContent = q === 1
+      ? fill(t('prLine', '{price} + {ship} shipping. Pre-order price, final price confirmed by email.'), {price: money(LP.pack(1)), ship: money(r.ship)})
+      : fill(t('prLinePack', '{price}, free shipping. Pre-order price, final price confirmed by email.'), {price: money(LP.pack(q))});
+    if (subEl) subEl.textContent = money(LP.pack(q));
+    const shipEl = document.getElementById('or-shipamt');
+    if (shipEl) { shipEl.textContent = LP.shipFor(q) ? money(LP.shipFor(q)) : t('prFree', 'Free shipping'); shipEl.dir = LP.shipFor(q) ? 'ltr' : ''; }
+    const totEl = document.getElementById('or-total');
+    if (totEl) totEl.textContent = money(LP.total(q));
+    const pre = document.getElementById('or-prenote');
+    if (pre) { pre.hidden = !r.preOnly; pre.textContent = r.preOnly ? t('prNotePre', 'Pre-order prices only. This is not a sale, and nothing is charged.') : ''; }
   };
   if (qtyEl) qtyEl.addEventListener('change', updateSubtotal);
+  if (regionEl) regionEl.addEventListener('change', () => LP.set(regionEl.value));
+  document.addEventListener('ls-region', updateSubtotal);
   document.addEventListener('ls-lang', () => {
     updateSubtotal();
     if (out) { out.textContent = ''; out.className = 'formout'; }
@@ -308,7 +331,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
   updateSubtotal();
 
   const collect = () => {
-    const q = Math.min(10, Math.max(1, parseInt(qtyEl.value, 10) || 1));
+    const q = qtyNow();
     return {
       type: 'PRE-ORDER',
       name: (document.getElementById('or-name').value || '').trim(),
@@ -320,8 +343,11 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
       postal: (document.getElementById('or-postal').value || '').trim(),
       notes: (document.getElementById('or-notes').value || '').trim(),
       quantity: q,
-      unitPrice: UNIT,
-      subtotal: Math.round(q * UNIT * 100) / 100,
+      region: LP.current().code + ' (' + LP.key() + ')',
+      unitPrice: LP.pack(1),
+      subtotal: LP.pack(q),
+      shipping: LP.shipFor(q),
+      total: LP.total(q),
       marketing: !!(document.querySelector('#or-marketing') && document.querySelector('#or-marketing').checked) ? 'yes' : 'no'
     };
   };
@@ -354,9 +380,11 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
     'Street: ' + data.street,
     'Postal code: ' + data.postal,
     'Quantity: ' + data.quantity,
+    'Display region: ' + data.region,
     'Unit price: ' + money(data.unitPrice),
     'Subtotal: ' + money(data.subtotal),
-    'Shipping: final price including shipping confirmed by email before any payment',
+    'Shipping: ' + (data.shipping ? money(data.shipping) : 'Free shipping'),
+    'Total: ' + money(data.total) + ' (pre-order price, final price including shipping confirmed by email before any payment)',
     'Marketing updates: ' + (data.marketing || 'no'),
     'Notes: ' + (data.notes || '')
   ].join('\n');
@@ -441,8 +469,11 @@ input[aria-invalid="true"],select[aria-invalid="true"],textarea[aria-invalid="tr
       postal: data.postal,
       notes: data.notes,
       quantity: data.quantity,
+      region: data.region,
       unit_price: money(data.unitPrice),
       subtotal: money(data.subtotal),
+      shipping: data.shipping ? money(data.shipping) : 'Free shipping',
+      total: money(data.total),
       marketing: data.marketing,
       signup_at: signupAt,
       language: lang

@@ -321,6 +321,18 @@ h3{font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15}
 .per{color:var(--a-mute);font-size:15px;margin-top:8px}
 .pack .btn{margin-top:24px;width:100%}
 .pack .preorder{margin-top:12px;font-size:13px}
+.pack .pr-free{color:var(--a-ink);font-weight:600}
+.region-pick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--a-mute)}
+.region-pick select{width:auto;max-width:100%;min-height:38px;padding:0 12px;font-size:14px;border-radius:999px}
+.price-note{margin-top:22px;max-width:72ch;font-size:14px;line-height:1.5;color:var(--a-mute)}
+.price-note b{color:var(--a-ink);font-weight:600}
+.price-note[hidden]{display:none}
+.price-note+.price-note{margin-top:8px}
+.shipmap{border-top:1px solid var(--a-line)}
+.shipmap h2{font-size:clamp(26px,3vw,38px);margin:0 0 28px}
+.shipmap svg{display:block;width:100%;height:auto;max-width:1000px;margin-inline:auto}
+.shipmap svg path{fill:#d9d5cc;stroke:#f2f1ed;stroke-width:.5;stroke-linejoin:round}
+.shipmap svg path.on{fill:var(--spark)}
 .waitlist{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--a-line)}
 .waitlist h3{font-size:clamp(20px,2.2vw,28px);font-weight:800}
 .wl-form{display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:10px 12px;align-items:end}
@@ -352,6 +364,7 @@ input[aria-invalid="true"],select[aria-invalid="true"],.consent:has(input[aria-i
 .scrim.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;z-index:61;top:0;right:0;height:100%;width:min(440px,100%);max-width:100%;min-width:0;box-sizing:border-box;overflow-x:hidden;background:var(--graphite);border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);visibility:hidden}
 .drawer.on{transform:none;visibility:visible}
+.drawer .wl-form{grid-template-columns:minmax(0,1fr)}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line)}
 .drawer-head h2{font-size:clamp(26px,8vw,34px);line-height:1.15;min-width:0;flex:1;overflow-wrap:break-word;text-wrap:pretty}
 .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:22px;cursor:pointer}
@@ -578,6 +591,18 @@ label:has(.packsel){display:none!important}
           <img data-src="media/spec/spec-01-automatic-sensing.jpg" width="1080" height="1080" alt="Last Spark module. On-screen text: Thermal trigger at 170°C. Activates on its own. No manual action needed." data-i18n-attr="alt:devSpecAlt1" loading="lazy">
         </picture>
       </div>
+      <div class="dev-gal-slide">
+        <picture>
+          <source data-srcset="media/spec/spec-02-hero-v2.webp" type="image/webp">
+          <img data-src="media/spec/spec-02-hero-v2.jpg" width="1080" height="1080" alt="Out of sight. In your panel. LAST SPARK module beside the breakers." data-i18n-attr="alt:devSpecAlt2" loading="lazy">
+        </picture>
+      </div>
+      <div class="dev-gal-slide">
+        <picture>
+          <source data-srcset="media/spec/spec-03-features-v2.webp" type="image/webp">
+          <img data-src="media/spec/spec-03-features-v2.jpg" width="1080" height="1080" alt="Lives right in your panel. LAST SPARK module features." data-i18n-attr="alt:devSpecAlt3" loading="lazy">
+        </picture>
+      </div>
         </div>
         <div class="dev-gal-arrows">
           <button type="button" class="dev-gal-btn" data-dev-gal-dir="-1" data-i18n-attr="aria-label:devGalPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -711,9 +736,15 @@ label:has(.packsel){display:none!important}
         <p data-i18n="noPayNow" class="h-nopay">No payment now</p>
         <p data-i18n="shopLede" class="lede" style="margin-top:20px">Your panel is closed tonight.</p>
       </div>
+      <div class="region-pick" id="region-pick">
+        <label for="region-select" data-i18n="prRegionLbl">Show prices for</label>
+        <select id="region-select" name="region" data-i18n-attr="title:prSelAria"></select>
+      </div>
     </div>
     <!-- Pack cards open the pre-order dialog. Prices come from LAUNCH_PRICE in the script. -->
-    <div class="packs" id="packs" style="grid-template-columns:minmax(0,420px)"></div>
+    <div class="packs" id="packs"></div>
+    <p class="price-note" id="price-note"></p>
+    <p class="price-note" id="price-note-pre" hidden><b></b></p>
 
     <div class="waitlist" id="waitlist">
       <div>
@@ -827,7 +858,7 @@ label:has(.packsel){display:none!important}
   <div class="wrap">
     <h2 data-i18n="polH" id="pol-title" style="font-size:clamp(28px,3.3vw,42px);margin-bottom:36px">Policies</h2>
     <div class="legal-grid">
-      <div id="shipping"><h3 data-i18n="shipping">Shipping</h3><p data-i18n="shipP">Shipping cost will be confirmed by email.</p></div>
+      <div id="shipping"><h3 data-i18n="shipping">Shipping</h3><p data-i18n="shipP">Shipping shown is for pre-order. Final price confirmed by email.</p></div>
       <div id="returns"><h3 data-i18n="returns">Returns</h3><p data-i18n-html="retP">Read our <a href="returns.html">returns and terms</a>.</p></div>
       <div id="privacy"><h3 data-i18n="privacyShort">Privacy</h3><p data-i18n-html="privPolicies">Read our <a href="privacy.html">privacy policy</a>. It covers how we use pre-order and quote-form details.</p></div>
       <div id="terms"><h3 data-i18n="terms">Terms</h3><p data-i18n="termsP">Signing up is a pre-order. A pre-order is not a purchase and is not binding. No payment is taken. We'll email you only about your pre-order; marketing updates only if you tick the box. You can cancel at any time. Full terms apply before any payment, and we'll send them to you then.</p></div>
@@ -920,6 +951,7 @@ label:has(.packsel){display:none!important}
 
 <script src="site-config.js"></script>
 <script src="i18n.js"></script>
+<script src="prices.js"></script>
 <script>
 (() => {
   /* ===== EDIT ME =====
@@ -933,8 +965,8 @@ label:has(.packsel){display:none!important}
      are hidden. If CHECKOUT_LIVE is false, or CHECKOUT_URL is empty, nothing
      changes visually: Pre-order and the form stay as they are.
   */
-  const LAUNCH_PRICE = 39.90;          // pre-order price in USD, excluding shipping. Change this one number.
-  const SHIP_PRICE = 6.90;             // customer shipping in USD (one price for every country). Change this one number.
+  // Per-region display prices (pre-order prices only, no payment) live in prices.js (window.LS_PRICES), shared with order.html.
+  const LP = window.LS_PRICES;
   // Which link brought the visitor (utm_source / utm_campaign / utm_content), kept for the session.
   function lsUtm() {
     try {
@@ -958,12 +990,17 @@ label:has(.packsel){display:none!important}
     { src: 'media/reels/reel-04.mp4', poster: 'media/reels/reel-04.jpg', name: 'Reel 4: 3:12 AM, your family is asleep, your electrical panel is not', requiresCheckout: true },
     { src: 'media/reels/reel-05.mp4', poster: 'media/reels/reel-05.jpg', name: 'Reel 5: nobody saw it start, same night, same house, one difference', requiresCheckout: true }
   ];
+  const SHIP_MAP_LIVE = false;         // true: show the "We ship to" world map section after the pre-order section. Leave false: nothing is rendered and ship-map.js is not loaded.
+  // PLACEHOLDER list (ISO 3166-1 alpha-2). NOT the final shipping countries: replace it with the real list before turning SHIP_MAP_LIVE on.
+  const SHIP_COUNTRIES = ['US', 'IL', 'GB', 'DE', 'FR', 'IT', 'ES', 'PT', 'CA', 'AU', 'AE', 'BR'];
   const CHECKOUT_LIVE = false;         // true: Shop now on every CTA, linking to CHECKOUT_URL. Leave false to keep Pre-order.
   const CHECKOUT_URL = '';             // WordPress.com / WooCommerce checkout or product URL. Required when CHECKOUT_LIVE is true.
   const ORDER_PREVIEW = true;         // true: show Shop now first in the Menu, linking to order.html, even when CHECKOUT_LIVE is false. Leave false to hide it.
   // One product: the DIN-rail module. Price is shown excluding shipping. Pre-order by default; checkout stays off until CHECKOUT_LIVE and CHECKOUT_URL are set (see the comment at the top of this script).
   const PRODUCTS = [
-    {id:'unit', name:'Last Spark', units:1, price:LAUNCH_PRICE, sub:'One unit'}
+    {id:'unit',  name:'Last Spark', units:1, sub:'One unit', subKey:'j_oneUnit', devKey:'j_device1', dev:'1 device'},
+    {id:'pack2', name:'Last Spark', units:2, sub:'2-pack',   subKey:'prPack2',   devKey:'prDev2',    dev:'2 devices'},
+    {id:'pack3', name:'Last Spark', units:3, sub:'3-pack',   subKey:'prPack3',   devKey:'prDev3',    dev:'3 devices'}
   ];
   const TRADE_LIVE = false;           // volume pricing not published yet: table and calculator stay hidden
   const SHOW_ACTIVATION_TEMP = true;  // SWITCH. true: copy and counter show the number (ACTIVATION_C). false: every visible "170°C" becomes "a high temperature" (translated) and the counter ends at a label instead of the number. The 170°C figure is approved.
@@ -995,8 +1032,9 @@ label:has(.packsel){display:none!important}
   const paintAct = () => $$('[data-activation-c]').forEach(el => el.textContent = actTxt(el.getAttribute('data-activation-c') === 'cap'));
   paintAct();
   const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => v[k] != null ? v[k] : m);
-  const usd = n => '$' + n.toFixed(2);
-  const launchPriceTxt = () => fill(t('prLine', '{price} + {ship} shipping. Pre-order price, final price confirmed by email.'), {price: usd(LAUNCH_PRICE), ship: usd(SHIP_PRICE)});
+  const launchPriceTxt = () => fill(t('prLine', '{price} + {ship} shipping. Pre-order price, final price confirmed by email.'), {price: LP.fmt(LP.pack(1)), ship: LP.fmt(LP.current().ship)});
+  const packLine = p => p.units === 1 ? launchPriceTxt() : fill(t('prLinePack', '{price}, free shipping. Pre-order price, final price confirmed by email.'), {price: LP.fmt(LP.pack(p.units))});
+  const regionTag = () => LP.current().code + ' (' + LP.key() + ')';
   const checkoutUrl = () => (CHECKOUT_URL || '').trim();
   const checkoutOn = () => !!(CHECKOUT_LIVE && checkoutUrl());
   const shopNowLabel = () => t('shopNow', "Pre-order \u00b7 No payment now");
@@ -1016,22 +1054,64 @@ label:has(.packsel){display:none!important}
     return `<svg viewBox="0 0 300 100" aria-hidden="true"><rect x="0" y="44" width="300" height="12" rx="2" fill="currentColor" opacity=".18"/>${m}</svg>`;
   };
 
+
+  const paintRegionUi = () => {
+    const sel = $('#region-select');
+    if (sel) {
+      const cur = LP.key();
+      sel.innerHTML = LP.keys.map(k => '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + t('prR_' + k, LP.names[k]) + ' \u00b7 \u2066' + LP.regions[k].code + '\u2069</option>').join('');
+      sel.value = cur;
+    }
+    const note = $('#price-note'), pre = $('#price-note-pre');
+    if (note) note.textContent = t('prNote', 'These are pre-order prices. No payment now. VAT is included where required.');
+    if (pre) { pre.hidden = !LP.current().preOnly; pre.firstElementChild.textContent = t('prNotePre', 'Pre-order prices only. This is not a sale, and nothing is charged.'); }
+  };
   const renderPacks = () => {
-    $('#packs').innerHTML = PRODUCTS.map(p => `
+    $('#packs').innerHTML = PRODUCTS.map(p => {
+      const sub = t(p.subKey, p.sub);
+      const ship = p.units === 1
+        ? '<p class="per">' + fill(t('prShip', '+ {ship} shipping'), {ship: '<bdi dir="ltr">' + LP.fmt(LP.current().ship) + '</bdi>'}) + '</p>'
+        : '<p class="per pr-free">' + t('prFree', 'Free shipping') + '</p>';
+      return `
       <article class="pack" aria-labelledby="pk-${p.id}">
         <h3 id="pk-${p.id}">${p.name}</h3>
-        <p class="pack-sub">${t('j_oneUnit', p.sub)}</p>
+        <p class="pack-sub">${sub}</p>
         ${rail(p.units)}
         <p class="price-kicker">${t('prKicker', 'Pre-order price')}</p>
-        <div class="price num"><bdi dir="ltr">${fmtCur(p.price)}</bdi></div>
-        <p class="per">${fill(t('prShip', '+ {ship} shipping'), {ship: '<bdi dir="ltr">' + usd(SHIP_PRICE) + '</bdi>'})}</p>
-        <p class="per">${t('prFinal', 'Final price confirmed by email.')}</p>
-        <p class="per">${t('j_device1','1 device')}</p>
+        <div class="price num"><bdi dir="ltr">${LP.fmt(LP.pack(p.units))}</bdi></div>
+        ${ship}
+        <p class="per">${t(p.devKey, p.dev)}</p>
         ${checkoutOn()
-          ? `<a class="btn btn-dark" href="${checkoutUrl()}">${shopNowLabel()} · <span class="cta-price" dir="ltr">${launchPriceTxt()}</span><span class="sr">: ${p.name}</span></a>`
-          : `<button class="btn btn-dark" type="button" data-reserve="${p.id}">${t('join',"Pre-order \u00b7 No payment now")}<span class="sr">: ${p.name}</span></button>`}
-        
-      </article>`).join('');
+          ? `<a class="btn btn-dark" href="${checkoutUrl()}">${shopNowLabel()}<span class="sr">: ${sub}</span></a>`
+          : `<button class="btn btn-dark" type="button" data-reserve="${p.id}">${t('join',"Pre-order \u00b7 No payment now")}<span class="sr">: ${sub}</span></button>`}
+      </article>`;
+    }).join('');
+  };
+  const onRegionChange = () => {
+    paintRegionUi(); renderPacks(); paintJoinPrice();
+    if (drawer.classList.contains('on')) showPick(lastPick);
+  };
+
+  // "We ship to" map: an inline SVG built from ship-map.js (loaded only when SHIP_MAP_LIVE is true). Wording is about shipping, never "sold in" or stores.
+  const drawShipMap = () => {
+    const M = window.LS_SHIP_MAP; if (!M) return;
+    let sec = $('#shipmap');
+    if (!sec) {
+      sec = document.createElement('section');
+      sec.id = 'shipmap'; sec.className = 'sec light shipmap'; sec.setAttribute('aria-labelledby', 'shipmap-title');
+      sec.innerHTML = '<div class="wrap"><h2 id="shipmap-title"></h2><svg viewBox="0 0 ' + M.w + ' ' + M.h + '" role="img" id="shipmap-svg" aria-labelledby="shipmap-title"></svg></div>';
+      const shop = $('#shop'); if (shop && shop.parentNode) shop.parentNode.insertBefore(sec, shop.nextSibling);
+      const on = new Set(SHIP_COUNTRIES);
+      $('#shipmap-svg').innerHTML = Object.keys(M.paths).map(c => '<path d="' + M.paths[c] + '"' + (on.has(c) ? ' class="on" data-c="' + c + '"' : '') + '/>').join('');
+    }
+    $('#shipmap-title').textContent = t('shipMapH', 'We ship to');
+    $('#shipmap-svg').setAttribute('aria-label', t('shipMapAlt', 'World map with the countries we ship to highlighted.'));
+  };
+  const paintShipMap = () => { if (SHIP_MAP_LIVE && $('#shipmap')) drawShipMap(); };
+  const renderShipMap = () => {
+    if (!SHIP_MAP_LIVE) return;
+    if (window.LS_SHIP_MAP) { drawShipMap(); return; }
+    const s = document.createElement('script'); s.src = 'ship-map.js'; s.onload = drawShipMap; document.head.appendChild(s);
   };
 
   const calc = () => { if (!TRADE_LIVE) return; const box = TRADES[1]; const unit = price(box)/box.units; const n = Math.max(0, +$('#c-units').value||0); const sell = Math.max(0, +$('#c-sell').value||0); const m = n*(sell-unit);
@@ -1041,7 +1121,7 @@ label:has(.packsel){display:none!important}
   // pre-order dialog
   let lastFocus = null;
   const drawer = $('#drawer'), scrim = $('#scrim');
-  const showPick = id => { const p = PRODUCTS.find(x=>x.id===id); $('#dlgpick').innerHTML = p ? `<b>${p.name}</b><span>${t('j_oneUnit', p.sub)}, ${launchPriceTxt()}</span>` : ''; };
+  const showPick = id => { const p = PRODUCTS.find(x=>x.id===id); $('#dlgpick').innerHTML = p ? `<b>${p.name}</b><span>${t(p.subKey, p.sub)}, ${packLine(p)}</span>` : ''; };
   let lastPick = '';
   const openDlg = id => {
     lastFocus = document.activeElement; lastPick = id;
@@ -1175,13 +1255,17 @@ label:has(.packsel){display:none!important}
         source: lsUtm(),
         signup_at: signupAt,
         language: lang,
-        form: form.id || 'waitlist'
+        form: form.id || 'waitlist',
+        region: regionTag()
       };
+      if (form.id === 'dlgform' && lastPick) { const pk = PRODUCTS.find(x => x.id === lastPick); if (pk) payload.pack = pk.sub + ' (' + LP.fmt(LP.pack(pk.units)) + (pk.units === 1 ? ' + ' + LP.fmt(LP.current().ship) + ' shipping' : ', free shipping') + ')'; }
       const openMailto = () => {
         const body = [
           t('j_mailIntro',"I would like to pre-order Last Spark."),
           'Email: ' + email,
           payload.country ? 'Country: ' + payload.country : '',
+          'Display region: ' + payload.region,
+          payload.pack ? 'Pack: ' + payload.pack : '',
           mktLine,
           'Language: ' + lang,
           'Signup: ' + signupAt,
@@ -1530,8 +1614,11 @@ label:has(.packsel){display:none!important}
     goTo(fromDots >= 0 ? fromDots : currentIndex(), false);
   };
 
+  document.addEventListener('ls-region', onRegionChange);
   document.addEventListener('ls-lang', () => {
     paintAct();
+    paintRegionUi();
+    paintShipMap();
     renderPacks();
     paintShopCtas();
     if (drawer.classList.contains('on')) showPick(lastPick);
@@ -1722,8 +1809,11 @@ label:has(.packsel){display:none!important}
   renderHowReel();
   renderReelsGallery();
   bindDevGallery();
+  (() => { const sel = $('#region-select'); if (sel) sel.addEventListener('change', () => LP.set(sel.value)); })();
+  paintRegionUi();
   renderPacks();
   paintShopCtas();
+  renderShipMap();
   calc();
 })();
 </script>
