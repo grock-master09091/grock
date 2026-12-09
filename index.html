@@ -317,7 +317,7 @@ h3{font-size:clamp(20px,2.2vw,28px);font-weight:700;line-height:1.15}
 .pack h3{font-size:clamp(20px,2.2vw,28px);font-weight:800}
 .pack-sub{color:var(--a-mute);margin-top:6px;font-size:16px}
 .pack svg{width:100%;height:auto;margin:26px 0 22px;display:block}
-.price{font-family:var(--display);font-weight:800;font-size:clamp(32px,3.4vw,44px);line-height:.95;letter-spacing:-.01em}
+.price{font-family:var(--display);font-weight:800;font-size:clamp(26px,2.6vw,34px);line-height:1;letter-spacing:-.01em}
 .per{color:var(--a-mute);font-size:15px;margin-top:8px}
 .pack .btn{margin-top:24px;width:100%}
 .pack .preorder{margin-top:12px;font-size:13px}
@@ -542,7 +542,7 @@ label:has(.packsel){display:none!important}
         <button type="button" class="btn btn-fire hero-join" data-quick-join data-i18n="earlyAccessCta">Pre-order · No payment now</button>
         <a data-i18n="nav_pro" class="btn btn-line" href="#pro">For business</a>
       </div>
-      <p class="hero-price" data-hero-price>$39.90 + shipping, final price confirmed by email</p>
+      <p class="hero-price" data-hero-price>$39.90 + $6.90 shipping. Pre-order price, final price confirmed by email.</p>
       <p data-i18n-html="preorder" class="preorder"><b>No payment now.</b> We'll email you before any charge. No spam.</p>
     </div>
   </div>
@@ -933,7 +933,8 @@ label:has(.packsel){display:none!important}
      are hidden. If CHECKOUT_LIVE is false, or CHECKOUT_URL is empty, nothing
      changes visually: Pre-order and the form stay as they are.
   */
-  const LAUNCH_PRICE = 39.90;          // launch price in USD, excluding shipping. Change this one number.
+  const LAUNCH_PRICE = 39.90;          // pre-order price in USD, excluding shipping. Change this one number.
+  const SHIP_PRICE = 6.90;             // customer shipping in USD (one price for every country). Change this one number.
   // Which link brought the visitor (utm_source / utm_campaign / utm_content), kept for the session.
   function lsUtm() {
     try {
@@ -993,7 +994,9 @@ label:has(.packsel){display:none!important}
   const actTxt = cap => SHOW_ACTIVATION_TEMP ? ACTIVATION_C + '°C' : (cap ? t('j_highTempCap','High temperature') : t('j_highTemp','a high temperature'));
   const paintAct = () => $$('[data-activation-c]').forEach(el => el.textContent = actTxt(el.getAttribute('data-activation-c') === 'cap'));
   paintAct();
-  const launchPriceTxt = () => t('j_priceShip', '${price} + shipping, final price confirmed by email').replace('${price}', '$' + LAUNCH_PRICE.toFixed(2));
+  const fill = (s, v) => s.replace(/\{(\w+)\}/g, (m, k) => v[k] != null ? v[k] : m);
+  const usd = n => '$' + n.toFixed(2);
+  const launchPriceTxt = () => fill(t('prLine', '{price} + {ship} shipping. Pre-order price, final price confirmed by email.'), {price: usd(LAUNCH_PRICE), ship: usd(SHIP_PRICE)});
   const checkoutUrl = () => (CHECKOUT_URL || '').trim();
   const checkoutOn = () => !!(CHECKOUT_LIVE && checkoutUrl());
   const shopNowLabel = () => t('shopNow', "Pre-order \u00b7 No payment now");
@@ -1019,8 +1022,10 @@ label:has(.packsel){display:none!important}
         <h3 id="pk-${p.id}">${p.name}</h3>
         <p class="pack-sub">${t('j_oneUnit', p.sub)}</p>
         ${rail(p.units)}
-        <div class="price num">${fmtCur(p.price)}</div>
-        <p class="per">${launchPriceTxt()}</p>
+        <p class="price-kicker">${t('prKicker', 'Pre-order price')}</p>
+        <div class="price num"><bdi dir="ltr">${fmtCur(p.price)}</bdi></div>
+        <p class="per">${fill(t('prShip', '+ {ship} shipping'), {ship: '<bdi dir="ltr">' + usd(SHIP_PRICE) + '</bdi>'})}</p>
+        <p class="per">${t('prFinal', 'Final price confirmed by email.')}</p>
         <p class="per">${t('j_device1','1 device')}</p>
         ${checkoutOn()
           ? `<a class="btn btn-dark" href="${checkoutUrl()}">${shopNowLabel()} · <span class="cta-price" dir="ltr">${launchPriceTxt()}</span><span class="sr">: ${p.name}</span></a>`
